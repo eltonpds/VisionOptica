@@ -6,9 +6,57 @@
     xmlns:local="clr-namespace:VisionOptica.Views"
     Title="VisionOptica">
 
-    <ShellContent
-        Title="Login"
-        ContentTemplate="{DataTemplate local:LoginView}"
-        Route="login" />
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="100">
+            <Label FontSize="20" FontAttributes="Bold">Menu</Label>
+            <Image Source="dotnet_bot.png" />
+        </Grid>
+    </Shell.FlyoutHeader>
 
+    <FlyoutItem Title="Tela Principal">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:HomeView}"
+        Route="home" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ordem de Serviço">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:ServiceOrderView}"
+            Route="serviceOrder"/>
+    </FlyoutItem>
+    
+    <FlyoutItem Title="Tela de Médicos">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:CrudDoctorView}"
+            Route="crudDoctor"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Clientes">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:CrudClientsView}"
+            Route="crudLens"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Armação">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:CrudFrameView}"
+            Route="crudFrame"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Lentes">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:CrudLensView}"
+            Route="crudLens"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Usuário">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:CrudUserView}"
+            Route="crudLens"/>
+    </FlyoutItem>
+
+    <ShellContent
+        Title="Sair"
+        ContentTemplate="{DataTemplate local:LoginView}"
+        Route="logout" />
 </Shell>
