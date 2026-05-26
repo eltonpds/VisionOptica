@@ -1,12 +1,120 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="VisionOptica.Views.CrudClientsView"
-             Title="CrudClientsView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                    Text="Clientes"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,10,0,15"
+                    FontSize="30"
+                    FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,0">
+                    <VerticalStackLayout>
+                        <Label 
+                            Text="Cliente"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,0,10"
+                            FontSize="15"/>
+                        
+                        <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            HorizontalOptions="Start"
+                            WidthRequest="400">
+                            <Picker x:Name="clientPickker" HorizontalOptions="Fill">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        
+                                        <x:String>Elton</x:String>
+                                        <x:String>Débora</x:String>
+                                        <x:String>Xuliana</x:String>
+                                        <x:String>Drielle</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Margin="0,0,50,0">                            
+                            <Label 
+                                Text="Nome"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,20,0,10"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                HorizontalOptions="Fill"
+                                Padding="5,0,0,0">
+
+                                <Entry x:Name="ClientName" Text="{Binding Name, Mode=TwoWay}" 
+                                    Margin="5,5,5,0" 
+                                       Placeholder="Insira o nome do cliente" 
+                                       FontSize="15"
+                                       WidthRequest="400" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>                            
+                            <Label 
+                                Text="Telefone"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,20,0,10"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                HorizontalOptions="Fill">
+
+                                <Entry x:Name="ClientNumber" Text="{Binding Telefone, Mode=TwoWay}" Keyboard="Telephone"
+                                    Margin="5,5,5,0" 
+                                       Placeholder="(81) 9 9999 9999" 
+                                       FontSize="15"
+                                       MaxLength="16"
+                                       WidthRequest="140">
+                                    <Entry.Behaviors>
+                                        <toolkit:MaskedBehavior Mask="(XX) X XXXX-XXXX" />
+                                    </Entry.Behaviors>
+                                </Entry>
+                                </Border>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <BoxView
+                             HorizontalOptions="Fill"
+                             HeightRequest="2"
+                             Margin="20,30,20,30"/>
+
+                    <HorizontalStackLayout Spacing="450" HorizontalOptions="Center">
+                        <Button
+                            x:Name="BackButton"
+                            Clicked="BackButton_Clicked"
+                            Text="Voltar"
+                            BackgroundColor="DarkSlateGrey" />
+
+                        <Button
+                            x:Name="SaveButton"
+                            Clicked="SaveButton_Clicked"
+                            Text="Salvar"
+                            BackgroundColor="Green"/>
+                    </HorizontalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
 </ContentPage>
