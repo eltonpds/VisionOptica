@@ -1,12 +1,188 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="VisionOptica.Views.CrudLensView"
-             Title="CrudLensView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <Grid RowDefinitions="2*,2" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,20" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                Text="Lentes"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start"
+                Padding="5,10,0,15"
+                FontSize="30"
+                FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,0">
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Margin="0,0,100,0">
+                            <Label 
+                            Text="Marca"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,20,50,10"
+                            FontSize="15"/>
+
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            HorizontalOptions="Fill"
+                            Padding="5,0,0,0">
+
+                                <Picker x:Name="MarkPicker" HorizontalOptions="Fill" Margin="5,5,5,0" WidthRequest="200">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+
+                                            <x:String>"Polo K"</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Margin="0,0,50,0">
+                            <Label 
+                                Text="Nome da Lente"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,20,0,10"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                HorizontalOptions="Fill"
+                                Padding="5,0,0,0">
+                                <Entry x:Name="LenseName" Text="{Binding LenseName, Mode=TwoWay}" 
+                                    Margin="5,5,5,0" 
+                                    Placeholder="Insira o nome da lente" 
+                                    FontSize="15"
+                                    WidthRequest="250" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Margin="0,0,50,0">
+                            <Label 
+                                Text="Valor"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,20,0,10"
+                                FontSize="15"/>     
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                HorizontalOptions="Fill"
+                                Padding="5,0,0,0">
+
+                                <Entry x:Name="MarkValue" Text="{Binding MarkValue, Mode=TwoWay}" 
+                                    Margin="5,5,5,0" 
+                                    Placeholder="R$ 0,00" 
+                                    FontSize="15"
+                                    WidthRequest="100"
+                                    Keyboard="Numeric">
+                                    <Entry.Behaviors>
+                                        <toolkit:MaskedBehavior Mask="R$ XXX,XX" />
+                                    </Entry.Behaviors>
+                                </Entry>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Margin="0,0,30,0">
+                            <Label 
+                                 Text="Dias de Previsão de Entrega"
+                                 VerticalOptions="Center" 
+                                 HorizontalOptions="Start"
+                                 Padding="0,20,0,10"
+                                 FontSize="15"/>
+
+                            <Border 
+                                 StrokeThickness="2" 
+                                 StrokeShape="RoundRectangle 20,20,20,20" 
+                                 HorizontalOptions="Start"
+                                 Padding="5,0,0,0">
+                                <Entry x:Name="LenseDeliveryDay" Text="{Binding LenseDeliveryDay, Mode=TwoWay}" 
+                                     Margin="5,5,5,0" 
+                                     Placeholder="0" 
+                                     FontSize="15"
+                                     WidthRequest="100" />
+                            </Border>
+                        </VerticalStackLayout>    
+                    <HorizontalStackLayout>
+                        <Label 
+                            Text="Lente de Sol"
+                            VerticalOptions="Start" 
+                            HorizontalOptions="Start"
+                            Padding="0,20,0,0"
+                            FontSize="15"/>
+
+                        <Switch IsToggled="False" VerticalOptions="Start" Margin="15,10,0,0">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="On">
+                                            <VisualState.Setters>
+                                                <Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource Gray100}}" />
+                                                <Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource SwitchThumbOn}}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Off">
+                                            <VisualState.Setters>
+                                                <Setter Property="ThumbColor" Value="Red" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </Switch>
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label 
+                            Text="Observações"
+                            VerticalOptions="Start" 
+                            HorizontalOptions="Start"
+                            Padding="0,20,0,10"
+                            FontSize="15"/>
+
+                        <Border
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            HorizontalOptions="Start"
+                            Padding="2,2,10,0">
+                            <Editor x:Name="editor"
+                                Placeholder="Observações"
+                                WidthRequest="600"
+                                HeightRequest="70"
+                                TextChanged="OnEditorTextChanged"
+                                Completed="OnEditorCompleted" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <BoxView HorizontalOptions="Fill"
+                    HeightRequest="2"
+                    Margin="10,30,10,30"/>
+
+                    <HorizontalStackLayout Spacing="300" HorizontalOptions="Center">
+                        <Button
+                            x:Name="BackButton"
+                            Clicked="BackButton_Clicked"
+                            Text="Voltar"
+                            BackgroundColor="DarkSlateGrey" />
+
+                        <Button
+                            x:Name="SaveButton"
+                            Clicked="SaveButton_Clicked"
+                            Text="Salvar"
+                            BackgroundColor="Green"/>
+                    </HorizontalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
 </ContentPage>
