@@ -52,7 +52,7 @@
     <FlyoutItem Title="Tela de Usuário">
         <ShellContent
         ContentTemplate="{DataTemplate local:CrudUserView}"
-            Route="crudLens"/>
+            Route="crudUserView"/>
     </FlyoutItem>
 
     <ShellContent

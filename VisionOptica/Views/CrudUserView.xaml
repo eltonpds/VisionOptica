@@ -2,7 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="VisionOptica.Views.CrudUserView"
-                      BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+                      BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="750">
 
     <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
         <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
@@ -15,10 +16,10 @@
                 FontSize="30"
                 FontAttributes="Bold"/>
 
-                <StackLayout Padding="10,0,0,0">
-                    <VerticalStackLayout>
+                <StackLayout Padding="10,0,0,10">
+                    <VerticalStackLayout Padding="0,0,0,10">
                         <Label 
-                        Text="Usuário"
+                        Text="Filtrar por Usuário"
                         VerticalOptions="Center" 
                         HorizontalOptions="Start"
                         Padding="0,10,0,10"
@@ -43,7 +44,41 @@
                         </Border>
                     </VerticalStackLayout>
 
-                    <HorizontalStackLayout>
+                    <VerticalStackLayout>
+                        <!-- Cabeçalho da Tabela -->
+
+                        <Border 
+                            StrokeShape="RoundRectangle 10,10,0,0" 
+                            HorizontalOptions="Start"
+                            WidthRequest="620">
+                            <Grid ColumnDefinitions="150, 150, 150, 50" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Usuário" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Perfil" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Grid.ColumnSpan="2" Text="Ações" FontAttributes="Bold"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Linhas da Tabela -->
+                        <CollectionView x:Name="users" ItemsSource="{Binding Users}" WidthRequest="620" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                        <Border Padding="0,0,0,0">
+                                    <Grid ColumnDefinitions="155, 150, 165, 0, 64" Padding="10">
+
+                                        <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Username}" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" Text="{Binding ProfileString}" VerticalOptions="Center" />
+                                        <Image Grid.Column="3" Source="edit_icon.png" WidthRequest="32" HeightRequest="32" VerticalOptions="Center" Aspect="AspectFit" />
+                                        <Image Grid.Column="4" Source="delete_icon.png" WidthRequest="32" HeightRequest="32" Aspect="AspectFit" />
+                                    </Grid>
+                                        </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!--<HorizontalStackLayout>
                         <VerticalStackLayout Margin="0,0,50,0">
                             <Label 
                             Text="Nome"
@@ -110,25 +145,19 @@
                                     Keyboard="Password"/>
                             </Border>
                         </VerticalStackLayout>
-                    </HorizontalStackLayout>
+                    </HorizontalStackLayout>-->
 
                     <BoxView
                          HorizontalOptions="Fill"
                          HeightRequest="2"
                          Margin="20,30,20,30"/>
 
-                    <HorizontalStackLayout Spacing="500" HorizontalOptions="Center">
+                    <HorizontalStackLayout Spacing="500" HorizontalOptions="Start">
                         <Button
                         x:Name="BackButton"
                         Clicked="BackButton_Clicked"
                         Text="Voltar"
                         BackgroundColor="DarkSlateGrey" />
-
-                        <Button
-                        x:Name="SaveButton"
-                        Clicked="SaveButton_Clicked"
-                        Text="Salvar"
-                        BackgroundColor="Green"/>
                     </HorizontalStackLayout>
                 </StackLayout>
             </VerticalStackLayout>

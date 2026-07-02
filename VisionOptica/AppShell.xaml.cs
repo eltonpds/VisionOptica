@@ -8,9 +8,9 @@ namespace VisionOptica
         {
             InitializeComponent();
 
-            //Routing.RegisterRoute("home", typeof(HomeView));
-            //Routing.RegisterRoute("serviceOrder", typeof(ServiceOrderView));
-            //Routing.RegisterRoute("crudFrame", typeof(CrudFrameView));
+            Routing.RegisterRoute("home", typeof(HomeView));
+
+            Routing.RegisterRoute("crudUserView", typeof(CrudUserView));
         }
     }
 }
