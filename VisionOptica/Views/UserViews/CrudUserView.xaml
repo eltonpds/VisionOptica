@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VisionOptica.Views.UserViews.CrudUserView"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="600">
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                Text="Usuário"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start"
+                Padding="0,10,0,15"
+                FontSize="30"
+                FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,10">
+                    <HorizontalStackLayout>                        
+                        <VerticalStackLayout Padding="0,0,0,10">
+                            <Label 
+                            Text="Filtrar por Usuário"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,0,10"
+                            FontSize="15"/>
+
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            HorizontalOptions="Start"
+                            WidthRequest="300">
+                                <Picker x:Name="clientPickker" HorizontalOptions="Fill">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+
+                                            <x:String>Elton</x:String>
+                                            <x:String>Débora</x:String>
+                                            <x:String>Xuliana</x:String>
+                                            <x:String>Drielle</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button
+                            x:Name="NewUser"
+                            Clicked="NewUserButton_Clicked"
+                            Text="Novo Usuário"
+                            BackgroundColor="Green"
+                            HeightRequest="25"
+                            FontAttributes="Bold"
+                            Margin="200,25,0,0"/>
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Border 
+                            StrokeShape="RoundRectangle 10,10,0,0" 
+                            HorizontalOptions="Start"
+                            WidthRequest="620">
+                            <Grid ColumnDefinitions="150, 150, 150, 50" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Usuário" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Perfil" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Grid.ColumnSpan="2" Text="Ações" FontAttributes="Bold"/>
+                            </Grid>
+                        </Border>
+
+                        <CollectionView x:Name="users" ItemsSource="{Binding Users}" WidthRequest="620" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="0,0,0,0">
+                                        <Grid ColumnDefinitions="155, 150, 165, 0, 64" Padding="10">
+
+                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding Username}" VerticalOptions="Center" />
+                                            <Label Grid.Column="2" Text="{Binding ProfileString}" VerticalOptions="Center" />
+                                            <Image Grid.Column="3" Source="edit_icon.png" WidthRequest="32" HeightRequest="32" VerticalOptions="Center" Aspect="AspectFit" />
+                                            <Image Grid.Column="4" Source="delete_icon.png" WidthRequest="32" HeightRequest="32" Aspect="AspectFit" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

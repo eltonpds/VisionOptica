@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VisionOptica.Views.UserViews.CreateUserView"
+             Title="Cadastrar novo usuário"
+             Shell.NavBarIsVisible="False"
+             Shell.PresentationMode="ModalAnimated"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="620">
+
+    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="500">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="30,10,0,50" BackgroundColor="White">
+            <VerticalStackLayout Margin="0,0,50,0">
+            <Label 
+                Text="Novo Usuário"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start"
+                Padding="0,10,0,0"
+                FontSize="30"
+                FontAttributes="Bold"/>
+            <Label 
+                 Text="Nome"
+                 VerticalOptions="Center" 
+                 HorizontalOptions="Start"
+                 Padding="0,20,0,10"
+                 FontSize="15"/>
+
+            <Border 
+                 StrokeThickness="2" 
+                 StrokeShape="RoundRectangle 20,20,20,20" 
+                 HorizontalOptions="Fill"
+                 Padding="5,0,0,0">
+
+                <Entry x:Name="ClientName" Text="{Binding Name, Mode=TwoWay}" 
+                     Margin="5,5,0,0" 
+                        Placeholder="Insira o nome" 
+                        FontSize="15" />
+            </Border>
+
+            <Label 
+                 Text="Usuário"
+                 VerticalOptions="Center" 
+                 HorizontalOptions="Start"
+                 Padding="0,20,0,10"
+                 FontSize="15"/>
+
+            <Border 
+                 StrokeThickness="2" 
+                 StrokeShape="RoundRectangle 20,20,20,20" 
+                 HorizontalOptions="Fill"
+                 Padding="5,0,0,0">
+
+                <Entry x:Name="UserName" Text="{Binding UserName, Mode=TwoWay}" 
+                     Margin="5,5,0,0" 
+                        Placeholder="Insira o usuário" 
+                        FontSize="15" />
+            </Border>
+
+            <Label 
+                 Text="Senha"
+                 VerticalOptions="Center" 
+                 HorizontalOptions="Start"
+                 Padding="0,20,0,10"
+                 FontSize="15"/>
+
+            <Border 
+                 StrokeThickness="2" 
+                 StrokeShape="RoundRectangle 20,20,20,20" 
+                 HorizontalOptions="Fill"
+                 Padding="5,0,0,0">
+
+                <Entry x:Name="UserPassword" Text="{Binding UserPassword, Mode=TwoWay}" 
+                         Margin="5,5,0,0" 
+                         Placeholder="Insira senha" 
+                         FontSize="15"
+                         Keyboard="Password"/>
+            </Border>
+
+                <Button
+                x:Name="SaveUser"
+                Clicked="SaveUser_Clicked"
+                Text="Salvar"
+                BackgroundColor="Green"
+                HeightRequest="25"
+                FontAttributes="Bold"
+                    Margin="0,35,0,0"/>
+            </VerticalStackLayout>
+        </Border>
+    </HorizontalStackLayout>
+</ContentPage>

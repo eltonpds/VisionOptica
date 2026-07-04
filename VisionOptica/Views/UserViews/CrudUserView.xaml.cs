@@ -1,11 +1,10 @@
 using System.Collections.ObjectModel;
-using VisionOptica.Model;
 using VisionOptica.Model.Enums;
+using VisionOptica.Model;
 using VisionOptica.Repository;
 
-namespace VisionOptica.Views;
+namespace VisionOptica.Views.UserViews;
 
-[QueryProperty(nameof(View), "crudUsers")]
 public partial class CrudUserView : ContentPage
 {
     UserRepository repository;
@@ -35,12 +34,8 @@ public partial class CrudUserView : ContentPage
 
     }
 
-    private void SaveButton_Clicked(object sender, EventArgs e)
+    private async void NewUserButton_Clicked(object sender, EventArgs e)
     {
-        //if (user is not null)
-        //{
-        //    await repository.SaveUserAsync(user);
-        //    await Shell.Current.GoToAsync("..");
-        //}
+        await Navigation.PushModalAsync(new CreateUserView(), animated: true);
     }
 }
