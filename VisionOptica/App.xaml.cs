@@ -18,7 +18,16 @@ namespace VisionOptica
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            var displayInfo = DeviceDisplay.Current.MainDisplayInfo;
+
+            var window = new Window(new AppShell());
+
+            window.Width = 800;
+            window.Height = 600;
+            window.X = (displayInfo.Width / displayInfo.Density - window.Width) / 2;
+            window.Y = (displayInfo.Height / displayInfo.Density - window.Height) / 2;
+
+            return window;
         }
     }
 }

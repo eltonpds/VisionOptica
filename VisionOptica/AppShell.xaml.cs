@@ -1,4 +1,5 @@
 ﻿using VisionOptica.Views;
+using VisionOptica.Views.UserViews;
 
 namespace VisionOptica
 {
@@ -8,9 +9,8 @@ namespace VisionOptica
         {
             InitializeComponent();
 
-            Routing.RegisterRoute("home", typeof(HomeView));
-
             Routing.RegisterRoute("crudUserView", typeof(CrudUserView));
+            Routing.RegisterRoute("createUserView", typeof(CreateUserView));
         }
     }
 }
