@@ -84,7 +84,10 @@
                     </Border>
                     
                     <HorizontalStackLayout>
-                        <CheckBox x:Name="ShowHidePassword" CheckedChanged="ShowHidePassword_CheckedChanged" />
+                        <CheckBox 
+                            x:Name="ShowHidePassword"                            
+                            Color="LightGray"
+                            CheckedChanged="ShowHidePassword_CheckedChanged" />
                         <Label Text="Mostrar Senha" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
