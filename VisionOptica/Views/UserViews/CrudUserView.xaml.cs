@@ -14,6 +14,7 @@ public partial class CrudUserView : ContentPage
 
         BindingContext = userViewModel;
         _userService = userService;
+        DropdownBorder.IsVisible = false;
     }
 
     private async void NewUserButton_Clicked(object sender, EventArgs e)
@@ -39,7 +40,8 @@ public partial class CrudUserView : ContentPage
                 .ToList();
 
             UsersList.ItemsSource = result;
-            UsersList.IsVisible = result.Any(); 
+            UsersList.IsVisible = result.Any();
+            DropdownBorder.IsVisible = result.Any();
         }
     }
 
@@ -59,6 +61,7 @@ public partial class CrudUserView : ContentPage
         {
             FilterSearchBar.Text = selectedUser; // Preenche o campo com a escolha
             UsersList.IsVisible = false;       // Fecha a lista
+            DropdownBorder.IsVisible = false;
             UserGrid.ItemsSource = userList;
         }
 

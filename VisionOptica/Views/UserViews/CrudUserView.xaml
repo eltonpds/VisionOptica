@@ -39,24 +39,30 @@
                             FontSize="15"/>
 
                             <Border 
-                            StrokeThickness="2" 
-                            StrokeShape="RoundRectangle 20,20,20,20" 
-                            WidthRequest="300">
-                                <SearchBar x:Name="FilterSearchBar"
-                                       Placeholder="Digite para buscar..."
-                                       TextChanged="OnSearchBarTextChanged" />
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                    <SearchBar x:Name="FilterSearchBar"
+                                           Placeholder="Digite para buscar..."
+                                           TextChanged="OnSearchBarTextChanged" />
                             </Border>
 
+                            <Border x:Name="DropdownBorder"
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
                             <CollectionView x:Name="UsersList"
                                     SelectionMode="Single"
                                     SelectionChanged="OnSelectionChanged"
-                                    IsVisible="False">
+                                    IsVisible="False"
+                                    BackgroundColor="LightGrey">
                                 <CollectionView.ItemTemplate>
                                     <DataTemplate x:DataType="model:User">
                                             <Label Text="{Binding Name}" Padding="10" FontSize="16" />
-                                        </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                            </Border>
                         </VerticalStackLayout>
 
                         <Button
