@@ -1,0 +1,108 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
+using VisionOptica.Model;
+using VisionOptica.Services;
+
+namespace VisionOptica.ViewModel
+{
+    public partial class UserViewModel: ObservableObject
+    {
+        private readonly IUserService _userService;
+        public ObservableCollection<User> Users { get; set; } = new();
+
+        [ObservableProperty]
+        private string _name;
+        [ObservableProperty]
+        private string _username;
+        [ObservableProperty]
+        private string _password;
+
+        public UserViewModel(IUserService userService)
+        {
+            this._userService = userService;
+        }
+
+        [RelayCommand]
+        public async Task GetUsers()
+        {
+            Users.Clear();
+
+            try
+            {
+                await _userService.InitializeAsync();
+                var users = await _userService.GetUsersAsync();
+
+                if (users.Any())
+                {
+                    foreach (var user in users)
+                    {
+                        Users.Add(user);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
+            }
+        }
+
+        [RelayCommand]
+        private async Task CreateUser()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(Name))
+                {
+                    User user = new()
+                    {
+                        Name = Name,
+                        Username = Username,
+                        Password = Password
+                    };
+
+                    await _userService.InitializeAsync();
+                    await _userService.CreateUserAsync(user);
+                    await _userService.GetUsersAsync();
+
+                    await Shell.Current.GoToAsync("..");
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlertAsync("Erro", "Campos não preenchidos", "OK");
+                }
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
+            }
+        }
+
+        [RelayCommand]
+        private async Task UpdateUser(User user) =>
+       await Shell.Current.GoToAsync("updateUserView",animate: true, new Dictionary<string, object>
+        {
+            {"UserObject", user }
+        });
+
+        [RelayCommand]
+        private async Task DeleteUser(User user)
+        {
+            var result = await Shell.Current.DisplayAlertAsync("Deletar", $"Confirma exclusão do usuário : \n\n \"{user.Name}\"?", "Sim", "Não");
+
+            if (result is true)
+            {
+                try
+                {
+                    await _userService.InitializeAsync();
+                    await _userService.DeleteUserAsync(user);
+                    await GetUsers();
+                }
+                catch (Exception ex)
+                {
+                    await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
+                }
+            }
+        }
+    }
+}
