@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="VisionOptica.Views.UserViews.CrudUserView"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+            xmlns:model="clr-namespace:VisionOptica.Model"
+            xmlns:vm="clr-namespace:VisionOptica.ViewModel"
+            x:DataType="vm:UserViewModel"
+            x:Class="VisionOptica.Views.UserViews.CrudUserView"
+             x:Name="UserViewModel"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
              HeightRequest="600">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                BindingContext="{Binding Source={x:Reference UserViewModel}, Path=BindingContext}"
+                Command="{Binding GetUsersCommand}"  />
+    </ContentPage.Behaviors>
 
     <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
         <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
@@ -30,56 +41,70 @@
                             <Border 
                             StrokeThickness="2" 
                             StrokeShape="RoundRectangle 20,20,20,20" 
-                            HorizontalOptions="Start"
                             WidthRequest="300">
-                                <Picker x:Name="clientPickker" HorizontalOptions="Fill">
-                                    <Picker.ItemsSource>
-                                        <x:Array Type="{x:Type x:String}">
-
-                                            <x:String>Elton</x:String>
-                                            <x:String>Débora</x:String>
-                                            <x:String>Xuliana</x:String>
-                                            <x:String>Drielle</x:String>
-                                        </x:Array>
-                                    </Picker.ItemsSource>
-                                </Picker>
+                                <SearchBar x:Name="FilterSearchBar"
+                                       Placeholder="Digite para buscar..."
+                                       TextChanged="OnSearchBarTextChanged" />
                             </Border>
+
+                            <CollectionView x:Name="UsersList"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnSelectionChanged"
+                                    IsVisible="False">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:User">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
                         </VerticalStackLayout>
 
                         <Button
                             x:Name="NewUser"
-                            Clicked="NewUserButton_Clicked"
                             Text="Novo Usuário"
                             BackgroundColor="Green"
                             HeightRequest="25"
                             FontAttributes="Bold"
-                            Margin="200,25,0,0"/>
+                            Margin="100,25,0,0"
+                            Clicked="NewUserButton_Clicked" />
                     </HorizontalStackLayout>
 
                     <VerticalStackLayout>
                         <Border 
                             StrokeShape="RoundRectangle 10,10,0,0" 
                             HorizontalOptions="Start"
-                            WidthRequest="620">
-                            <Grid ColumnDefinitions="150, 150, 150, 50" Padding="10" BackgroundColor="LightGray">
+                            WidthRequest="520">
+                            <Grid ColumnDefinitions="200, 200, 100" Padding="10" BackgroundColor="LightGray">
                                 <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
                                 <Label Grid.Column="1" Text="Usuário" FontAttributes="Bold"/>
-                                <Label Grid.Column="2" Text="Perfil" FontAttributes="Bold"/>
-                                <Label Grid.Column="3" Grid.ColumnSpan="2" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" />
                             </Grid>
                         </Border>
 
-                        <CollectionView x:Name="users" ItemsSource="{Binding Users}" WidthRequest="620" HorizontalOptions="Start">
+                        <CollectionView x:Name="UserGrid" ItemsSource="{Binding Users}" WidthRequest="520" HorizontalOptions="Start">
                             <CollectionView.ItemTemplate>
-                                <DataTemplate>
+                                <DataTemplate x:DataType="model:User">
                                     <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="155, 150, 165, 0, 64" Padding="10">
-
+                                        <Grid ColumnDefinitions="200, 200, 50, 50" Padding="10">
                                             <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
                                             <Label Grid.Column="1" Text="{Binding Username}" VerticalOptions="Center" />
-                                            <Label Grid.Column="2" Text="{Binding ProfileString}" VerticalOptions="Center" />
-                                            <Image Grid.Column="3" Source="edit_icon.png" WidthRequest="32" HeightRequest="32" VerticalOptions="Center" Aspect="AspectFit" />
-                                            <Image Grid.Column="4" Source="delete_icon.png" WidthRequest="32" HeightRequest="32" Aspect="AspectFit" />
+                                            <ImageButton Grid.Column="2"
+                                                Source="edit_icon.png"
+                                                SemanticProperties.Description="Editar usuário"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=UpdateUserCommand}"
+                                                CommandParameter="{Binding .}" />
+                                            <ImageButton Grid.Column="3"
+                                                Source="delete_icon.png"
+                                                SemanticProperties.Description="Apagar usuário"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=DeleteUserCommand}"
+                                                CommandParameter="{Binding .}"/>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

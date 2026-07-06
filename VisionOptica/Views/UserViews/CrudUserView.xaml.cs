@@ -1,41 +1,67 @@
-using System.Collections.ObjectModel;
-using VisionOptica.Model.Enums;
 using VisionOptica.Model;
-using VisionOptica.Repository;
+using VisionOptica.Services;
+using VisionOptica.ViewModel;
 
 namespace VisionOptica.Views.UserViews;
 
 public partial class CrudUserView : ContentPage
 {
-    UserRepository repository;
-    public ObservableCollection<User> Users { get; set; }
+    private readonly IUserService _userService;
 
-    public CrudUserView(UserRepository userRepository)
+    public CrudUserView(UserViewModel userViewModel, IUserService userService)
 	{
 		InitializeComponent();
-        repository = userRepository;
 
-        Users = new ObservableCollection<User>
-        {
-            new User { Id = 0, Name = "Débora", Username = "debby", Password="123", ProfileString = ProfileEnum.Admin.DisplayName() },
-            new User { Id = 1, Name = "Mãe de Débora", Username = "mamusca", Password="456", ProfileString = ProfileEnum.Common.DisplayName() },
-            new User { Id = 2, Name = "Programador mais lindo do mundo", Username = "programadorlindo", Password="789", ProfileString = ProfileEnum.Common.DisplayName() }
-        };
-
-        BindingContext = this;
-    }
-
-    public void LoadUsers()
-    {
-    }
-
-    private void BackButton_Clicked(object sender, EventArgs e)
-    {
-
+        BindingContext = userViewModel;
+        _userService = userService;
     }
 
     private async void NewUserButton_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushModalAsync(new CreateUserView(), animated: true);
+        await Shell.Current.GoToAsync("createUserView", true);
+    }
+
+    private async void OnSearchBarTextChanged(object sender, TextChangedEventArgs e)
+    {
+        string filteredText = ((SearchBar)sender).Text;
+        var users = await _userService.GetUserByNameAsync(filteredText);
+        UsersList.ItemsSource = users;
+
+        if (users.Count() == 0 || string.IsNullOrEmpty(filteredText))
+        {
+            UsersList.IsVisible = false;
+            UserGrid.ItemsSource = users;
+        }
+        else
+        {
+            var result = users
+                .Where(x => x.Name.Contains(((SearchBar)sender).Text, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            UsersList.ItemsSource = result;
+            UsersList.IsVisible = result.Any(); 
+        }
+    }
+
+    private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        User user = (User)e.CurrentSelection.FirstOrDefault();
+        List<User> userList = new List<User>();
+
+        if(user is not null)
+        {
+            userList.Add(user);
+        }
+
+        //IEnumerable<User> users = userList.AsEnumerable<User>();
+
+        if (userList.Any() && userList.FirstOrDefault().Name is string selectedUser) //e.CurrentSelection.FirstOrDefault() is string selectedUser
+        {
+            FilterSearchBar.Text = selectedUser; // Preenche o campo com a escolha
+            UsersList.IsVisible = false;       // Fecha a lista
+            UserGrid.ItemsSource = userList;
+        }
+
+        ((CollectionView)sender).SelectedItem = null; // Limpa a seleção para reuso
     }
 }
