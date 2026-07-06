@@ -1,14 +1,31 @@
+using CommunityToolkit.Maui;
+using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
+using VisionOptica.Model.Enums;
+using VisionOptica.Services;
+using VisionOptica.ViewModel;
+
 namespace VisionOptica.Views.UserViews;
 
 public partial class CreateUserView : ContentPage
 {
-	public CreateUserView()
+    private readonly IUserService _userService;
+
+    public CreateUserView(UserViewModel userViewModel, IUserService userService)
 	{
 		InitializeComponent();
-	}
 
-    private async void SaveUser_Clicked(object sender, EventArgs e)
+        BindingContext = userViewModel;
+        _userService = userService;
+    }
+
+    private async void GoBack_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PopModalAsync(animated: true);
+        await Shell.Current.GoToAsync("..", true);
+    }
+
+    private void ShowHidePassword_CheckedChanged(object sender, EventArgs e)
+    {
+        PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
     }
 }
