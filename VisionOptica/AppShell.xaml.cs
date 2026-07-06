@@ -11,6 +11,7 @@ namespace VisionOptica
 
             Routing.RegisterRoute("crudUserView", typeof(CrudUserView));
             Routing.RegisterRoute("createUserView", typeof(CreateUserView));
+            Routing.RegisterRoute("updateUserView", typeof(UpdateUserView));
         }
     }
 }
