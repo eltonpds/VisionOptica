@@ -1,16 +1,22 @@
-using Microsoft.Maui.Controls.Shapes;
+using VisionOptica.Services;
+using VisionOptica.ViewModel;
 
 namespace VisionOptica.Views;
 
 public partial class LoginView : ContentPage
 {
-	public LoginView()
+    private readonly ILoginService _loginService;
+
+	public LoginView(ILoginService loginService, LoginViewModel loginViewModel)
     {
         InitializeComponent();
+
+        BindingContext = loginViewModel;
+        _loginService = loginService;
     }
 
-    private async void LoginButton_Clicked(object sender, EventArgs e)
+    private void ShowHidePassword_CheckedChanged(object sender, EventArgs e)
     {
-
+        PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
     }
 }

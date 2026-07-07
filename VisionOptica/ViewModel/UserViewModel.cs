@@ -43,7 +43,7 @@ namespace VisionOptica.ViewModel
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
+                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
             }
         }
 

@@ -15,6 +15,16 @@
         </Grid>
     </Shell.FlyoutHeader>
 
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:LoadingView}"
+        Route="loading" />
+
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate local:LoginView}"
+        Route="login" />
+    
     <FlyoutItem Title="Tela Principal">
         <ShellContent
         ContentTemplate="{DataTemplate local:HomeView}"
@@ -56,9 +66,4 @@
         ContentTemplate="{DataTemplate userView:CrudUserView}"
             Route="crudUserView" />
     </FlyoutItem>
-
-    <ShellContent
-        Title="Sair"
-        ContentTemplate="{DataTemplate local:LoginView}"
-        Route="logout" />
 </Shell>
