@@ -11,20 +11,13 @@
     <Shell.FlyoutHeader>
         <Grid HeightRequest="100">
             <Label FontSize="20" FontAttributes="Bold">Menu</Label>
-            <Image Source="dotnet_bot.png" />
+            <Label 
+                x:Name="HelloLoggedUser"
+                FontSize="15"
+                Margin="10,40,0,0"/>
         </Grid>
     </Shell.FlyoutHeader>
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:LoadingView}"
-        Route="loading" />
-
-    <ShellContent
-        Title="Login"
-        ContentTemplate="{DataTemplate local:LoginView}"
-        Route="login" />
-    
     <FlyoutItem Title="Tela Principal">
         <ShellContent
         ContentTemplate="{DataTemplate local:HomeView}"
