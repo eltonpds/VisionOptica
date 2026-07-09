@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Xml;
 using VisionOptica.Model;
 
 namespace VisionOptica
@@ -17,6 +18,35 @@ namespace VisionOptica
             // Transforma o JSON de volta na classe UserSession
             return JsonSerializer.Deserialize<User>(userJson);
 
+        }
+
+        public static string ReduceFullNameToOnlyTwoWords(string name)
+        {
+            string[] arrayOfNames = name.Split(separator: " ", options: StringSplitOptions.TrimEntries);
+
+            if (arrayOfNames.Length >= 3)
+                return string.Concat(arrayOfNames[0], " ", arrayOfNames[arrayOfNames.Length - 1]);
+
+            else
+                return name;
+        }
+
+        public static List<T> ReduceEveryNameToTwoWords<T>(List<T> listOfObject) where T: IModificated
+        {
+            foreach (T item in listOfObject)
+            {
+                item.Name = ReduceFullNameToOnlyTwoWords(item.Name);
+            }
+
+            return listOfObject;
+        }
+
+        public static string IfNoNumberReplaceWithNoNumberString(string adressNumber)
+        {
+            if (string.IsNullOrEmpty(adressNumber) || string.IsNullOrWhiteSpace(adressNumber) || int.Parse(adressNumber).Equals(0))
+                return "S/N";
+            else
+                return adressNumber;
         }
     }
 }
