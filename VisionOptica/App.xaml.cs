@@ -24,10 +24,11 @@ namespace VisionOptica
 
             var window = new Window(new AppShell());
 
-            window.Width = 800;
-            window.Height = 600;
-            window.X = (displayInfo.Width / displayInfo.Density - window.Width) / 2;
-            window.Y = (displayInfo.Height / displayInfo.Density - window.Height) / 2;
+            window.Width = 1366+16;
+            window.Height = 688+40;
+            window.X = -8;
+            window.Y = 0;
+            //window.IsMaximizable = true;
 
             return window;
         }

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.FrameManufacturerViewModels"
+             xmlns:model="clr-namespace:VisionOptica.Model" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="vm:FrameManufacturerViewModel"
+             x:Class="VisionOptica.Views.FrameManufacturerViews.ReadFrameManufacturerView"
+             x:Name="FrameManufacturerViewModel"
+             Shell.NavBarIsVisible="False"
+             HeightRequest="700"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+            BindingContext="{Binding Source={x:Reference FrameManufacturerViewModel}, Path=BindingContext}"
+            Command="{Binding GetFrameManufacturersCommand}"  />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+        Text="Marca de Armações"
+        VerticalOptions="Center" 
+        HorizontalOptions="Start"
+        Padding="0,10,0,15"
+        FontSize="30"
+        FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,10">
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Padding="0,0,0,10">
+                            <Label 
+                    Text="Filtrar por Marca"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,10,0,10"
+                    FontSize="15"/>
+
+                            <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        WidthRequest="300">
+                                <SearchBar x:Name="FilterSearchBar"
+                                   Placeholder="Digite para buscar..."
+                                   TextChanged="OnSearchBarTextChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorder"
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        WidthRequest="300">
+                                <CollectionView x:Name="FrameManufacturersList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged"
+                            IsVisible="False"
+                            BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:FrameManufacturer">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button
+                    x:Name="NewFrameManufacturer"
+                    Text="Nova Marca"
+                    BackgroundColor="Green"
+                    HeightRequest="25"
+                    FontAttributes="Bold"
+                    Margin="100,25,0,0"
+                    Clicked="NewFrameManufacturerButton_Clicked" />
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Border 
+                    StrokeShape="RoundRectangle 10,10,0,0" 
+                    HorizontalOptions="Start"
+                    WidthRequest="520">
+                            <Grid ColumnDefinitions="270, 100" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Marca" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" />
+                            </Grid>
+                        </Border>
+
+                        <CollectionView x:Name="FrameManufacturerGrid" ItemsSource="{Binding FrameManufacturers}" WidthRequest="520" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="model:FrameManufacturer">
+                                    <Border Padding="0,0,0,0">
+                                        <Grid ColumnDefinitions="270, 50, 50" Padding="10">
+                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                            <ImageButton Grid.Column="1"
+                                        Source="edit_icon.png"
+                                        SemanticProperties.Description="Editar marca"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        WidthRequest="32"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FrameManufacturerViewModel}}, Path=UpdateFrameManufacturerCommand}"
+                                        CommandParameter="{Binding .}" />
+                                            <ImageButton Grid.Column="2"
+                                        Source="delete_icon.png"
+                                        SemanticProperties.Description="Apagar marca"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        WidthRequest="32"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FrameManufacturerViewModel}}, Path=DeleteFrameManufacturerCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

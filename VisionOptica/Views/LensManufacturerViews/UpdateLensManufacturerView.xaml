@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.LensManufacturerViewModels" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="VisionOptica.Views.LensManufacturerViews.UpdateLensManufacturerView"
+             x:DataType="vm:UpdateLensManufacturerViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.PresentationMode="ModalAnimated"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="580">
+    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="450">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="30,10,0,50" BackgroundColor="White">
+            <VerticalStackLayout Margin="0,0,30,0">
+                <Label 
+            Text="Atualizar Usuário"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start"
+            Padding="0,10,0,0"
+            FontSize="30"
+            FontAttributes="Bold"/>
+                <Label 
+             Text="Nome"
+             VerticalOptions="Center" 
+             HorizontalOptions="Start"
+             Padding="0,10,0,0"
+             FontSize="15"/>
+
+                <Border 
+             StrokeThickness="2" 
+             StrokeShape="RoundRectangle 20,20,20,20" 
+             HorizontalOptions="Fill"
+             Padding="5,0,0,0">
+
+                    <Entry Text="{Binding LensManufacturer.Name}" 
+                 Margin="5,0,0,0" 
+                    Placeholder="Insira o nome" 
+                    FontSize="15" />
+                </Border>
+
+                <HorizontalStackLayout Margin="0,20,0,0">
+                    <Button
+                    x:Name="GoBack"
+                    Text="Voltar"
+                    BackgroundColor="Grey"
+                    HeightRequest="25"
+                    FontAttributes="Bold"
+                    Clicked="GoBack_Clicked" />
+
+                    <Button
+                    x:Name="UpdateLensManufacturer"
+                    Text="Atualizar"
+                    BackgroundColor="Green"
+                    HeightRequest="25"
+                    FontAttributes="Bold"
+                    Margin="90,0,0,0"
+                    Command="{Binding UpdateLensManufacturerCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </HorizontalStackLayout>
+</ContentPage>

@@ -2,15 +2,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="VisionOptica.Views.HomeView"
-             Title="Tela Principal">
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
             <Style TargetType="Button">
                 <Setter Property="FontSize" Value="20" />
                 <Setter Property="BorderColor" Value="DarkGray" />
-                <Setter Property="BackgroundColor" Value="Blue" />
-                <Setter Property="TextColor" Value="White" />
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="Black" />
                 <Setter Property="Margin" Value="10" />
             </Style>
             <Style TargetType="Label">
@@ -27,16 +28,19 @@
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
+            <RowDefinition Height="100"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200" />
-            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="250"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="btnServiceOrder" Grid.Row="0" Grid.Column="0" Text="Tela de O. S." />
-        <Button x:Name="btnCrudFrame"  Grid.Row="0" Grid.Column="1" Text="Tela de Armações" />
-        <Button x:Name="btnCrudLens"  Grid.Row="1" Grid.Column="0" Text="Tela de Lentes" />
-        <Button x:Name="btnCrudDoctor"  Grid.Row="1" Grid.Column="1" Text="Tela de Médicos" />
-        <Button x:Name="btnCrudDoctor"  Grid.Row="2" Grid.Column="0" Text="Tela de Clientes" />
-        <Button x:Name="btnCrudDoctor"  Grid.Row="2" Grid.Column="1" Text="Tela de Usuário" />
+        <Button x:Name="btnServiceOrder" Grid.Row="0" Grid.Column="0" Text="O. S." />
+        <Button x:Name="btnClientView"  Grid.Row="0" Grid.Column="1" Text="Clientes" />
+        <Button x:Name="btnCrudLens"  Grid.Row="1" Grid.Column="0" Text="Lentes" />
+        <Button x:Name="btnCrudFrame"  Grid.Row="1" Grid.Column="1" Text="Armações" />
+        <Button x:Name="btnLensManufacturerView"  Grid.Row="2" Grid.Column="0" Text="Marcas de Lentes" />
+        <Button x:Name="btnFrameManufacturerView"  Grid.Row="2" Grid.Column="1" Text="Marcas de Armações" />
+        <Button x:Name="btnDoctorView"  Grid.Row="3" Grid.Column="0" Text="Médicos" />
+        <Button x:Name="btnCrudUser"  Grid.Row="3" Grid.Column="1" Text="Usuário" />
     </Grid>
 </ContentPage>
