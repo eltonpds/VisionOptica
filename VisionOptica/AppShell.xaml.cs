@@ -1,5 +1,7 @@
 ﻿using VisionOptica.Model;
 using VisionOptica.Views;
+using VisionOptica.Views.ClientViews;
+using VisionOptica.Views.DoctorViews;
 using VisionOptica.Views.UserViews;
 
 namespace VisionOptica
@@ -15,6 +17,12 @@ namespace VisionOptica
             Routing.RegisterRoute("crudUserView", typeof(CrudUserView));
             Routing.RegisterRoute("createUserView", typeof(CreateUserView));
             Routing.RegisterRoute("updateUserView", typeof(UpdateUserView));
+            Routing.RegisterRoute("readDoctorView", typeof(ReadDoctorView));
+            Routing.RegisterRoute("createDoctorView", typeof(CreateDoctorView));
+            Routing.RegisterRoute("updateDoctorView", typeof(UpdateDoctorView));
+            Routing.RegisterRoute("readClientView", typeof(ReadClientView));
+            Routing.RegisterRoute("createClientView", typeof(CreateClientView));
+            Routing.RegisterRoute("updateClientView", typeof(UpdateClientView));
 
             User userSession = ExtensionMethods.GetUserSession();
             HelloLoggedUser.Text = $"Olá, {userSession.Name}";

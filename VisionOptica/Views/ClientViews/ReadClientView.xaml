@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.ClientViewModels"
+             xmlns:model="clr-namespace:VisionOptica.Model"
+             x:DataType="vm:ClientViewModel"
+             x:Class="VisionOptica.Views.ClientViews.ReadClientView"
+             x:Name="ClientViewModel"
+             Shell.NavBarIsVisible="False"
+             HeightRequest="700"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                BindingContext="{Binding Source={x:Reference ClientViewModel}, Path=BindingContext}"
+                Command="{Binding GetClientsCommand}"  />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+            Text="Clientes"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start"
+            Padding="0,10,0,15"
+            FontSize="30"
+            FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,10">
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Padding="0,0,0,10">
+                            <Label 
+                        Text="Filtrar por Usuário"
+                        VerticalOptions="Center" 
+                        HorizontalOptions="Start"
+                        Padding="0,10,0,10"
+                        FontSize="15"/>
+
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="300">
+                                <SearchBar x:Name="FilterSearchBar"
+                                       Placeholder="Digite para buscar..."
+                                       TextChanged="OnSearchBarTextChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorder"
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="300">
+                                <CollectionView x:Name="ClientsList"
+                                SelectionMode="Single"
+                                SelectionChanged="OnSelectionChanged"
+                                IsVisible="False"
+                                BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Client">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button
+                        x:Name="NewClient"
+                        Text="Novo Usuário"
+                        BackgroundColor="Green"
+                        HeightRequest="25"
+                        FontAttributes="Bold"
+                        Margin="100,25,0,0"
+                        Clicked="NewClientButton_Clicked" />
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Border 
+                        StrokeShape="RoundRectangle 10,10,0,0" 
+                        HorizontalOptions="Start"
+                        WidthRequest="520">
+                            <Grid ColumnDefinitions="200, 200, 100" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Usuário" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" />
+                            </Grid>
+                        </Border>
+
+                        <CollectionView x:Name="ClientGrid" ItemsSource="{Binding Clients}" WidthRequest="520" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="model:Client">
+                                    <Border Padding="0,0,0,0">
+                                        <Grid ColumnDefinitions="200, 200, 50, 50" Padding="10">
+                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding Telefon}" VerticalOptions="Center" />
+                                            <ImageButton Grid.Column="2"
+                                            Source="edit_icon.png"
+                                            SemanticProperties.Description="Editar cliente"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            WidthRequest="32"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientViewModel}}, Path=UpdateClientCommand}"
+                                            CommandParameter="{Binding .}" />
+                                            <ImageButton Grid.Column="3"
+                                            Source="delete_icon.png"
+                                            SemanticProperties.Description="Apagar cliente"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            WidthRequest="32"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientViewModel}}, Path=DeleteClientCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

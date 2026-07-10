@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="VisionOptica.Views.ClientViews.CreateClientView"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.PresentationMode="ModalAnimated"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="700">
+    
+    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="350">
+        <Border StrokeThickness="2" 
+                StrokeShape="RoundRectangle 20,20,20,20" 
+                Padding="30,10,0,50" 
+                BackgroundColor="White">
+            <VerticalStackLayout Margin="0,0,30,0">
+                <Label 
+            Text="Novo Cliente"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start"
+            Padding="0,10,0,0"
+            FontSize="30"
+            FontAttributes="Bold"/>
+                <Label 
+                    Text="Nome completo *"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,20,200,0"
+                    FontSize="15"/>
+
+                <Border 
+             StrokeThickness="2" 
+             StrokeShape="RoundRectangle 20,20,20,20" 
+             HorizontalOptions="Fill"
+             Padding="5,0,0,0">
+
+                    <Entry Text="{Binding Name, Mode=TwoWay}" 
+                 Margin="5,0,0,0" 
+                    Placeholder="Insira o nome" 
+                    FontSize="15" />
+                </Border>
+
+                <Label 
+                     Text="Telefone *"
+                     VerticalOptions="Center" 
+                     HorizontalOptions="Start"
+                     Padding="0,15,0,0"
+                     FontSize="15"/>
+
+                <Border 
+                    StrokeThickness="2" 
+                    StrokeShape="RoundRectangle 20,20,20,20" 
+                    HorizontalOptions="Fill"
+                    Padding="5,0,0,0">
+
+                    <Entry x:Name="ClientNumber" 
+                           Text="{Binding Telefon, Mode=TwoWay}" 
+                           Keyboard="Telephone"
+                            Margin="0,5,0,0" 
+                           Placeholder="(81) 9 9999 9999" 
+                           FontSize="15"
+                           MaxLength="16">
+                        <Entry.Behaviors>
+                            <toolkit:MaskedBehavior Mask="(XX) X XXXX-XXXX" />
+                        </Entry.Behaviors>
+                    </Entry>
+                </Border>
+
+                <HorizontalStackLayout Margin="0,20,0,0">
+                    <Button
+                        x:Name="GoBack"
+                        Text="Voltar"
+                        BackgroundColor="Grey"
+                        HeightRequest="25"
+                        FontAttributes="Bold"
+                        Clicked="GoBack_Clicked" />
+
+                    <Button
+                        x:Name="SaveClient"
+                        Text="Salvar"
+                        BackgroundColor="Green"
+                        HeightRequest="25"
+                        FontAttributes="Bold"
+                        Margin="60,0,0,0"
+                        Command="{Binding CreateClientCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </HorizontalStackLayout>
+</ContentPage>
