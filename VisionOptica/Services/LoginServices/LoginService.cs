@@ -1,7 +1,7 @@
 ﻿using SQLite;
 using VisionOptica.Model;
 
-namespace VisionOptica.Services
+namespace VisionOptica.Services.LoginServices
 {
     public class LoginService : ILoginService
     {

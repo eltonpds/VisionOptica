@@ -1,6 +1,6 @@
 ﻿using VisionOptica.Model;
 
-namespace VisionOptica.Services
+namespace VisionOptica.Services.LoginServices
 {
     public interface ILoginService
     {
