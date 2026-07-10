@@ -1,8 +1,11 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using VisionOptica.Services;
+using VisionOptica.Services.DoctorServices;
 using VisionOptica.ViewModel;
+using VisionOptica.ViewModel.DoctorViewModel;
 using VisionOptica.Views;
+using VisionOptica.Views.DoctorViews;
 using VisionOptica.Views.UserViews;
 
 namespace VisionOptica
@@ -14,17 +17,24 @@ namespace VisionOptica
             var builder = MauiApp.CreateBuilder();
 
             builder.Services.AddSingleton<LoginViewModel>();
-            builder.Services.AddSingleton<UserViewModel>();        
+            builder.Services.AddSingleton<UserViewModel>();     
+            builder.Services.AddSingleton<DoctorViewModel>();
+
             builder.Services.AddTransient<UpdateUserViewModel>();
+            builder.Services.AddTransient<UpdateDoctorViewModel>();
 
             builder.Services.AddTransient<LoadingView>();
             builder.Services.AddTransient<LoginView>();
             builder.Services.AddTransient<CrudUserView>();
             builder.Services.AddTransient<CreateUserView>();
             builder.Services.AddTransient<UpdateUserView>();
+            builder.Services.AddTransient<ReadDoctorView>();
+            builder.Services.AddTransient<CreateDoctorView>();
+            builder.Services.AddTransient<UpdateDoctorView>();
 
-            builder.Services.AddSingleton<IUserService, UserService>();
             builder.Services.AddSingleton<ILoginService, LoginService>();
+            builder.Services.AddSingleton<IUserService, UserService>();
+            builder.Services.AddSingleton<IDoctorService, DoctorService>();
 
             builder
                 .UseMauiApp<App>()
