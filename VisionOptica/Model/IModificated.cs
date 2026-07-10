@@ -2,6 +2,7 @@
 {
     public interface IModificated
     {
-        string Name { get; set; }
+        string? Name { get; set; }
+        string? ReducedName { get; set; }
     }
 }

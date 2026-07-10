@@ -10,6 +10,7 @@ namespace VisionOptica.Model
         public int Id { get; set; }
         [MaxLength(150), NotNull]
         public string Name { get; set; }
+        public string? ReducedName { get; set; }
         [MaxLength(200), NotNull]
         public string Adress { get; set; }
         [MaxLength(5), NotNull]

@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using CommunityToolkit.Maui.Core;
+using System.Text.Json;
 using System.Xml;
 using VisionOptica.Model;
 
@@ -35,7 +36,7 @@ namespace VisionOptica
         {
             foreach (T item in listOfObject)
             {
-                item.Name = ReduceFullNameToOnlyTwoWords(item.Name);
+                item.ReducedName = ReduceFullNameToOnlyTwoWords(item.Name);
             }
 
             return listOfObject;
