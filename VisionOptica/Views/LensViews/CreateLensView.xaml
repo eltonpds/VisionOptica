@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:model="clr-namespace:VisionOptica.Model" 
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.LensViewModels"
+             x:DataType="vm:LensViewModel"
+             x:Name="LensViewModel"
+             x:Class="VisionOptica.Views.LensViews.CreateLensView"
+             Shell.NavBarIsVisible="False"
+             Shell.PresentationMode="ModalAnimated"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="700">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                BindingContext="{Binding Source={x:Reference LensViewModel}, Path=BindingContext}"
+                Command="{Binding GetLensManufacturersForCreateNewLensCommand}"  />
+    </ContentPage.Behaviors>
+
+    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="700">
+        <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+            <Border StrokeThickness="2" 
+                StrokeShape="RoundRectangle 20,20,20,20" 
+                Padding="30,10,0,50" 
+                BackgroundColor="White">
+                <VerticalStackLayout Margin="0,0,30,0">
+                    <Label 
+                                Text="Nova Lente"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,0"
+                                FontSize="30"
+                                FontAttributes="Bold"/>
+
+                    <StackLayout>
+                        <HorizontalStackLayout WidthRequest="500">
+                            <VerticalStackLayout>
+                                <Label 
+                                Text="Marca *"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,20,50,0"
+                                FontSize="15"/>
+
+                                <Border 
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 20,20,20,20" 
+                                    WidthRequest="220"
+                                    Margin="0,0,40,0">
+                                    
+                                    <Picker x:Name="LensesManufacturerList" 
+                                        ItemsSource="{Binding LensManufacturerList}"
+                                        SelectedItem="{Binding SelectedLensManufacturer, Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Name}"  />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout>
+                                <Label 
+                                    Text="Nome *"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,20,190,0"
+                                    FontSize="15"/>
+
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     HorizontalOptions="Fill"
+                                     Padding="-5,0,0,0">
+
+                                    <Entry Text="{Binding Name, Mode=TwoWay}" 
+                                        Margin="5,0,0,0" 
+                                        Placeholder="Insira o nome" 
+                                        FontSize="15" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout>
+                            <VerticalStackLayout Padding="0,0,20,0">
+                                <Label 
+                                    Text="Preço *"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,20,50,0"
+                                    FontSize="15"/>
+
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     HorizontalOptions="Fill"
+                                     Margin="0,0,0,0">
+
+                                    <Entry x:Name="LensPrice" Text="{Binding Price, Mode=TwoWay}" 
+                                        Margin="-5,0,0,0" 
+                                        FontSize="15"
+                                        Placeholder="R$ 0,00"
+                                        MaxLength="6"
+                                        Keyboard="Numeric">
+                                        
+                                        <Entry.Behaviors>
+                                            <toolkit:MaskedBehavior Mask="XXX,XX" />
+                                        </Entry.Behaviors>
+                                    </Entry>
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout>
+                                <Label 
+                                    Text="Qtd dias p/ entregar *"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,20,20,0"
+                                    FontSize="15"/>
+
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     HorizontalOptions="Fill"
+                                     Padding="5,0,0,0"
+                                     Margin="0,0,0,0">
+
+                                    <Entry x:Name="EstimatedDeliveryDays" Text="{Binding EstimatedDeliveryDays, Mode=TwoWay}" 
+                                        Margin="-5,0,0,0" 
+                                        FontSize="15"
+                                        Placeholder="5"
+                                        MaxLength="3"
+                                        Keyboard="Numeric" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout>
+                                <StackLayout Margin="20,22,0,10">
+                                    <Label Text="Lente Solar?"
+                                        FontSize="15" />
+                                    <HorizontalStackLayout 
+                                        Margin="0,8,0,0">
+                                        <RadioButton Content="Não" Scale="1.1" IsChecked="{Binding IsNotSolar, Mode=TwoWay}" Value="No" />
+                                        <RadioButton Content="Sim" Scale="1.1" Margin="10,0,0,0" IsChecked="{Binding ItIsSolar, Mode=TwoWay}" Value="Yes" />
+                                    </HorizontalStackLayout>
+                                </StackLayout>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="Observação:" FontSize="15" />
+
+                            <StackLayout>
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     HorizontalOptions="Fill"
+                                     Padding="5,0,0,0"
+                                     Margin="0,0,0,0">
+                                    <Editor Text="{Binding Observation, Mode=TwoWay}"
+                                        Placeholder="..."
+                                        HeightRequest="100"
+                                        MaxLength="500"
+                                        Keyboard="Text" />
+                                </Border>
+                            </StackLayout>
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout Margin="0,20,0,0">
+                            <Button
+                                x:Name="GoBack"
+                                Text="Voltar"
+                                BackgroundColor="Grey"
+                                HeightRequest="25"
+                                FontAttributes="Bold"
+                                Clicked="GoBack_Clicked" />
+
+                            <Button
+                                x:Name="SaveLensManufacturer"
+                                Text="Salvar"
+                                BackgroundColor="Green"
+                                HeightRequest="25"
+                                FontAttributes="Bold"
+                                Margin="360,0,0,0"
+                                Command="{Binding CreateLensCommand}" />
+                        </HorizontalStackLayout>
+                    </StackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </HorizontalStackLayout>
+</ContentPage>

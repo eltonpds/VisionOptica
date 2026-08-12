@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.LensViewModels"
+             xmlns:model="clr-namespace:VisionOptica.Model" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="vm:LensViewModel"
+             x:Class="VisionOptica.Views.LensViews.ReadLensView"
+             x:Name="LensViewModel"
+             Shell.NavBarIsVisible="False"
+             HeightRequest="700"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+            BindingContext="{Binding Source={x:Reference LensViewModel}, Path=BindingContext}"
+            Command="{Binding GetLenssCommand}"  />
+    </ContentPage.Behaviors>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:BoolToObjectConverter 
+                x:Key="BoolToYesNoConverter" 
+                TrueObject="Sim" 
+                FalseObject="Não" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                    Text="Lentes"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,10,0,15"
+                    FontSize="30"
+                    FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,10">
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Padding="0,0,0,10">
+                            <Label 
+                                Text="Filtrar por Lentes"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,10"
+                                FontSize="15"/> 
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                    <SearchBar x:Name="FilterSearchBar"
+                                           Placeholder="Digite para buscar..."
+                                           TextChanged="OnSearchBarTextChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorder"
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        WidthRequest="300">
+                                <CollectionView x:Name="LensesList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged"
+                            IsVisible="False"
+                            BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Lens">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button
+                        x:Name="NewLens"
+                        Text="Nova Lente"
+                        BackgroundColor="Green"
+                        HeightRequest="25"
+                        FontAttributes="Bold"
+                        Margin="190,25,0,0"
+                        Clicked="NewLensButton_Clicked" />
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Border 
+                            StrokeShape="RoundRectangle 10,10,0,0" 
+                            HorizontalOptions="Start"
+                            WidthRequest="600">
+                            <Grid ColumnDefinitions="120, 120, 80, 70,100, 100" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Marca" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Preço" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Text="Lente Solar?" FontAttributes="Bold"/>
+                                <Label Grid.Column="4" Text="Prazo de Entrega" FontAttributes="Bold"/>
+                                <Label Grid.Column="5" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="6" />
+                            </Grid>
+                        </Border>
+
+                        <CollectionView x:Name="LensGrid" ItemsSource="{Binding LensesList}" WidthRequest="600" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="model:Lens">
+                                    <Border Padding="0,0,0,0">
+                                        <Grid ColumnDefinitions="120, 120,80, 70, 100, 50, 50" Padding="10">
+                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding ManufacturerName}" VerticalOptions="Center" />
+                                            <Label Grid.Column="2" Text="{Binding PriceNewCurrent}" VerticalOptions="Center" />
+                                            <Label Grid.Column="3" Text="{Binding SunLens, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
+                                            <Label Grid.Column="4" Text="{Binding DeliveryDays}" VerticalOptions="Center" />
+                                            <ImageButton Grid.Column="5"
+                                                Source="edit_icon.png"
+                                                SemanticProperties.Description="Editar lente"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensViewModel}}, Path=UpdateLensCommand}"
+                                                CommandParameter="{Binding .}" />
+                                            <ImageButton Grid.Column="6"
+                                                Source="delete_icon.png"
+                                                SemanticProperties.Description="Apagar lente"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensViewModel}}, Path=DeleteLensCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
