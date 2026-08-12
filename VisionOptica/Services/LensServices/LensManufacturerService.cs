@@ -30,6 +30,11 @@ namespace VisionOptica.Services.LensManufacturerServices
             return await _dbConnection.Table<LensManufacturer>().ToListAsync();
         }
 
+        public async Task<IEnumerable<LensManufacturer>> GetLensManufacturersForLensAsync()
+        {
+            return await _dbConnection.Table<LensManufacturer>().ToListAsync();
+        }
+
         public async Task<IEnumerable<LensManufacturer>> GetLensManufacturerByNameAsync(string name)
         {
             var lensManufacturer = await _dbConnection.Table<LensManufacturer>().Where(x => x.Name.Contains(name)).ToListAsync();
