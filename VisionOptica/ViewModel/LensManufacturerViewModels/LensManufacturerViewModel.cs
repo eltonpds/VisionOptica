@@ -1,7 +1,9 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Maui.Core.Extensions;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
+using VisionOptica.Services.LensManufacturerServices;
 using VisionOptica.Services.LensServices;
 
 namespace VisionOptica.ViewModel.LensManufacturerViewModels
@@ -13,6 +15,28 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
 
         [ObservableProperty]
         private string _name;
+
+        private LensManufacturer _lensManufacturerSelected;
+        public LensManufacturer LensManufacturerSelected
+        {
+            get => _lensManufacturerSelected;
+            set
+            {
+                if (SetProperty(ref _lensManufacturerSelected, value))
+                {
+                    // Dispara o comando sempre que o valor mudar e não for nulo
+                    if (value != null && GetLensManufacturerListForPickerCommand.CanExecute(value))
+                    {
+                        GetLensManufacturerListForPickerCommand.Execute(value);
+                    }
+                }
+            }
+        }
+
+        public LensManufacturerViewModel()
+        {
+            LensManufacturers = new ObservableCollection<LensManufacturer>();
+        }
 
         public LensManufacturerViewModel(ILensManufacturerService lensManufacturerService)
         {
@@ -97,6 +121,40 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
                     await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
                 }
             }
+        }
+
+        [RelayCommand]
+        private async Task GetLensManufacturerListForPicker()
+        {
+            try
+            {
+                LensManufacturerService lensManufacturerService = new LensManufacturerService();
+                var LensesManufacturerList = await lensManufacturerService.GetLensManufacturersAsync();
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
+            }
+        }
+
+        public async Task<IEnumerable<LensManufacturer>> GetLensManufacturersForLensCrud()
+        {
+            IEnumerable<LensManufacturer> lensManufacturers = new List<LensManufacturer>();
+
+            try
+            {
+                await _lensManufacturerService.InitializeAsync();
+                lensManufacturers = await _lensManufacturerService.GetLensManufacturersAsync();
+
+                return lensManufacturers;
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
+                await Shell.Current.GoToAsync("..", animate: true);
+                return lensManufacturers;
+            }
+
         }
     }
 }
