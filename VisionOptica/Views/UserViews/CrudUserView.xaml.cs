@@ -1,5 +1,5 @@
 using VisionOptica.Model;
-using VisionOptica.Services;
+using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
 
 namespace VisionOptica.Views.UserViews;
@@ -55,16 +55,15 @@ public partial class CrudUserView : ContentPage
             userList.Add(user);
         }
 
-        //IEnumerable<User> users = userList.AsEnumerable<User>();
 
-        if (userList.Any() && userList.FirstOrDefault().Name is string selectedUser) //e.CurrentSelection.FirstOrDefault() is string selectedUser
+        if (userList.Any() && userList.FirstOrDefault().Name is string selectedUser) 
         {
-            FilterSearchBar.Text = selectedUser; // Preenche o campo com a escolha
-            UsersList.IsVisible = false;       // Fecha a lista
+            FilterSearchBar.Text = selectedUser; 
+            UsersList.IsVisible = false;       
             DropdownBorder.IsVisible = false;
             UserGrid.ItemsSource = userList;
         }
 
-        ((CollectionView)sender).SelectedItem = null; // Limpa a seleção para reuso
+        ((CollectionView)sender).SelectedItem = null; 
     }
 }

@@ -1,8 +1,4 @@
-using CommunityToolkit.Maui;
-using CommunityToolkit.Mvvm.ComponentModel;
-using System.Collections.ObjectModel;
-using VisionOptica.Model.Enums;
-using VisionOptica.Services;
+using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
 
 namespace VisionOptica.Views.UserViews;
