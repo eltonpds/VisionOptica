@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VisionOptica.Model;
-using VisionOptica.Services;
+using VisionOptica.Services.UserServices;
 
 namespace VisionOptica.ViewModel
 {
