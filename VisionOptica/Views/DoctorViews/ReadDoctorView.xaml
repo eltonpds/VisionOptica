@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VisionOptica.Views.DoctorViews.ReadDoctorView"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+            xmlns:model="clr-namespace:VisionOptica.Model"
+            xmlns:vm="clr-namespace:VisionOptica.ViewModel.DoctorViewModel"
+            x:DataType="vm:DoctorViewModel"
+             x:Name="DoctorViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="750">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+            BindingContext="{Binding Source={x:Reference DoctorViewModel}, Path=BindingContext}"
+            Command="{Binding GetDoctorsCommand}"  />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="1200" HeightRequest="600">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                    Text="Médico"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,10,0,15"
+                    FontSize="30"
+                    FontAttributes="Bold"/> 
+
+                <StackLayout Padding="10,0,0,10">
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Padding="0,0,0,10">
+                            <Label 
+                                Text="Filtrar por Médico"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,10"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <SearchBar x:Name="FilterSearchBar"
+                                           Placeholder="Digite para buscar..."
+                                           TextChanged="OnSearchBarTextChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorder"
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <CollectionView x:Name="DoctorsList"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnSelectionChanged"
+                                    IsVisible="False"
+                                    BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Doctor">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button
+                            x:Name="NewDoctor"
+                            Text="Novo Médico"
+                            BackgroundColor="Green"
+                            HeightRequest="25"
+                            FontAttributes="Bold"
+                            Margin="430,30,0,0"
+                            Clicked="NewDoctorButton_Clicked" />
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Border 
+                            StrokeShape="RoundRectangle 10,10,0,0" 
+                            HorizontalOptions="Start"
+                            WidthRequest="1150">
+                            <Grid ColumnDefinitions="100, 150, 70,120,100,30,220,260,50" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Endereço" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Número" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Text="Bairro" FontAttributes="Bold"/>
+                                <Label Grid.Column="4" Text="Cidade" FontAttributes="Bold"/>
+                                <Label Grid.Column="5" Text="UF" FontAttributes="Bold"/>
+                                <Label Grid.Column="6" Text="Complemento" FontAttributes="Bold"/>
+                                <Label Grid.Column="7" Text="Ponto de Referência" FontAttributes="Bold"/>
+                                <Label Grid.Column="8" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="9" />
+                            </Grid>
+                        </Border>
+
+                        <CollectionView x:Name="DoctorGrid" ItemsSource="{Binding Doctors}" WidthRequest="1150" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="model:Doctor">
+                                    <Border Padding="0,0,0,0">
+                                        <Grid ColumnDefinitions="100, 150, 70, 120, 100, 30, 230,230,50,50" Padding="10">
+                                            <Label Grid.Column="0" Text="{Binding ReducedName}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding Adress}" VerticalOptions="Center" />
+                                            <Label Grid.Column="2" Text="{Binding AdressNumber}" VerticalOptions="Center" />
+                                            <Label Grid.Column="3" Text="{Binding Neighberhood}" VerticalOptions="Center" />
+                                            <Label Grid.Column="4" Text="{Binding City}" VerticalOptions="Center" />
+                                            <Label Grid.Column="5" Text="{Binding State}" VerticalOptions="Center" />
+                                            <Label Grid.Column="6" Text="{Binding Complement}" VerticalOptions="Center" />
+                                            <Label Grid.Column="7" Text="{Binding ReferencePoint}" VerticalOptions="Center" />
+                                            <ImageButton Grid.Column="8"
+                                                Source="edit_icon.png"
+                                                SemanticProperties.Description="Editar médico"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="16"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorViewModel}}, Path=UpdateDoctorCommand}"
+                                                CommandParameter="{Binding .}" />
+                                            
+                                            <ImageButton Grid.Column="9"
+                                                Source="delete_icon.png"
+                                                SemanticProperties.Description="Apagar médico"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="24"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorViewModel}}, Path=DeleteDoctorCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
