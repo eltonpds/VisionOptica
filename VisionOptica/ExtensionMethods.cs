@@ -1,7 +1,6 @@
-﻿using CommunityToolkit.Maui.Core;
-using System.Text.Json;
-using System.Xml;
+﻿using System.Text.Json;
 using VisionOptica.Model;
+using System.Globalization;
 
 namespace VisionOptica
 {
@@ -48,6 +47,12 @@ namespace VisionOptica
                 return "S/N";
             else
                 return adressNumber;
+        }
+
+        public static string TransformNumbersCulture(double number)
+        {
+            string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
+            return numberString;
         }
     }
 }
