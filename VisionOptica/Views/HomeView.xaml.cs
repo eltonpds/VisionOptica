@@ -9,6 +9,7 @@ public partial class HomeView : ContentPage
 		btnCrudUser.Clicked += async (s, e) => await Shell.Current.GoToAsync("crudUserView", animate: true);
 		btnDoctorView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readDoctorView", animate: true);
         btnClientView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readClientView", animate: true);
+        btnLensView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readLensView", animate: true);
         btnLensManufacturerView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readLensManufacturerView", animate: true);
         btnFrameManufacturerView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readFrameManufacturerView", animate: true);
     }

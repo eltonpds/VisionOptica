@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
-using VisionOptica.Model;
 using VisionOptica.Services.ClientServices;
 using VisionOptica.Services.DoctorServices;
 using VisionOptica.Services.FrameManufacturerServices;

@@ -1,6 +1,4 @@
-using System.Collections.ObjectModel;
 using VisionOptica.Model;
-using VisionOptica.Services.LensManufacturerServices;
 using VisionOptica.Services.LensServices;
 using VisionOptica.ViewModel.LensViewModels;
 
@@ -10,22 +8,6 @@ public partial class UpdateLensView : ContentPage
 {
     private readonly ILensService _lensService;
     private readonly ILensManufacturerService _lensManufacturerService;
-
-    private LensManufacturer _selectedLensManufacturer;
-    public ObservableCollection<LensManufacturer> LensManufacturerList = new ObservableCollection<LensManufacturer>();
-
-    public LensManufacturer SelectedLensManufacturer
-    {
-        get => _selectedLensManufacturer;
-        set
-        {
-            if (_selectedLensManufacturer != value)
-            {
-                _selectedLensManufacturer = value;
-                OnPropertyChanged();
-            }
-        }
-    }
 
     public UpdateLensView(UpdateLensViewModel updateLensViewModel, ILensService lensService, ILensManufacturerService lensManufacturerService)
     {

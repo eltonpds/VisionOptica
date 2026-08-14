@@ -4,6 +4,8 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:model="clr-namespace:VisionOptica.Model" 
              xmlns:vm="clr-namespace:VisionOptica.ViewModel.LensViewModels"
+             xmlns:boolToBooleanConverter="clr-namespace:VisionOptica.Converters"
+             xmlns:doubleToDecimalConverter="clr-namespace:VisionOptica.Converters"
              x:DataType="vm:UpdateLensViewModel"
              x:Name="UpdateLensViewModel"
              x:Class="VisionOptica.Views.LensViews.UpdateLensView"
@@ -17,6 +19,13 @@
                 BindingContext="{Binding Source={x:Reference UpdateLensViewModel}, Path=BindingContext}"
                 Command="{Binding GetLensManufacturersForUpdateLensCommand}"  />
     </ContentPage.Behaviors>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <boolToBooleanConverter:BoolToBooleanConverter x:Key="BoolConverter" />
+            <doubleToDecimalConverter:DoubleToDecimalConverter x:Key="DecimalConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
     <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="700">
         <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
@@ -51,8 +60,8 @@
 
                                     <Picker x:Name="LensesManufacturerList" 
                                         ItemsSource="{Binding LensManufacturerList}"
-                                        SelectedItem="{Binding Lens.ManufacturerName, Mode=TwoWay}"
-                                        ItemDisplayBinding="{Binding Lens.ManufacturerName}"  />
+                                        SelectedItem="{Binding SelectedLensManufacturer, Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Name}"/>
                                 </Border>
                             </VerticalStackLayout>
                             <VerticalStackLayout>
@@ -91,16 +100,13 @@
                                      HorizontalOptions="Fill"
                                      Margin="0,0,0,0">
 
-                                    <Entry x:Name="LensPrice" Text="{Binding Lens.Price, Mode=TwoWay}" 
+                                    <Entry Text="{Binding Lens.Price, Mode=TwoWay, Converter={StaticResource DecimalConverter}}"
+                                        x:Name="Price"
                                         Margin="-5,0,0,0" 
                                         FontSize="15"
                                         Placeholder="R$ 0,00"
-                                        MaxLength="6"
+                                        MaxLength="10"
                                         Keyboard="Numeric">
-
-                                        <Entry.Behaviors>
-                                            <toolkit:MaskedBehavior Mask="XXX,XX" />
-                                        </Entry.Behaviors>
                                     </Entry>
                                 </Border>
                             </VerticalStackLayout>
@@ -132,9 +138,19 @@
                                     <Label Text="Lente Solar?"
                                         FontSize="15" />
                                     <HorizontalStackLayout 
+                                        RadioButtonGroup.GroupName="SunLenses"
                                         Margin="0,8,0,0">
-                                        <RadioButton Content="Não" Scale="1.1" IsChecked="{Binding Lens.SunLens, Mode=TwoWay}" Value="No" />
-                                        <RadioButton Content="Sim" Scale="1.1" Margin="10,0,0,0" IsChecked="{Binding Lens.SunLens, Mode=TwoWay}" Value="Yes" />
+                                        <RadioButton Content="Não" 
+                                                     Scale="1.1" 
+                                                     IsChecked="{Binding Lens.SunLens, Mode=TwoWay, 
+                                                     Converter={StaticResource BoolConverter}, 
+                                                     ConverterParameter='False'}" />
+                                        <RadioButton Content="Sim" 
+                                                     Scale="1.1" 
+                                                     Margin="10,0,0,0" 
+                                                     IsChecked="{Binding Lens.SunLens, Mode=TwoWay, 
+                                                     Converter={StaticResource BoolConverter}, 
+                                                     ConverterParameter='True'}" />
                                     </HorizontalStackLayout>
                                 </StackLayout>
                             </VerticalStackLayout>

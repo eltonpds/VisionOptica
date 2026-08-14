@@ -95,11 +95,11 @@
                                         Margin="-5,0,0,0" 
                                         FontSize="15"
                                         Placeholder="R$ 0,00"
-                                        MaxLength="6"
+                                        MaxLength="10"
                                         Keyboard="Numeric">
                                         
                                         <Entry.Behaviors>
-                                            <toolkit:MaskedBehavior Mask="XXX,XX" />
+                                            <toolkit:MaskedBehavior Mask="R$ XXXX,XX" />
                                         </Entry.Behaviors>
                                     </Entry>
                                 </Border>

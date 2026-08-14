@@ -19,7 +19,6 @@ namespace VisionOptica.Model
         [MaxLength(300)]
         public string? Observation { get; set; }
 
-        public bool ItIsSolar { get; set; }
         public string PriceNewCurrent { get; set; }
         public string DeliveryDays { get; set; }
     }

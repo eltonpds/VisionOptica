@@ -1,13 +1,14 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using VisionOptica.Model;
 using VisionOptica.Services.LensServices;
 
 namespace VisionOptica.ViewModel.LensViewModels
 {
     [QueryProperty(nameof(Lens), "LensObject")]
-    public partial class UpdateLensViewModel : ObservableObject
+    public partial class UpdateLensViewModel : ObservableObject, INotifyPropertyChanged
     {
         private readonly ILensService _lensService;
         private readonly ILensManufacturerService _lensManufacturerService;
@@ -15,6 +16,7 @@ namespace VisionOptica.ViewModel.LensViewModels
 
         [ObservableProperty]
         private Lens _lens;
+
         public ObservableCollection<LensManufacturer> LensManufacturerList { get; set; } = new();
 
         public LensManufacturer SelectedLensManufacturer
@@ -41,8 +43,11 @@ namespace VisionOptica.ViewModel.LensViewModels
         {
             if (!string.IsNullOrEmpty(Lens.Name))
             {
+                if (Lens.ManufacturerName.Equals(SelectedLensManufacturer.Name) is false)
+                    Lens.ManufacturerName = SelectedLensManufacturer.Name;
+
                 await _lensService.InitializeAsync();
-                await _lensService.UpdateLensAsync(_lens);
+                await _lensService.UpdateLensAsync(Lens);
 
                 await Shell.Current.GoToAsync("..", animate: true);
             }
@@ -53,7 +58,7 @@ namespace VisionOptica.ViewModel.LensViewModels
         }
 
         [RelayCommand]
-        public async Task GetLensManufacturersForUpdateLens()
+        public async Task GetLensManufacturersForUpdateLensAsync()
         {
             LensManufacturerList.Clear();
 
@@ -69,16 +74,14 @@ namespace VisionOptica.ViewModel.LensViewModels
                         LensManufacturerList.Add(lensManufacturer);
                     }
                 }
+
+                if (LensManufacturerList.Any())
+                    SelectedLensManufacturer = LensManufacturerList.Where(x => x.Name.Equals(Lens.ManufacturerName)).FirstOrDefault();
             }
             catch (Exception ex)
             {
                 await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
             }
-        }
-
-        private void PrepareLensToShowDisplay(Lens lens)
-        {
-            lens.ItIsSolar = lens.SunLens ? true : false;
         }
     }
 }

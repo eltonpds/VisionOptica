@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="VisionOptica.Views.CrudFrameView"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
@@ -65,6 +66,35 @@
                     </VerticalStackLayout>
                 </HorizontalStackLayout>
 
+                <!--<VerticalStackLayout>
+                        <Label>Armações</Label>
+
+                        <CollectionView ItemsSource="{Binding Frame}"
+                            SelectionMode="Single"
+                            SelectionChanged="CollectionView_SelectionChanged"> 
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackLayout Grid.Column="1" Margin="10,0,0,0">
+                                            <Label Text="{Binding Código}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Marca}" TextColor="Gray" />
+                                            <Label Text="{Binding Email}" TextColor="Gray" />
+                                            <Label Text="{Binding Valor}" TextColor="Gray" />
+                                        </StackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>-->
+                    
                 <HorizontalStackLayout>
                     <VerticalStackLayout Margin="0,0,50,0">
                         <Label 

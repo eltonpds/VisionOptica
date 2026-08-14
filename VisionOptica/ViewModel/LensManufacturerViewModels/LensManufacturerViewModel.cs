@@ -14,7 +14,7 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
         public ObservableCollection<LensManufacturer> LensManufacturers { get; set; } = new();
 
         [ObservableProperty]
-        private string _name;
+        private string _name = "";
 
         private LensManufacturer _lensManufacturerSelected;
         public LensManufacturer LensManufacturerSelected
@@ -83,6 +83,7 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
                     await _lensManufacturerService.CreateLensManufacturerAsync(lensManufacturer);
                     await _lensManufacturerService.GetLensManufacturersAsync();
 
+                    Name = string.Empty;
                     await Shell.Current.GoToAsync("..");
                 }
                 else
