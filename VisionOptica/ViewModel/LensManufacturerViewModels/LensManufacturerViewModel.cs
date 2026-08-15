@@ -14,7 +14,7 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
         public ObservableCollection<LensManufacturer> LensManufacturers { get; set; } = new();
 
         [ObservableProperty]
-        private string _name = "";
+        private string _name = string.Empty;
 
         private LensManufacturer _lensManufacturerSelected;
         public LensManufacturer LensManufacturerSelected
@@ -24,7 +24,6 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
             {
                 if (SetProperty(ref _lensManufacturerSelected, value))
                 {
-                    // Dispara o comando sempre que o valor mudar e não for nulo
                     if (value != null && GetLensManufacturerListForPickerCommand.CanExecute(value))
                     {
                         GetLensManufacturerListForPickerCommand.Execute(value);
