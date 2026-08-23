@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.FrameViewModels"
+             xmlns:model="clr-namespace:VisionOptica.Model" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="vm:FrameViewModel"
+             x:Class="VisionOptica.Views.FrameViews.ReadFrameView"
+             x:Name="FrameViewModel"
+             Shell.NavBarIsVisible="False"
+             HeightRequest="700"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+            BindingContext="{Binding Source={x:Reference FrameViewModel}, Path=BindingContext}"
+            Command="{Binding GetFramesCommand}"  />
+    </ContentPage.Behaviors>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:BoolToObjectConverter 
+                x:Key="BoolToYesNoConverter" 
+                TrueObject="Sim" 
+                FalseObject="Não" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                    Text="Armações"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,10,0,15"
+                    FontSize="30"
+                    FontAttributes="Bold"/>
+
+                <StackLayout Padding="10,0,0,10">
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout Padding="0,0,0,10">
+                            <Label 
+                                Text="Filtrar por Armações"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,10"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <SearchBar x:Name="FilterSearchBar"
+                                           Placeholder="Digite para buscar..."
+                                           TextChanged="OnSearchBarTextChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorder"
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        WidthRequest="300">
+                                <CollectionView x:Name="FramesList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged"
+                            IsVisible="False"
+                            BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Frame">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button
+                        x:Name="NewFrame"
+                        Text="Nova Armação"
+                        BackgroundColor="Green"
+                        HeightRequest="25"
+                        FontAttributes="Bold"
+                        Margin="190,25,0,0"
+                        Clicked="NewFrameButton_Clicked" />
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Border 
+                            StrokeShape="RoundRectangle 10,10,0,0" 
+                            HorizontalOptions="Start"
+                            WidthRequest="720">
+                            <Grid ColumnDefinitions="100, 120, 100, 70,80, 100,100" Padding="10" BackgroundColor="LightGray">
+                                <Label Grid.Column="0" Text="Código" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Nome" FontAttributes="Bold"/>
+                                <Label Grid.Column="2" Text="Marca" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Text="Preço" FontAttributes="Bold"/>
+                                <Label Grid.Column="4" Text="Armação Solar?" FontAttributes="Bold"/>
+                                <Label Grid.Column="5" Text="Polarizado?" FontAttributes="Bold"/>
+                                <Label Grid.Column="6" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="7" />
+                            </Grid>
+                        </Border>
+
+                        <CollectionView x:Name="FrameGrid" ItemsSource="{Binding FramesList}" WidthRequest="720" HorizontalOptions="Start">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="model:Frame">
+                                    <Border Padding="0,0,0,0">
+                                        <Grid ColumnDefinitions="100, 120, 100, 70, 100, 80, 60, 50" Padding="10">
+                                            <Label Grid.Column="0" Text="{Binding Code}" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" />
+                                            <Label Grid.Column="2" Text="{Binding ManufacturerName}" VerticalOptions="Center" />
+                                            <Label Grid.Column="3" Text="{Binding PriceNewCurrent}" VerticalOptions="Center" />
+                                            <Label Grid.Column="4" Text="{Binding SunFrame, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
+                                            <Label Grid.Column="5" Text="{Binding Polarized, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
+                                            <ImageButton Grid.Column="6"
+                                                Source="edit_icon.png"
+                                                SemanticProperties.Description="Editar armação"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FrameViewModel}}, Path=UpdateFrameCommand}"
+                                                CommandParameter="{Binding .}" />
+                                            <ImageButton Grid.Column="7"
+                                                Source="delete_icon.png"
+                                                SemanticProperties.Description="Apagar armação"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FrameViewModel}}, Path=DeleteFrameCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
