@@ -47,6 +47,7 @@ namespace VisionOptica
             builder.Services.AddTransient<UpdateFrameManufacturerViewModel>();
             builder.Services.AddTransient<UpdateLensManufacturerViewModel>();
             builder.Services.AddTransient<UpdateLensViewModel>();
+            builder.Services.AddSingleton<UpdateFrameViewModel>();
 
             builder.Services.AddTransient<LoadingView>();
             builder.Services.AddTransient<LoginView>();

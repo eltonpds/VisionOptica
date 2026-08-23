@@ -7,6 +7,8 @@
     xmlns:doctorView="clr-namespace:VisionOptica.Views.DoctorViews"
     xmlns:clientView="clr-namespace:VisionOptica.Views.ClientViews"
     xmlns:userView="clr-namespace:VisionOptica.Views.UserViews"
+    xmlns:lensView="clr-namespace:VisionOptica.Views.LensViews"
+    xmlns:frameView="clr-namespace:VisionOptica.Views.FrameViews"
     Title="VisionOptica"
     Shell.ForegroundColor="White">
 
@@ -26,11 +28,11 @@
         Route="home" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Ordem de Serviço">
+    <!--<FlyoutItem Title="Ordem de Serviço">
         <ShellContent
         ContentTemplate="{DataTemplate local:ServiceOrderView}"
             Route="serviceOrder"/>
-    </FlyoutItem>
+    </FlyoutItem>-->
     
     <FlyoutItem Title="Tela de Médicos">
         <ShellContent
@@ -46,13 +48,13 @@
 
     <FlyoutItem Title="Tela de Armação">
         <ShellContent
-        ContentTemplate="{DataTemplate local:CrudFrameView}"
+        ContentTemplate="{DataTemplate frameView:CreateFrameView}"
             Route="crudFrame"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Lentes">
         <ShellContent
-        ContentTemplate="{DataTemplate local:CrudLensView}"
+        ContentTemplate="{DataTemplate lensView:CreateLensView}"
             Route="crudLens"/>
     </FlyoutItem>
 
