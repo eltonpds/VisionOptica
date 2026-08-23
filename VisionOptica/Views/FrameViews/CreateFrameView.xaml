@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:model="clr-namespace:VisionOptica.Model" 
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.FrameViewModels"
+             xmlns:boolToBooleanConverter="clr-namespace:VisionOptica.Converters"
+             xmlns:doubleToDecimalConverter="clr-namespace:VisionOptica.Converters"
+             x:DataType="vm:FrameViewModel"
+             x:Name="FrameViewModel"
+             x:Class="VisionOptica.Views.FrameViews.CreateFrameView"
+             Shell.NavBarIsVisible="False"
+             Shell.PresentationMode="ModalAnimated"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
+             HeightRequest="700">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                BindingContext="{Binding Source={x:Reference FrameViewModel}, Path=BindingContext}"
+                Command="{Binding GetFrameManufacturersToCreateNewFrameCommand}"  />
+    </ContentPage.Behaviors>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <boolToBooleanConverter:BoolToBooleanConverter x:Key="BoolConverter" />
+            <doubleToDecimalConverter:DoubleToDecimalConverter x:Key="DecimalConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="700">
+        <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+            <Border StrokeThickness="2" 
+                StrokeShape="RoundRectangle 20,20,20,20" 
+                Padding="30,10,0,50" 
+                BackgroundColor="White">
+                <VerticalStackLayout Margin="0,0,30,0">
+                    <Label 
+                                Text="Nova Armação"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,0"
+                                FontSize="30"
+                                FontAttributes="Bold"/>
+
+                    <StackLayout>
+                        <HorizontalStackLayout WidthRequest="500">
+                            <VerticalStackLayout>
+                                <Label 
+                                Text="Marca *"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,20,50,0"
+                                FontSize="15"/>
+
+                                <Border 
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 20,20,20,20" 
+                                    WidthRequest="220"
+                                    Margin="0,0,40,0">
+
+                                    <Picker x:Name="FrameesManufacturerList" 
+                                        ItemsSource="{Binding FrameManufacturerList}"
+                                        SelectedItem="{Binding SelectedFrameManufacturer, Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Name}"  />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout>
+                                <Label 
+                                    Text="Código *"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,20,190,0"
+                                    FontSize="15"/>
+
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     HorizontalOptions="Fill"
+                                     Padding="-5,0,0,0">
+
+                                    <Entry Text="{Binding Code, Mode=TwoWay}" 
+                                        Margin="5,0,0,0" 
+                                        Placeholder="Insira o código" 
+                                        FontSize="15" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout>
+                            <VerticalStackLayout>
+                                <Label 
+                                    Text="Nome *"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,20,180,0"
+                                    FontSize="15"/>
+
+                                    <Border 
+                                         StrokeThickness="2" 
+                                         StrokeShape="RoundRectangle 20,20,20,20" 
+                                         HorizontalOptions="Fill"
+                                         Padding="-5,0,0,0"
+                                         WidthRequest="220"
+                                         Margin="0,0,40,0">
+
+                                    <Entry Text="{Binding Name, Mode=TwoWay}" 
+                                        Margin="5,0,0,0" 
+                                        Placeholder="Insira o nome" 
+                                        FontSize="15" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Padding="0,0,20,0">
+                                <Label 
+                                    Text="Preço *"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,20,50,0"
+                                    FontSize="15"/>
+
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     HorizontalOptions="Fill"
+                                     Margin="0,0,0,0">
+
+                                    <Entry x:Name="FramePrice" Text="{Binding Price, Mode=TwoWay}" 
+                                        Margin="-5,0,0,0" 
+                                        FontSize="15"
+                                        Placeholder="R$ 0,00"
+                                        MaxLength="10"
+                                        Keyboard="Numeric">
+
+                                        <Entry.Behaviors>
+                                            <toolkit:MaskedBehavior Mask="XXX,XX" />
+                                        </Entry.Behaviors>
+                                    </Entry>
+                                </Border>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout>
+                            <VerticalStackLayout>
+                                <StackLayout Margin="20,22,0,10">
+                                    <Label Text="Armação Solar?"
+                                        FontSize="15" />
+                                    <HorizontalStackLayout 
+                                        RadioButtonGroup.GroupName="SunFrames"
+                                        Margin="0,8,0,0">
+                                        <RadioButton Content="Não" 
+                                                     Scale="1.1" 
+                                                     IsChecked="{Binding SunFrame, Mode=TwoWay,
+                                                     Converter={StaticResource BoolConverter},
+                                                     ConverterParameter='False'}" />
+                                        <RadioButton Content="Sim" 
+                                                     Scale="1.1" 
+                                                     Margin="10,0,0,0" 
+                                                     IsChecked="{Binding SunFrame, Mode=TwoWay,
+                                                     Converter={StaticResource BoolConverter},
+                                                     ConverterParameter='True'}" />
+                                    </HorizontalStackLayout>
+                                </StackLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout>
+                                <StackLayout Margin="20,22,0,10">
+                                    <Label Text="Armação Polarizado?"
+                                        FontSize="15" />
+                                    <HorizontalStackLayout 
+                                        RadioButtonGroup.GroupName="PolarizedFrames"
+                                        Margin="0,8,0,0">
+                                        <RadioButton Content="Não" 
+                                                     Scale="1.1"                                                      
+                                                     IsChecked="{Binding Polarized, Mode=TwoWay,
+                                                     Converter={StaticResource BoolConverter},
+                                                     ConverterParameter='False'}" />
+                                        <RadioButton Content="Sim" 
+                                                     Scale="1.1" 
+                                                     Margin="10,0,0,0"                                                      
+                                                     IsChecked="{Binding Polarized, Mode=TwoWay,
+                                                     Converter={StaticResource BoolConverter},
+                                                     ConverterParameter='True'}" />
+                                    </HorizontalStackLayout>
+                                </StackLayout>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Margin="0,20,0,0">
+                            <Button
+                                x:Name="GoBack"
+                                Text="Voltar"
+                                BackgroundColor="Grey"
+                                HeightRequest="25"
+                                FontAttributes="Bold"
+                                Clicked="GoBack_Clicked" />
+
+                            <Button
+                                x:Name="SaveFrame"
+                                Text="Salvar"
+                                BackgroundColor="Green"
+                                HeightRequest="25"
+                                FontAttributes="Bold"
+                                Margin="360,0,0,0"
+                                Command="{Binding CreateFrameCommand}" />
+                        </HorizontalStackLayout>
+                    </StackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </HorizontalStackLayout>
+</ContentPage>
