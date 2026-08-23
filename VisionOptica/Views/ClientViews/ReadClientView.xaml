@@ -83,7 +83,7 @@
                         WidthRequest="520">
                             <Grid ColumnDefinitions="200, 200, 100" Padding="10" BackgroundColor="LightGray">
                                 <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
-                                <Label Grid.Column="1" Text="Usuário" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="Telefone" FontAttributes="Bold"/>
                                 <Label Grid.Column="2" Text="Ações" FontAttributes="Bold"/>
                                 <Label Grid.Column="3" />
                             </Grid>
