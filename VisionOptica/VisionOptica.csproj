@@ -139,6 +139,15 @@
 	  <MauiXaml Update="Views\FrameManufacturerViews\UpdateFrameManufacturerView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\FrameViews\CreateFrameView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\FrameViews\ReadFrameView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\FrameViews\UpdateFrameView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\LensManufacturerViews\CreateLensManufacturerView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

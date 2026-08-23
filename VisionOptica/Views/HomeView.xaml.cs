@@ -12,5 +12,6 @@ public partial class HomeView : ContentPage
         btnLensView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readLensView", animate: true);
         btnLensManufacturerView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readLensManufacturerView", animate: true);
         btnFrameManufacturerView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readFrameManufacturerView", animate: true);
+        btnFrameView.Clicked += async (s, e) => await Shell.Current.GoToAsync("readFrameView", animate: true);
     }
 }

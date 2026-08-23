@@ -3,6 +3,7 @@ using VisionOptica.Views;
 using VisionOptica.Views.ClientViews;
 using VisionOptica.Views.DoctorViews;
 using VisionOptica.Views.FrameManufacturerViews;
+using VisionOptica.Views.FrameViews;
 using VisionOptica.Views.LensManufacturerViews;
 using VisionOptica.Views.LensViews;
 using VisionOptica.Views.UserViews;
@@ -33,6 +34,10 @@ namespace VisionOptica
             Routing.RegisterRoute("readFrameManufacturerView", typeof(ReadFrameManufacturerView));
             Routing.RegisterRoute("createFrameManufacturerView", typeof(CreateFrameManufacturerView));
             Routing.RegisterRoute("updateFrameManufacturerView", typeof(UpdateFrameManufacturerView));
+
+            Routing.RegisterRoute("readFrameView", typeof(ReadFrameView));
+            Routing.RegisterRoute("createFrameView", typeof(CreateFrameView));
+            Routing.RegisterRoute("updateFrameView", typeof(UpdateFrameView));
 
             Routing.RegisterRoute("readLensManufacturerView", typeof(ReadLensManufacturerView));
             Routing.RegisterRoute("createLensManufacturerView", typeof(CreateLensManufacturerView));

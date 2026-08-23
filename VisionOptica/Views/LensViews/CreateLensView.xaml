@@ -97,7 +97,7 @@
                                         Placeholder="R$ 0,00"
                                         MaxLength="10"
                                         Keyboard="Numeric">
-                                        
+
                                         <Entry.Behaviors>
                                             <toolkit:MaskedBehavior Mask="R$ XXXX,XX" />
                                         </Entry.Behaviors>

@@ -14,7 +14,7 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
         public ObservableCollection<LensManufacturer> LensManufacturers { get; set; } = new();
 
         [ObservableProperty]
-        private string _name = string.Empty;
+        private string _name;
 
         private LensManufacturer _lensManufacturerSelected;
         public LensManufacturer LensManufacturerSelected

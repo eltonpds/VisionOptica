@@ -37,7 +37,7 @@
         <Button x:Name="btnServiceOrder" Grid.Row="0" Grid.Column="0" Text="O. S." />
         <Button x:Name="btnClientView"  Grid.Row="0" Grid.Column="1" Text="Clientes" />
         <Button x:Name="btnLensView"  Grid.Row="1" Grid.Column="0" Text="Lentes" />
-        <Button x:Name="btnCrudFrame"  Grid.Row="1" Grid.Column="1" Text="Armações" />
+        <Button x:Name="btnFrameView"  Grid.Row="1" Grid.Column="1" Text="Armações" />
         <Button x:Name="btnLensManufacturerView"  Grid.Row="2" Grid.Column="0" Text="Marcas de Lentes" />
         <Button x:Name="btnFrameManufacturerView"  Grid.Row="2" Grid.Column="1" Text="Marcas de Armações" />
         <Button x:Name="btnDoctorView"  Grid.Row="3" Grid.Column="0" Text="Médicos" />

@@ -43,10 +43,12 @@ namespace VisionOptica
 
         public static string IfNoNumberReplaceWithNoNumberString(string adressNumber)
         {
-            if (string.IsNullOrEmpty(adressNumber) || string.IsNullOrWhiteSpace(adressNumber) || int.Parse(adressNumber).Equals(0))
-                return "S/N";
+            if (int.TryParse(adressNumber, out var number))
+            {
+                return adressNumber = number.Equals(0) ? adressNumber = "S/N" : adressNumber = number.ToString();
+            }
             else
-                return adressNumber;
+                return adressNumber = "S/N";
         }
 
         public static string TransformNumbersCulture(double number)

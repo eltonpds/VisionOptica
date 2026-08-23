@@ -1,7 +1,6 @@
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
 using VisionOptica.Services.LensServices;
-using VisionOptica.ViewModel.LensManufacturerViewModels;
 using VisionOptica.ViewModel.LensViewModels;
 
 namespace VisionOptica.Views.LensViews;
@@ -34,21 +33,7 @@ public partial class CreateLensView : ContentPage
         BindingContext = lensViewModel;
         _lensService = lensService;
         _lensManufacturerService = lensManufacturerService;
-
-        //LensManufacturerList = GetLensManufacturersForCreateNewLensAsync();
     }
-
-    //public Task<IEnumerable<LensManufacturer>> GetLensManufacturersForCreateNewLensAsync()
-    //{
-    //    List<LensManufacturer> lensManufacturers = _lensManufacturerService.GetLensManufacturersForLensAsync();
-
-    //    foreach (var l in lensManufacturers)
-    //    {
-    //        l.
-    //    }
-        
-    //    return lensManufacturers;
-    //}
 
     private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
