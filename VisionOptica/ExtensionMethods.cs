@@ -54,7 +54,18 @@ namespace VisionOptica
         public static string TransformNumbersCulture(double number)
         {
             string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
-            return numberString;
+            return $"R$ {numberString}";
+        }
+        public static int CreateOrderNumberAcordinglyToDate()
+        {
+            int year, month, day, hour, minute;
+            year = DateTime.Now.Year;
+            month = DateTime.Now.Month;
+            day = DateTime.Now.Day;
+            hour = DateTime.Now.Hour;
+            minute = DateTime.Now.Minute;
+
+            return int.Parse($"{year}{month}{day}{hour}{minute}");
         }
     }
 }
