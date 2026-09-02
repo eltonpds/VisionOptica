@@ -34,7 +34,7 @@
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="250"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="btnServiceOrder" Grid.Row="0" Grid.Column="0" Text="O. S." />
+        <Button x:Name="btnServiceOrderView" Grid.Row="0" Grid.Column="0" Text="Gerar O. S." />
         <Button x:Name="btnClientView"  Grid.Row="0" Grid.Column="1" Text="Clientes" />
         <Button x:Name="btnLensView"  Grid.Row="1" Grid.Column="0" Text="Lentes" />
         <Button x:Name="btnFrameView"  Grid.Row="1" Grid.Column="1" Text="Armações" />

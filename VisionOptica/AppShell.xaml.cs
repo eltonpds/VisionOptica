@@ -6,6 +6,7 @@ using VisionOptica.Views.FrameManufacturerViews;
 using VisionOptica.Views.FrameViews;
 using VisionOptica.Views.LensManufacturerViews;
 using VisionOptica.Views.LensViews;
+using VisionOptica.Views.ServiceOrderViews;
 using VisionOptica.Views.UserViews;
 
 namespace VisionOptica
@@ -47,8 +48,11 @@ namespace VisionOptica
             Routing.RegisterRoute("createLensView", typeof(CreateLensView));
             Routing.RegisterRoute("updateLensView", typeof(UpdateLensView));
 
+            Routing.RegisterRoute("serviceOrderView", typeof(ServiceOrderView));
+            Routing.RegisterRoute("summaryView", typeof(SummaryView));
+
             User userSession = ExtensionMethods.GetUserSession();
-            HelloLoggedUser.Text = $"Olá, {userSession.Name}";
+            //HelloLoggedUser.Text = $"Olá, {userSession.Name}";
         }
     }
 }
