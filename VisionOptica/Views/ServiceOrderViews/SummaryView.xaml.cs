@@ -14,12 +14,10 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     private readonly IServiceOrderService _serviceOrderService;
     private ObservableCollection<ServiceOrderList> _serviceOrderList;
 
-    Guid layoutId = Guid.NewGuid();
     Color lighGrey = Color.FromArgb("FFD3D3D3");
     double size = 250, valueSize = 100, paymentEntrySize = 200;
 
     private double _totalPricePay;
-    private double _totalOriginalPrice;
 
     public ObservableCollection<ItemPickerEnum> PickerEnumList { get; set; } = new();
 
@@ -56,7 +54,6 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         InitializeComponent();
 
         BindingContext = summaryViewModel;
-        _totalOriginalPrice = summaryViewModel.TotalPriceToPay;
     }
 
     private async void OnIncludeNewPaymentMethodButtonClicked(object sender, EventArgs args)
@@ -171,13 +168,17 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         foreach (var item in serviceOrderLists)
         {
+            var itemId = serviceOrderLists.IndexOf(item);
             var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
             var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
             var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
             var lensEntryPrice = _createAndPopulateEntryValueWithBorders(item.LensPrice);
 
+            var imageButton = _createImageButtonToRemoveLayoutWhenClicked();
+
             HorizontalStackLayout layout = new HorizontalStackLayout
             {
+                AutomationId = itemId.ToString(),
                 Margin = new Thickness(0, 5),
                 HorizontalOptions = LayoutOptions.Start,
                 Children =
@@ -218,14 +219,18 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
                                     new Label { Text = "Valor: "},
                                     lensEntryPrice
                                 }
-                            }
+                            },
+                            imageButton
                         }
                     }
                 }
             };
 
+            imageButton.CommandParameter = layout;
+            imageButton.Clicked += _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderList;
+
             MainStack.Children.Add(layout);
-            MainStack.WidthRequest = 750;
+            MainStack.WidthRequest = 800;
 
             _totalPriceToPay(item.FramePrice, item.LensPrice);
         }
@@ -293,6 +298,19 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
             MainStack.Children.Add(horizontalStack2);
         }
+    }
+
+    private void _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderList(object? sender, EventArgs e)
+    {
+        var button = (ImageButton)sender;
+
+        var id = button.Parent.Parent.Id;
+
+        var layout = Window.GetVisualTreeDescendants().OfType<HorizontalStackLayout>().Where(x => x.Id == id).FirstOrDefault();
+
+        MainStack.Remove(layout);
+
+        ServiceOrderList.RemoveAt(int.Parse(layout.AutomationId));
     }
 
     private Border _createAndPopulatePickerPaymentMethodWithBorders(ObservableCollection<ItemPickerEnum> itemPickerEnums)
@@ -369,6 +387,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         var deletePaymentMethodButton = new ImageButton
         {
+            VerticalOptions = LayoutOptions.End,
             Source = "delete_icon.png",
             WidthRequest = 32
         };
