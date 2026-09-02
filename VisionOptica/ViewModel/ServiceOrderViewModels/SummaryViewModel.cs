@@ -35,7 +35,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         {
             PickerEnumList.Clear();
 
-            var items = EnumExtensions.GetItensForPicker<PaymentMethod>();
+            var items = EnumExtensions.GetItensForPicker<PaymentMethodEnum>();
 
             foreach (var item in items)
             {
