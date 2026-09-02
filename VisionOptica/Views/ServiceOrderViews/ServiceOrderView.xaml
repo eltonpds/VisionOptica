@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:model="clr-namespace:VisionOptica.Model"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.ServiceOrderViewModels" 
+             x:Class="VisionOptica.Views.ServiceOrderViews.ServiceOrderView"
+             x:DataType="vm:ServiceOrderViewModel"
+             x:Name="ServiceOrderViewModel"
+             Shell.NavBarIsVisible="False"
+             HeightRequest="750"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                BindingContext="{Binding Source={x:Reference ServiceOrderViewModel}, Path=BindingContext}"
+                Command="{Binding GetClientsDoctorsFramesAndLensesCommand}"  />
+    </ContentPage.Behaviors>
+    <StackLayout Padding="0,20,0,100" HorizontalOptions="Center">
+        <Border StrokeThickness="2"
+            StrokeShape="RoundRectangle 20,20,20,20"
+            BackgroundColor="White">
+            <VerticalStackLayout Padding="10">
+                <Label 
+                Text="Gerar Ordem de Serviço"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"
+                Padding="0,10,0,0"
+                FontSize="30"
+                FontAttributes="Bold"/>
+                <StackLayout Padding="10">
+                    <HorizontalStackLayout>
+                        <!--#region Client Filter -->
+                        <VerticalStackLayout Padding="0,0,5,10">
+                            <Label 
+                                Text="Filtrar por Cliente"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,0"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <SearchBar x:Name="FilterSearchBarClient"
+                                    Placeholder="Digite para buscar..."
+                                    TextChanged="OnSearchBarTextClientChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorderClient"
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <CollectionView x:Name="ClientsList"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnSelectionClientChanged"
+                                    IsVisible="False"
+                                    BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Client">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Padding="0,0,15,10">
+                            <Label 
+                                Text="Celular"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,0"
+                                FontSize="15"/>
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="150"
+                            BackgroundColor="LightGrey">
+                                <Entry x:Name="ClientTelefonEntry" IsReadOnly="True" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <!--#endregion End Client Filter-->
+                        <!--#region Doctor Filter -->
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Filtrar por Médico"
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Start"
+                                Padding="0,10,0,0"
+                                FontSize="15"/>
+
+                            <Border 
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <SearchBar x:Name="FilterSearchBarDoctor"
+                                    Placeholder="Digite para buscar..."
+                                    TextChanged="OnSearchBarTextDoctorChanged" />
+                            </Border>
+
+                            <Border x:Name="DropdownBorderDoctor"
+                                StrokeThickness="2" 
+                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                WidthRequest="300">
+                                <CollectionView x:Name="DoctorsList"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnSelectionDoctorChanged"
+                                    IsVisible="False"
+                                    BackgroundColor="LightGrey">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Doctor">
+                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Border>
+                        </VerticalStackLayout>
+                        <!--#endregion End Doctor Filter-->
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <!--#region Frame picker -->
+                        <VerticalStackLayout>
+                            <Label 
+                            Text="Armação"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,5,0"
+                            FontSize="15"/>
+
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="240"
+                            Margin="0,0,5,0">
+                                <Picker x:Name="FramesList" 
+                                ItemsSource="{Binding FramesList}"
+                                SelectedItem="{Binding SelectedFrame, Mode=TwoWay}"
+                                ItemDisplayBinding="{Binding Name}"
+                                SelectedIndexChanged="OnSelectedFrameChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Margin="0,0,30,0">
+                            <Label 
+                            Text="Valor"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,0,0"
+                            FontSize="15"/>
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="100"
+                            BackgroundColor="LightGrey">
+                                <Entry x:Name="FramePrice" IsReadOnly="True" Text="{Binding FramePrice, Mode=TwoWay}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <!--#endregion End Frame picker -->
+                        <!--#region Lens picker -->
+                        <VerticalStackLayout>
+                            <Label 
+                            Text="Lente"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,5,0"
+                            FontSize="15"/>
+
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="240"
+                            Margin="0,0,5,0">
+
+                                <Picker x:Name="LensesList" 
+                                ItemsSource="{Binding LensesList}"
+                                SelectedItem="{Binding SelectedLens, Mode=TwoWay}"
+                                ItemDisplayBinding="{Binding Name}"
+                                SelectedIndexChanged="OnSelectedLensChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout>
+                            <Label 
+                            Text="Valor"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,0,0"
+                            FontSize="15"/>
+                            <Border 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="150"
+                            BackgroundColor="LightGrey">
+                                <Entry x:Name="LensPrice" IsReadOnly="True" Text="{Binding LensPrice, Mode=TwoWay}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <!--#endregion End Lens picker -->
+                    </HorizontalStackLayout>
+                    
+                    <BoxView BackgroundColor="LightGrey" 
+                                    HeightRequest="2" 
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Fill"
+                                Margin="0,20,0,0"/>
+                    
+                    <StackLayout Margin="0,10,0,0">
+                        <Grid RowSpacing="2" ColumnSpacing="2" BackgroundColor="LightGrey">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="150"/>
+                                <RowDefinition Height="150"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <BoxView Grid.Row="0" Grid.Column="0" Color="White"/>
+                            <BoxView Grid.Row="0" Grid.Column="1" Color="White"/>
+                            <BoxView Grid.Row="1" Grid.Column="0" Color="White"/>
+                            <BoxView Grid.Row="1" Grid.Column="1" Color="White"/>
+                            <!--#region Far Left Eye -->
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                                <Label
+                                    Text="Olho Esquerdo"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="20"
+                                    FontAttributes="Bold"/>
+                                <Label 
+                                    Text="Longe"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="15"
+                                    TextColor="Grey"/>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Esfera"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,20,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarLeftEyeSphere, Mode=TwoWay}" 
+                                                x:Name="FarLeftEyeSphere"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Cilíndro"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,10,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarLeftEyeCylinder, Mode=TwoWay}" 
+                                                x:Name="FarLeftEyeCylinder"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Eixo"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarLeftEyeAxis, Mode=TwoWay}" 
+                                                x:Name="FarLeftEyeAxis"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="DNP"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarLeftEyeNonPapilarDistance, Mode=TwoWay}" 
+                                                x:Name="FarLeftEyeNonPapilarDistance"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Altura"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarLeftEyeHeight, Mode=TwoWay}" 
+                                                x:Name="FarLeftEyeHeight"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <!--#endregion -->
+                            <!--#region Far Right Eye -->
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1" Margin="10,0,0,0">
+                                <Label
+                                    Text="Olho Direito"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="20"
+                                    FontAttributes="Bold"/>
+                                <Label 
+                                    Text="Longe"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="15"
+                                    TextColor="Grey"/>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Esfera"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,20,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarRightEyeSphere, Mode=TwoWay}" 
+                                                x:Name="FarRightEyeSphere"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Cilíndro"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,10,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarRightEyeCylinder, Mode=TwoWay}" 
+                                                x:Name="FarRightEyeCylinder"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Eixo"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarRightEyeAxis, Mode=TwoWay}" 
+                                                x:Name="FarRightEyeAxis"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="DNP"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarRightEyeNonPapilarDistance, Mode=TwoWay}" 
+                                                x:Name="FarRightEyeNonPapilarDistance"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Altura"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarRightEyeHeight, Mode=TwoWay}" 
+                                                x:Name="FarRightEyeHeight"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <!--#endregion -->
+                            <!--#region Near Left Eye -->
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Margin="0,5,0,0">
+                                <Label
+                                    Text="Olho Esquerdo"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="20"
+                                    FontAttributes="Bold"/>
+                                <Label 
+                                    Text="Perto"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="15"
+                                    TextColor="Grey"/>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Esfera"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,20,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearLeftEyeSphere, Mode=TwoWay}" 
+                                                x:Name="NearLeftEyeSphere"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Cilíndro"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,10,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearLeftEyeCylinder, Mode=TwoWay}" 
+                                                x:Name="NearLeftEyeCylinder"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Eixo"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearLeftEyeAxis, Mode=TwoWay}" 
+                                                x:Name="NearLeftEyeAxis"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="DNP"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearLeftEyeNonPapilarDistance, Mode=TwoWay}" 
+                                                x:Name="NearLeftEyeNonPapilarDistance"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Altura"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearLeftEyeHeight, Mode=TwoWay}" 
+                                                x:Name="NearLeftEyeHeight"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <!--#endregion -->
+                            <!--#region Near Right Eye -->
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Margin="10,5,0,0">
+                                <Label
+                                    Text="Olho Direito"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="20"
+                                    FontAttributes="Bold"/>
+                                <Label 
+                                    Text="Perto"
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Start"
+                                    FontSize="15"
+                                    TextColor="Grey"/>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Esfera"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,20,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearRightEyeSphere, Mode=TwoWay}" 
+                                                x:Name="NearRightEyeSphere"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Cilíndro"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,10,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearRightEyeCylinder, Mode=TwoWay}" 
+                                                x:Name="NearRightEyeCylinder"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Eixo"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearRightEyeAxis, Mode=TwoWay}" 
+                                                x:Name="NearRightEyeAxis"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="DNP"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearRightEyeNonPapilarDistance, Mode=TwoWay}" 
+                                                x:Name="NearRightEyeNonPapilarDistance"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Margin="0,0,10,0">
+                                        <Label 
+                                            Text="Altura"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,30,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                                StrokeThickness="2" 
+                                                StrokeShape="RoundRectangle 20,20,20,20" 
+                                                HorizontalOptions="Fill"
+                                                Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearRightEyeHeight, Mode=TwoWay}" 
+                                                x:Name="NearRightEyeHeight"
+                                                Margin="5,0,0,0" 
+                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <!--#endregion -->
+                        </Grid>
+                    </StackLayout>
+                </StackLayout>
+
+                <BoxView Color="LightGrey"
+                        HeightRequest="2"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Fill"/>
+                
+                <HorizontalStackLayout Spacing="10" Margin="0,10,0,0" HorizontalOptions="End">
+                    <Button Text="Voltar" 
+                            WidthRequest="150" 
+                            Margin="0,0,320,0" 
+                            HorizontalOptions="Start" 
+                            BackgroundColor="Grey"
+                            Clicked="OnGoBackButtonClicked"/>
+                    <Button x:Name="ServiceOrderBtn"
+                            Text="{Binding ButtonText}" 
+                            WidthRequest="120" 
+                            HorizontalOptions="End" 
+                            BackgroundColor="Blue"
+                            Command="{Binding AddServiceOrderCommand}" />
+                    <Button Text="Ir para Resumo" 
+                            WidthRequest="150" 
+                            Margin="0,0,10,0" 
+                            HorizontalOptions="End" 
+                            Command="{Binding GoToSummaryCommand}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="Background" Value="Green" />
+                                            <Setter Property="TextColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <VisualState.Setters>
+                                            <Setter Property="Background" Value="Gray" />
+                                            <Setter Property="TextColor" Value="LightGray" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+                    </Button>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </StackLayout>
+</ContentPage>
