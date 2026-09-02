@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:VisionOptica.ViewModel.ServiceOrderViewModels" 
+             x:Class="VisionOptica.Views.ServiceOrderViews.SummaryView"
+             x:DataType="vm:SummaryViewModel"
+             x:Name="SummaryViewModel"
+             Shell.NavBarIsVisible="False"
+             HeightRequest="700"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <ContentPage.Resources>
+        <toolkit:EnumToIntConverter x:Key="EnumToIntConverter" />
+    </ContentPage.Resources>
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                BindingContext="{Binding Source={x:Reference SummaryViewModel}, Path=BindingContext}"
+                Command="{Binding GetPaymentMethodPickersCommand}"  />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <Grid x:Name="MainGrid" 
+              RowDefinitions="2*,*" 
+              VerticalOptions="Center" 
+              HorizontalOptions="Center">
+            <Border StrokeThickness="2"
+                    StrokeShape="RoundRectangle 20,20,20,20"
+                    Padding="200,0,200,0"
+                    BackgroundColor="White" />
+
+            <VerticalStackLayout Padding="10">
+                <StackLayout Padding="10">
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="Resumo"
+                            FontSize="30"
+                            FontAttributes="Bold"
+                            FontFamily="Consolas"
+                            Padding="5"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <StackLayout x:Name="MainStack">
+                    </StackLayout>
+
+                    <BoxView BackgroundColor="LightGrey" 
+                                    HeightRequest="2" 
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Fill"
+                                Margin="0,20,0,0"/>
+
+                    <StackLayout>
+                        <VerticalStackLayout HorizontalOptions="Center" x:Name="PaymentStack">
+                            <HorizontalStackLayout>
+                                <VerticalStackLayout>
+                                    <Label 
+                                        Text="Forma de Pagamento:"
+                                         VerticalOptions="Center" 
+                                         HorizontalOptions="Start"
+                                         Padding="0,10,0,0"
+                                         FontSize="15"/>
+
+                                    <Border 
+                                        StrokeThickness="2" 
+                                        StrokeShape="RoundRectangle 20,20,20,20" 
+                                        HorizontalOptions="Fill"
+                                        Margin="0,0,20,0">
+                                        <Picker
+                                            x:Name="FirstPaymentPicker"
+                                            WidthRequest="240"
+                                            ItemsSource="{Binding PickerEnumList}"
+                                            ItemDisplayBinding="{Binding Description}"
+                                            SelectedItem="{Binding SelectedPickerEnum, Mode=TwoWay}" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Margin="0,3,0,0">
+                                    <Label 
+                                        Text="Valor a pagar:"
+                                        FontFamily="Consolas"
+                                        FontSize="15"
+                                        Padding="0,10,0,0" />
+
+                                    <Border
+                                        StrokeThickness="2"
+                                        StrokeShape="RoundRectangle 20,20,20,20">
+                                        <Entry 
+                                            x:Name="PaymentValueEntry"
+                                            Text="{Binding PaymentValue, Mode=TwoWay}"/>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <HorizontalStackLayout HorizontalOptions="Center">
+                            <VerticalStackLayout HorizontalOptions="Start">
+                                <Button 
+                                    Text="Acrescentar pagamento"
+                                    Margin="0,30,0,0"
+                                    Clicked="OnIncludeNewPaymentMethodButtonClicked"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout 
+                                VerticalOptions="Start" Margin="45,30,0,0">
+                                <ImageButton Source="refresh_icon.png"
+                                     x:Name="RefreshTotalPriceButton"
+                                     HeightRequest="32"
+                                     WidthRequest="32"
+                                     Clicked="OnRefreshTotalPriceToPayClicked" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout>
+                                <Label Text="Valor Total"
+                                    FontFamily="Consolas"
+                                    Padding="5"/>
+
+                                <Border
+                                    StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 20,20,20,20">
+                                    <Entry 
+                                        x:Name="TotalPriceToPayEntry"
+                                        IsReadOnly="True"
+                                        BackgroundColor="LightGrey"
+                                        WidthRequest="100"
+                                        FontSize="15"
+                                        Text="{Binding TotalPriceToPayString}"/>
+                                </Border>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </StackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>
