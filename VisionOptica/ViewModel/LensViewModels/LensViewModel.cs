@@ -8,6 +8,7 @@ namespace VisionOptica.ViewModel.LensViewModels
 {
     public partial class LensViewModel : ObservableObject
     {
+    #region Properties
         private readonly ILensService _lensService;
         private readonly ILensManufacturerService _lensManufacturerService;
         private LensManufacturer _selectedLensManufacturer;
@@ -39,6 +40,7 @@ namespace VisionOptica.ViewModel.LensViewModels
             get => _selectedLensManufacturer;
             set { _selectedLensManufacturer = value; OnPropertyChanged(); }
         }
+        #endregion
 
         public LensViewModel(ILensService lensService, ILensManufacturerService lensManufacturerService)
         {
@@ -158,7 +160,7 @@ namespace VisionOptica.ViewModel.LensViewModels
 
         private void OrganizeInformationsForDisplay(Lens lens)
         {
-            lens.PriceNewCurrent = $"R$ {ExtensionMethods.TransformNumbersCulture(lens.Price)}";
+            lens.PriceNewCurrent = ExtensionMethods.TransformNumbersCulture(lens.Price);
             lens.DeliveryDays = $"{lens.EstimatedDeliveryDays} dia(s)";
         }
     }
