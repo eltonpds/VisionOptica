@@ -59,6 +59,8 @@ namespace VisionOptica.ViewModel.FrameManufacturerViewModels
                     await _frameManufacturerService.CreateFrameManufacturerAsync(frameManufacturer);
                     await _frameManufacturerService.GetFrameManufacturersAsync();
 
+                    Name = string.Empty;
+
                     await Shell.Current.GoToAsync("..");
                 }
                 else
