@@ -8,8 +8,7 @@
             x:Class="VisionOptica.Views.UserViews.CrudUserView"
              x:Name="UserViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
-             HeightRequest="600">
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior EventName="Appearing"
@@ -18,8 +17,8 @@
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
-        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
-            <VerticalStackLayout>
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,10" BackgroundColor="White">
+            <VerticalStackLayout Margin="0,0,0,10">
                 <Label 
                 Text="Usuário"
                 VerticalOptions="Center" 
@@ -118,7 +117,7 @@
                         </CollectionView>
                     </VerticalStackLayout>
                 </StackLayout>
-                <HorizontalStackLayout Margin="10,10,0,0" HorizontalOptions="Start">
+                <HorizontalStackLayout Margin="10,10,0,10" HorizontalOptions="Start">
                     <Button Text="Voltar" 
                             WidthRequest="150" 
                             Margin="0,0,320,0" 

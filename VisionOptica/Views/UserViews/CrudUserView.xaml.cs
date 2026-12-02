@@ -72,7 +72,7 @@ public partial class CrudUserView : ContentPage
     {
         if (BindingContext is UserViewModel viewModel)
         {
-            await Shell.Current.GoToAsync("..", animate: true);
+            await Shell.Current.GoToAsync("//home", animate: true);
         }
     }
 }
