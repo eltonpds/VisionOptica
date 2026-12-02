@@ -9,9 +9,9 @@ public partial class UpdateUserView : ContentPage
 
     public UpdateUserView(UpdateUserViewModel updateUserViewModel, IUserService userService)
 	{
+        BindingContext = updateUserViewModel;
 		InitializeComponent();
 
-        BindingContext = updateUserViewModel;
         _userService = userService;
     }
 

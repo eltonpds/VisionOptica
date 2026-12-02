@@ -1,6 +1,7 @@
 using VisionOptica.Model;
 using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
+using VisionOptica.ViewModel.ServiceOrderViewModels;
 
 namespace VisionOptica.Views.UserViews;
 
@@ -10,9 +11,9 @@ public partial class CrudUserView : ContentPage
 
     public CrudUserView(UserViewModel userViewModel, IUserService userService)
 	{
+        BindingContext = userViewModel;
 		InitializeComponent();
 
-        BindingContext = userViewModel;
         _userService = userService;
         DropdownBorder.IsVisible = false;
     }
@@ -65,5 +66,13 @@ public partial class CrudUserView : ContentPage
         }
 
         ((CollectionView)sender).SelectedItem = null; 
+    }
+
+    private async void OnGoBackButtonClicked(object sender, EventArgs args)
+    {
+        if (BindingContext is UserViewModel viewModel)
+        {
+            await Shell.Current.GoToAsync("..", animate: true);
+        }
     }
 }
