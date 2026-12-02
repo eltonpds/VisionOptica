@@ -17,6 +17,8 @@ namespace VisionOptica
         {
             InitializeComponent();
 
+            Routing.RegisterRoute("home", typeof(HomeView));
+
             Routing.RegisterRoute("loading", typeof(LoadingView));
             Routing.RegisterRoute("login", typeof(LoginView));
 
@@ -51,7 +53,7 @@ namespace VisionOptica
             Routing.RegisterRoute("serviceOrderView", typeof(ServiceOrderView));
             Routing.RegisterRoute("summaryView", typeof(SummaryView));
 
-            User userSession = ExtensionMethods.GetUserSession();
+            //User userSession = ExtensionMethods.GetUserSession();
             //HelloLoggedUser.Text = $"Olá, {userSession.Name}";
         }
     }
