@@ -179,6 +179,10 @@ public partial class ServiceOrderView : ContentPage
                     await Shell.Current.GoToAsync("..", animate: true);
                 }
             }
+            else
+            {
+                await Shell.Current.GoToAsync("..", animate: true);
+            }
         }
     }
 
