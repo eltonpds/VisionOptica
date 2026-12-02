@@ -35,6 +35,16 @@ namespace VisionOptica
         {
             var builder = MauiApp.CreateBuilder();
 
+            builder.Services.AddSingleton<ILoginService, LoginService>();
+            builder.Services.AddSingleton<IUserService, UserService>();
+            builder.Services.AddSingleton<IDoctorService, DoctorService>();
+            builder.Services.AddSingleton<IClientService, ClientService>();
+            builder.Services.AddSingleton<IFrameManufacturerService, FrameManufacturerService>();
+            builder.Services.AddSingleton<IFrameService, FrameService>();
+            builder.Services.AddSingleton<ILensManufacturerService, LensManufacturerService>();
+            builder.Services.AddSingleton<ILensService, LensService>();
+            builder.Services.AddSingleton<IServiceOrderService, ServiceOrderService>();
+
             builder.Services.AddSingleton<LoginViewModel>();
             builder.Services.AddSingleton<UserViewModel>();     
             builder.Services.AddSingleton<DoctorViewModel>();
@@ -86,16 +96,6 @@ namespace VisionOptica
             builder.Services.AddTransient<UpdateFrameView>();
 
             builder.Services.AddTransient<ServiceOrderView>();
-
-            builder.Services.AddSingleton<ILoginService, LoginService>();
-            builder.Services.AddSingleton<IUserService, UserService>();
-            builder.Services.AddSingleton<IDoctorService, DoctorService>();
-            builder.Services.AddSingleton<IClientService, ClientService>();
-            builder.Services.AddSingleton<IFrameManufacturerService, FrameManufacturerService>();
-            builder.Services.AddSingleton<IFrameService, FrameService>();
-            builder.Services.AddSingleton<ILensManufacturerService, LensManufacturerService>();
-            builder.Services.AddSingleton<ILensService, LensService>();
-            builder.Services.AddSingleton<IServiceOrderService, ServiceOrderService>();
 
             builder
                 .UseMauiApp<App>()
