@@ -100,7 +100,7 @@
                                                 HorizontalOptions="Center"
                                                 VerticalOptions="Center"
                                                 WidthRequest="32"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=BindingContext.UpdateUserCommand}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=UpdateUserCommand}"
                                                 CommandParameter="{Binding .}" />
                                             <ImageButton Grid.Column="3"
                                                 Source="delete_icon.png"
@@ -108,7 +108,7 @@
                                                 HorizontalOptions="Center"
                                                 VerticalOptions="Center"
                                                 WidthRequest="32"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=BindingContext.DeleteUserCommand}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=DeleteUserCommand}"
                                                 CommandParameter="{Binding .}"/>
                                         </Grid>
                                     </Border>
