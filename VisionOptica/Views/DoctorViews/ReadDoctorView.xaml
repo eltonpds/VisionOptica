@@ -8,16 +8,15 @@
             x:DataType="vm:DoctorViewModel"
              x:Name="DoctorViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
-             HeightRequest="750">
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior EventName="Appearing"
             BindingContext="{Binding Source={x:Reference DoctorViewModel}, Path=BindingContext}"
             Command="{Binding GetDoctorsCommand}"  />
     </ContentPage.Behaviors>
 
-    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="1200" HeightRequest="600">
-        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="1200">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,10" BackgroundColor="White">
             <VerticalStackLayout>
                 <Label 
                     Text="Médico"
@@ -70,7 +69,7 @@
                             BackgroundColor="Green"
                             HeightRequest="25"
                             FontAttributes="Bold"
-                            Margin="430,30,0,0"
+                            Margin="10,30,0,0"
                             Clicked="NewDoctorButton_Clicked" />
                     </HorizontalStackLayout>
 
@@ -130,6 +129,14 @@
                         </CollectionView>
                     </VerticalStackLayout>
                 </StackLayout>
+                <HorizontalStackLayout Margin="10,10,0,10" HorizontalOptions="Start">
+                    <Button Text="Voltar" 
+                            WidthRequest="150" 
+                            Margin="0,0,320,0" 
+                            HorizontalOptions="Start" 
+                            BackgroundColor="Grey"
+                            Clicked="OnGoBackButtonClicked"/>
+                </HorizontalStackLayout>
             </VerticalStackLayout>
         </Border>
     </Grid>

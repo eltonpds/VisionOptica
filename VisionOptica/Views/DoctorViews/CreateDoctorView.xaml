@@ -7,15 +7,14 @@
              x:Class="VisionOptica.Views.DoctorViews.CreateDoctorView"      
              Shell.NavBarIsVisible="False"
              Shell.PresentationMode="ModalAnimated"
-             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
-             HeightRequest="580">
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Resources>
         <toolkit:EnumToIntConverter x:Key="EnumToIntConverter" />
     </ContentPage.Resources>
 
     <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="500">
-                <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,10,50" BackgroundColor="White">
+                <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,10,10" BackgroundColor="White">
                     <VerticalStackLayout>
                         <Label 
                             Text="Novo Médico"

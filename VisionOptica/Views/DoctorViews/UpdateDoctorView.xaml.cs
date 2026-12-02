@@ -11,9 +11,10 @@ public partial class UpdateDoctorView : ContentPage
 
 	public UpdateDoctorView(UpdateDoctorViewModel updateDoctorViewModel, IDoctorService doctorService)
 	{
+		BindingContext = updateDoctorViewModel;
+
 		InitializeComponent();
 
-		BindingContext = updateDoctorViewModel;
 		_doctorService = doctorService;
     }
 

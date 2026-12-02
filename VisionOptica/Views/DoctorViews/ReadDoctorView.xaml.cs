@@ -1,5 +1,6 @@
 using VisionOptica.Model;
 using VisionOptica.Services.DoctorServices;
+using VisionOptica.ViewModel;
 using VisionOptica.ViewModel.DoctorViewModel;
 
 namespace VisionOptica.Views.DoctorViews;
@@ -10,9 +11,10 @@ public partial class ReadDoctorView : ContentPage
 
 	public ReadDoctorView(DoctorViewModel doctorViewModel, IDoctorService doctorService)
 	{
+        BindingContext = doctorViewModel;
+
 		InitializeComponent();
 
-        BindingContext = doctorViewModel;
         _doctorService = doctorService;
         DropdownBorder.IsVisible = false;
     }
@@ -67,5 +69,10 @@ public partial class ReadDoctorView : ContentPage
         }
 
         ((CollectionView)sender).SelectedItem = null;
+    }
+
+    private async void OnGoBackButtonClicked(object sender, EventArgs args)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
     }
 }

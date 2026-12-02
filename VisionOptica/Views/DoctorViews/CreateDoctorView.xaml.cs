@@ -9,9 +9,10 @@ public partial class CreateDoctorView : ContentPage
 
     public CreateDoctorView(DoctorViewModel doctorViewModel, IDoctorService doctorService)
 	{
+		BindingContext = doctorViewModel;
+
 		InitializeComponent();
 
-		BindingContext = doctorViewModel;
 		_doctorService = doctorService;
 	}
 
