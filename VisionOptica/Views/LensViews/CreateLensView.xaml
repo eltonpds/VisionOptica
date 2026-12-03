@@ -4,8 +4,9 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:model="clr-namespace:VisionOptica.Model" 
              xmlns:vm="clr-namespace:VisionOptica.ViewModel.LensViewModels"
+             xmlns:behaviors="clr-namespace:VisionOptica.Converters"
              x:DataType="vm:LensViewModel"
-             x:Name="LensViewModel"
+             x:Name="ThisPage"
              x:Class="VisionOptica.Views.LensViews.CreateLensView"
              Shell.NavBarIsVisible="False"
              Shell.PresentationMode="ModalAnimated"
@@ -13,10 +14,9 @@
 
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior EventName="Appearing"
-                BindingContext="{Binding Source={x:Reference LensViewModel}, Path=BindingContext}"
+                BindingContext="{Binding Source={x:Reference ThisPage}, Path=BindingContext}"
                 Command="{Binding GetLensManufacturersForCreateNewLensCommand}"  />
     </ContentPage.Behaviors>
-
     <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
         <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
             <Border StrokeThickness="2" 
@@ -90,16 +90,12 @@
                                      HorizontalOptions="Fill"
                                      Margin="0,0,0,0">
 
-                                    <Entry x:Name="LensPrice" Text="{Binding Price, Mode=TwoWay}" 
+                                    <Entry Text="{Binding Price, Mode=TwoWay}"
                                         Margin="-5,0,0,0" 
                                         FontSize="15"
                                         Placeholder="R$ 0,00"
-                                        MaxLength="10"
+                                        MaxLength="7"
                                         Keyboard="Numeric">
-
-                                        <Entry.Behaviors>
-                                            <toolkit:MaskedBehavior Mask="R$ XXXX,XX" />
-                                        </Entry.Behaviors>
                                     </Entry>
                                 </Border>
                             </VerticalStackLayout>
