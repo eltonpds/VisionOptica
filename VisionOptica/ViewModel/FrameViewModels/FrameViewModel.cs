@@ -112,6 +112,9 @@ namespace VisionOptica.ViewModel.FrameViewModels
 
                     await _frameService.InitializeAsync();
                     await _frameService.CreateFrameAsync(frame);
+
+                    await _emptyAllValues();
+
                     await _frameService.GetFramesAsync();
 
                     await Shell.Current.GoToAsync("..");
@@ -157,6 +160,16 @@ namespace VisionOptica.ViewModel.FrameViewModels
         private void OrganizeInformationsForDisplay(VisionOptica.Model.Frame frame)
         {
             frame.PriceNewCurrent = $"R$ {ExtensionMethods.TransformNumbersCulture(frame.Price)}";
+        }
+
+        private async Task _emptyAllValues()
+        {
+            Code = string.Empty;
+            Name = string.Empty;
+            Price = 0;
+            SunFrame = false;
+            Polarized = false;
+            ManufacturerName = string.Empty;
         }
     }
 }
