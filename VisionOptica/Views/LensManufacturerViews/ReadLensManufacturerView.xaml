@@ -16,115 +16,117 @@
             Command="{Binding GetLensManufacturersCommand}"  />
     </ContentPage.Behaviors>
 
-    <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
+    <Grid VerticalOptions="Center" HorizontalOptions="Center" MaximumHeightRequest="500">
         <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,10" BackgroundColor="White">
-            <VerticalStackLayout>
-                <Label 
-                Text="Marcas de Lentes"
-                VerticalOptions="Center" 
-                HorizontalOptions="Start"
-                Padding="0,10,0,15"
-                FontSize="30"
-                FontAttributes="Bold"/>
-
-                <StackLayout Padding="10,0,0,10">
-                    <HorizontalStackLayout>
-                        <VerticalStackLayout Padding="0,0,0,10">
-                            <Label 
-                            Text="Filtrar por Marca"
-                            VerticalOptions="Center" 
-                            HorizontalOptions="Start"
-                            Padding="0,10,0,10"
-                            FontSize="15"/>
-
-                            <Border 
-                            StrokeThickness="2" 
-                            StrokeShape="RoundRectangle 20,20,20,20" 
-                            WidthRequest="300">
-                                <SearchBar x:Name="FilterSearchBar"
-                                   Placeholder="Digite para buscar..."
-                                   TextChanged="OnSearchBarTextChanged" />
-                            </Border>
-
-                            <Border x:Name="DropdownBorder"
-                            StrokeThickness="2" 
-                            StrokeShape="RoundRectangle 20,20,20,20" 
-                            WidthRequest="300">
-                                <CollectionView x:Name="LensManufacturersList"
-                                SelectionMode="Single"
-                                SelectionChanged="OnSelectionChanged"
-                                IsVisible="False"
-                                BackgroundColor="LightGrey">
-                                    <CollectionView.ItemTemplate>
-                                        <DataTemplate x:DataType="model:LensManufacturer">
-                                            <Label Text="{Binding Name}" Padding="10" FontSize="16" />
-                                        </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
-                            </Border>
-                        </VerticalStackLayout>
-
-                        <Button
-                        x:Name="NewLensManufacturer"
-                        Text="Novo Marca"
-                        BackgroundColor="Green"
-                        HeightRequest="25"
-                        FontAttributes="Bold"
-                        Margin="10,30,0,0"
-                        Clicked="NewLensManufacturerButton_Clicked" />
-                    </HorizontalStackLayout>
-
-                    <VerticalStackLayout>
-                        <Border 
-                        StrokeShape="RoundRectangle 10,10,0,0" 
+            <Grid RowDefinitions="Auto, *, Auto">
+                <VerticalStackLayout Grid.Row="0">
+                    <Label 
+                        Text="Marcas de Lentes"
+                        VerticalOptions="Center" 
                         HorizontalOptions="Start"
-                        WidthRequest="520">
+                        Padding="10,10,0,15"
+                        FontSize="30"
+                        FontAttributes="Bold"/>
+
+                    <StackLayout Padding="10,0,0,10">
+                        <HorizontalStackLayout>
+                            <VerticalStackLayout Padding="0,0,0,10">
+                                <Label 
+                                    Text="Filtrar por Marca"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    Padding="0,10,0,10"
+                                    FontSize="15"/>
+
+                                <Border 
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 20,20,20,20" 
+                                    WidthRequest="300">
+                                    <SearchBar x:Name="FilterSearchBar"
+                                               Placeholder="Digite para buscar..."
+                                               TextChanged="OnSearchBarTextChanged" />
+                                </Border>
+
+                                <Border x:Name="DropdownBorder"
+                                        StrokeThickness="2" 
+                                        StrokeShape="RoundRectangle 20,20,20,20" 
+                                        WidthRequest="300">
+                                    <CollectionView x:Name="LensManufacturersList"
+                                                    SelectionMode="Single"
+                                                    SelectionChanged="OnSelectionChanged"
+                                                    IsVisible="False"
+                                                    BackgroundColor="LightGrey">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate x:DataType="model:LensManufacturer">
+                                                <Label Text="{Binding Name}" Padding="10" FontSize="16" />
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Button
+                                x:Name="NewLensManufacturer"
+                                Text="Nova Marca"
+                                BackgroundColor="Green"
+                                HeightRequest="35"
+                                FontAttributes="Bold"
+                                Margin="10,25,0,0"
+                                Clicked="NewLensManufacturerButton_Clicked" />
+                        </HorizontalStackLayout>
+                        <Border 
+                            StrokeShape="RoundRectangle 10,10,0,0" 
+                            HorizontalOptions="Start"
+                            WidthRequest="520">
                             <Grid ColumnDefinitions="270, 100" Padding="10" BackgroundColor="LightGray">
                                 <Label Grid.Column="0" Text="Marca" FontAttributes="Bold"/>
                                 <Label Grid.Column="1" Text="Ações" FontAttributes="Bold"/>
-                                <Label Grid.Column="2" />
                             </Grid>
                         </Border>
-                        <ScrollView Orientation="Both" HorizontalScrollBarVisibility="Always" VerticalScrollBarVisibility="Always">
-                            <CollectionView x:Name="LensManufacturerGrid" ItemsSource="{Binding LensManufacturers}" WidthRequest="520" HorizontalOptions="Start" MaximumHeightRequest="300" HeightRequest="200">
-                                <CollectionView.ItemTemplate>
-                                    <DataTemplate x:DataType="model:LensManufacturer">
-                                        <Border Padding="0,0,0,0">
-                                            <Grid ColumnDefinitions="270, 50, 50" Padding="10">
-                                                <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
-                                                <ImageButton Grid.Column="1"
-                                                Source="edit_icon.png"
-                                                SemanticProperties.Description="Editar marca"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"
-                                                WidthRequest="32"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=UpdateLensManufacturerCommand}"
-                                                CommandParameter="{Binding .}" />
-                                                <ImageButton Grid.Column="2"
-                                                Source="delete_icon.png"
-                                                SemanticProperties.Description="Apagar marca"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"
-                                                WidthRequest="32"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=DeleteLensManufacturerCommand}"
-                                                CommandParameter="{Binding .}"/>
-                                            </Grid>
-                                        </Border>
-                                    </DataTemplate>
-                                </CollectionView.ItemTemplate>
-                            </CollectionView>
-                        </ScrollView>
-                    </VerticalStackLayout>
-                </StackLayout>
+                    </StackLayout>
+                </VerticalStackLayout>
+                <CollectionView x:Name="LensManufacturerGrid" 
+                                Grid.Row="1"
+                                ItemsSource="{Binding LensManufacturers}" 
+                                WidthRequest="520" 
+                                HorizontalOptions="Start"
+                                Margin="10,0,0,10">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="model:LensManufacturer">
+                            <Border Padding="0">
+                                <Grid ColumnDefinitions="270, 50, 50" Padding="10">
+                                    <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                    <ImageButton Grid.Column="1"
+                                                 Source="edit_icon.png"
+                                                 SemanticProperties.Description="Editar marca"
+                                                 HorizontalOptions="Center"
+                                                 VerticalOptions="Center"
+                                                 WidthRequest="32"
+                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=UpdateLensManufacturerCommand}"
+                                                 CommandParameter="{Binding .}" />
+                                    <ImageButton Grid.Column="2"
+                                                 Source="delete_icon.png"
+                                                 SemanticProperties.Description="Apagar marca"
+                                                 HorizontalOptions="Center"
+                                                 VerticalOptions="Center"
+                                                 WidthRequest="32"
+                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=DeleteLensManufacturerCommand}"
+                                                 CommandParameter="{Binding .}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
                 <Button
                     Text="Voltar"
                     BackgroundColor="Grey"
-                    HeightRequest="25"
+                    HeightRequest="35"
                     HorizontalOptions="Start"
                     FontAttributes="Bold"
-                    Margin="10,25,0,10"
-                    Clicked="OnGoBackButtonClicked" />
-            </VerticalStackLayout>
+                    Margin="10,5,0,5"
+                    Clicked="OnGoBackButtonClicked"
+                    Grid.Row="2" />
+            </Grid>
         </Border>
     </Grid>
 </ContentPage>
