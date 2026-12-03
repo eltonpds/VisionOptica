@@ -91,42 +91,43 @@
                                 <Label Grid.Column="9" />
                             </Grid>
                         </Border>
+                        <ScrollView Orientation="Both" HorizontalScrollBarVisibility="Always" VerticalScrollBarVisibility="Always">
+                            <CollectionView x:Name="DoctorGrid" ItemsSource="{Binding Doctors}" WidthRequest="1150" HorizontalOptions="Start" MaximumHeightRequest="300" HeightRequest="200">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:Doctor">
+                                        <Border Padding="0,0,0,0">
+                                            <Grid ColumnDefinitions="100, 150, 70, 120, 100, 30, 230,230,50,50" Padding="10">
+                                                <Label Grid.Column="0" Text="{Binding ReducedName}" VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{Binding Adress}" VerticalOptions="Center" />
+                                                <Label Grid.Column="2" Text="{Binding AdressNumber}" VerticalOptions="Center" />
+                                                <Label Grid.Column="3" Text="{Binding Neighberhood}" VerticalOptions="Center" />
+                                                <Label Grid.Column="4" Text="{Binding City}" VerticalOptions="Center" />
+                                                <Label Grid.Column="5" Text="{Binding State}" VerticalOptions="Center" />
+                                                <Label Grid.Column="6" Text="{Binding Complement}" VerticalOptions="Center" />
+                                                <Label Grid.Column="7" Text="{Binding ReferencePoint}" VerticalOptions="Center" />
+                                                <ImageButton Grid.Column="8"
+                                            Source="edit_icon.png"
+                                            SemanticProperties.Description="Editar médico"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            WidthRequest="16"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorViewModel}}, Path=UpdateDoctorCommand}"
+                                            CommandParameter="{Binding .}" />
 
-                        <CollectionView x:Name="DoctorGrid" ItemsSource="{Binding Doctors}" WidthRequest="1150" HorizontalOptions="Start">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:Doctor">
-                                    <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="100, 150, 70, 120, 100, 30, 230,230,50,50" Padding="10">
-                                            <Label Grid.Column="0" Text="{Binding ReducedName}" VerticalOptions="Center" />
-                                            <Label Grid.Column="1" Text="{Binding Adress}" VerticalOptions="Center" />
-                                            <Label Grid.Column="2" Text="{Binding AdressNumber}" VerticalOptions="Center" />
-                                            <Label Grid.Column="3" Text="{Binding Neighberhood}" VerticalOptions="Center" />
-                                            <Label Grid.Column="4" Text="{Binding City}" VerticalOptions="Center" />
-                                            <Label Grid.Column="5" Text="{Binding State}" VerticalOptions="Center" />
-                                            <Label Grid.Column="6" Text="{Binding Complement}" VerticalOptions="Center" />
-                                            <Label Grid.Column="7" Text="{Binding ReferencePoint}" VerticalOptions="Center" />
-                                            <ImageButton Grid.Column="8"
-                                                Source="edit_icon.png"
-                                                SemanticProperties.Description="Editar médico"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"
-                                                WidthRequest="16"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorViewModel}}, Path=UpdateDoctorCommand}"
-                                                CommandParameter="{Binding .}" />
-                                            
-                                            <ImageButton Grid.Column="9"
-                                                Source="delete_icon.png"
-                                                SemanticProperties.Description="Apagar médico"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"
-                                                WidthRequest="24"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorViewModel}}, Path=DeleteDoctorCommand}"
-                                                CommandParameter="{Binding .}"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                                                <ImageButton Grid.Column="9"
+                                            Source="delete_icon.png"
+                                            SemanticProperties.Description="Apagar médico"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            WidthRequest="24"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorViewModel}}, Path=DeleteDoctorCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrolView>
                     </VerticalStackLayout>
                 </StackLayout>
                 <HorizontalStackLayout Margin="10,10,0,10" HorizontalOptions="Start">

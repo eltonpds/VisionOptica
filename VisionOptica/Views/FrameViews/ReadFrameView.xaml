@@ -98,19 +98,19 @@
                                 <Label Grid.Column="7" />
                             </Grid>
                         </Border>
-
-                        <CollectionView x:Name="FrameGrid" ItemsSource="{Binding FramesList}" WidthRequest="720" HorizontalOptions="Start">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:Frame">
-                                    <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="100, 120, 100, 70, 100, 80, 60, 50" Padding="10">
-                                            <Label Grid.Column="0" Text="{Binding Code}" VerticalOptions="Center" />
-                                            <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" />
-                                            <Label Grid.Column="2" Text="{Binding ManufacturerName}" VerticalOptions="Center" />
-                                            <Label Grid.Column="3" Text="{Binding PriceNewCurrent}" VerticalOptions="Center" />
-                                            <Label Grid.Column="4" Text="{Binding SunFrame, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
-                                            <Label Grid.Column="5" Text="{Binding Polarized, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
-                                            <ImageButton Grid.Column="6"
+                        <ScrollView Orientation="Both" HorizontalScrollBarVisibility="Always" VerticalScrollBarVisibility="Always">
+                            <CollectionView x:Name="FrameGrid" ItemsSource="{Binding FramesList}" WidthRequest="720" HorizontalOptions="Start" MaximumHeightRequest="300" HeightRequest="200">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:Frame">
+                                        <Border Padding="0,0,0,0">
+                                            <Grid ColumnDefinitions="100, 120, 100, 70, 100, 80, 60, 50" Padding="10">
+                                                <Label Grid.Column="0" Text="{Binding Code}" VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" />
+                                                <Label Grid.Column="2" Text="{Binding ManufacturerName}" VerticalOptions="Center" />
+                                                <Label Grid.Column="3" Text="{Binding PriceNewCurrent}" VerticalOptions="Center" />
+                                                <Label Grid.Column="4" Text="{Binding SunFrame, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
+                                                <Label Grid.Column="5" Text="{Binding Polarized, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
+                                                <ImageButton Grid.Column="6"
                                                 Source="edit_icon.png"
                                                 SemanticProperties.Description="Editar armação"
                                                 HorizontalOptions="Center"
@@ -118,7 +118,7 @@
                                                 WidthRequest="32"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FrameViewModel}}, Path=UpdateFrameCommand}"
                                                 CommandParameter="{Binding .}" />
-                                            <ImageButton Grid.Column="7"
+                                                <ImageButton Grid.Column="7"
                                                 Source="delete_icon.png"
                                                 SemanticProperties.Description="Apagar armação"
                                                 HorizontalOptions="Center"
@@ -126,11 +126,12 @@
                                                 WidthRequest="32"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FrameViewModel}}, Path=DeleteFrameCommand}"
                                                 CommandParameter="{Binding .}"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrollView>
                     </VerticalStackLayout>
                 </StackLayout>
                 <Button

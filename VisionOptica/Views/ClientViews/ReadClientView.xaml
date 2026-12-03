@@ -88,34 +88,36 @@
                             </Grid>
                         </Border>
 
-                        <CollectionView x:Name="ClientGrid" ItemsSource="{Binding Clients}" WidthRequest="520" HorizontalOptions="Start">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:Client">
-                                    <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="200, 200, 50, 50" Padding="10">
-                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
-                                            <Label Grid.Column="1" Text="{Binding Telefon}" VerticalOptions="Center" />
-                                            <ImageButton Grid.Column="2"
-                                            Source="edit_icon.png"
-                                            SemanticProperties.Description="Editar cliente"
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"
-                                            WidthRequest="32"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientViewModel}}, Path=UpdateClientCommand}"
-                                            CommandParameter="{Binding .}" />
-                                            <ImageButton Grid.Column="3"
-                                            Source="delete_icon.png"
-                                            SemanticProperties.Description="Apagar cliente"
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"
-                                            WidthRequest="32"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientViewModel}}, Path=DeleteClientCommand}"
-                                            CommandParameter="{Binding .}"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                        <ScrollView Orientation="Both" HorizontalScrollBarVisibility="Always" VerticalScrollBarVisibility="Always">
+                            <CollectionView x:Name="ClientGrid" ItemsSource="{Binding Clients}" WidthRequest="520" HorizontalOptions="Start" MaximumHeightRequest="300" HeightRequest="200">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:Client">
+                                        <Border Padding="0,0,0,0">
+                                            <Grid ColumnDefinitions="200, 200, 50, 50" Padding="10">
+                                                <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{Binding Telefon}" VerticalOptions="Center" />
+                                                <ImageButton Grid.Column="2"
+                                                Source="edit_icon.png"
+                                                SemanticProperties.Description="Editar cliente"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientViewModel}}, Path=UpdateClientCommand}"
+                                                CommandParameter="{Binding .}" />
+                                                <ImageButton Grid.Column="3"
+                                                Source="delete_icon.png"
+                                                SemanticProperties.Description="Apagar cliente"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientViewModel}}, Path=DeleteClientCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrollView>
                     </VerticalStackLayout>
                 </StackLayout>
                 <Button

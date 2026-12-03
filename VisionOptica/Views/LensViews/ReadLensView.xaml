@@ -97,38 +97,39 @@
                                 <Label Grid.Column="6" />
                             </Grid>
                         </Border>
-
-                        <CollectionView x:Name="LensGrid" ItemsSource="{Binding LensesList}" WidthRequest="600" HorizontalOptions="Start">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:Lens">
-                                    <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="120, 120,80, 70, 100, 50, 50" Padding="10">
-                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
-                                            <Label Grid.Column="1" Text="{Binding ManufacturerName}" VerticalOptions="Center" />
-                                            <Label Grid.Column="2" Text="{Binding PriceNewCurrent}" VerticalOptions="Center" />
-                                            <Label Grid.Column="3" Text="{Binding SunLens, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
-                                            <Label Grid.Column="4" Text="{Binding DeliveryDays}" VerticalOptions="Center" />
-                                            <ImageButton Grid.Column="5"
-                                                Source="edit_icon.png"
-                                                SemanticProperties.Description="Editar lente"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"
-                                                WidthRequest="32"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensViewModel}}, Path=UpdateLensCommand}"
-                                                CommandParameter="{Binding .}" />
-                                            <ImageButton Grid.Column="6"
-                                                Source="delete_icon.png"
-                                                SemanticProperties.Description="Apagar lente"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center"
-                                                WidthRequest="32"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensViewModel}}, Path=DeleteLensCommand}"
-                                                CommandParameter="{Binding .}"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                        <ScrollView Orientation="Both" HorizontalScrollBarVisibility="Always" VerticalScrollBarVisibility="Always">
+                            <CollectionView x:Name="LensGrid" ItemsSource="{Binding LensesList}" WidthRequest="600" HorizontalOptions="Start" MaximumHeightRequest="300" HeightRequest="200">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:Lens">
+                                        <Border Padding="0,0,0,0">
+                                            <Grid ColumnDefinitions="120, 120,80, 70, 100, 50, 50" Padding="10">
+                                                <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{Binding ManufacturerName}" VerticalOptions="Center" />
+                                                <Label Grid.Column="2" Text="{Binding PriceNewCurrent}" VerticalOptions="Center" />
+                                                <Label Grid.Column="3" Text="{Binding SunLens, Converter={StaticResource BoolToYesNoConverter}}" VerticalOptions="Center" />
+                                                <Label Grid.Column="4" Text="{Binding DeliveryDays}" VerticalOptions="Center" />
+                                                <ImageButton Grid.Column="5"
+                                                    Source="edit_icon.png"
+                                                    SemanticProperties.Description="Editar lente"
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center"
+                                                    WidthRequest="32"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensViewModel}}, Path=UpdateLensCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                                <ImageButton Grid.Column="6"
+                                                    Source="delete_icon.png"
+                                                    SemanticProperties.Description="Apagar lente"
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center"
+                                                    WidthRequest="32"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensViewModel}}, Path=DeleteLensCommand}"
+                                                    CommandParameter="{Binding .}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrollView>
                     </VerticalStackLayout>
                 </StackLayout>
                 <Button

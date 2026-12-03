@@ -85,34 +85,35 @@
                                 <Label Grid.Column="2" />
                             </Grid>
                         </Border>
-
-                        <CollectionView x:Name="LensManufacturerGrid" ItemsSource="{Binding LensManufacturers}" WidthRequest="520" HorizontalOptions="Start">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:LensManufacturer">
-                                    <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="270, 50, 50" Padding="10">
-                                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
-                                            <ImageButton Grid.Column="1"
-                                            Source="edit_icon.png"
-                                            SemanticProperties.Description="Editar marca"
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"
-                                            WidthRequest="32"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=UpdateLensManufacturerCommand}"
-                                            CommandParameter="{Binding .}" />
-                                            <ImageButton Grid.Column="2"
-                                            Source="delete_icon.png"
-                                            SemanticProperties.Description="Apagar marca"
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"
-                                            WidthRequest="32"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=DeleteLensManufacturerCommand}"
-                                            CommandParameter="{Binding .}"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                        <ScrollView Orientation="Both" HorizontalScrollBarVisibility="Always" VerticalScrollBarVisibility="Always">
+                            <CollectionView x:Name="LensManufacturerGrid" ItemsSource="{Binding LensManufacturers}" WidthRequest="520" HorizontalOptions="Start" MaximumHeightRequest="300" HeightRequest="200">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:LensManufacturer">
+                                        <Border Padding="0,0,0,0">
+                                            <Grid ColumnDefinitions="270, 50, 50" Padding="10">
+                                                <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                                                <ImageButton Grid.Column="1"
+                                                Source="edit_icon.png"
+                                                SemanticProperties.Description="Editar marca"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=UpdateLensManufacturerCommand}"
+                                                CommandParameter="{Binding .}" />
+                                                <ImageButton Grid.Column="2"
+                                                Source="delete_icon.png"
+                                                SemanticProperties.Description="Apagar marca"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                WidthRequest="32"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LensManufacturerViewModel}}, Path=DeleteLensManufacturerCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrollView>
                     </VerticalStackLayout>
                 </StackLayout>
                 <Button
