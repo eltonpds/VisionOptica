@@ -8,7 +8,6 @@
              x:Class="VisionOptica.Views.FrameManufacturerViews.ReadFrameManufacturerView"
              x:Name="FrameManufacturerViewModel"
              Shell.NavBarIsVisible="False"
-             HeightRequest="700"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Behaviors>
