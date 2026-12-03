@@ -67,4 +67,9 @@ public partial class ReadLensView : ContentPage
     {
         await Shell.Current.GoToAsync("createLensView", true);
     }
+
+    private async void GoBack_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
+    }
 }

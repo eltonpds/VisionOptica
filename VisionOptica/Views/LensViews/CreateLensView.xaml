@@ -9,8 +9,7 @@
              x:Class="VisionOptica.Views.LensViews.CreateLensView"
              Shell.NavBarIsVisible="False"
              Shell.PresentationMode="ModalAnimated"
-             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
-             HeightRequest="700">
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior EventName="Appearing"
@@ -18,11 +17,11 @@
                 Command="{Binding GetLensManufacturersForCreateNewLensCommand}"  />
     </ContentPage.Behaviors>
 
-    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="700">
+    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
         <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
             <Border StrokeThickness="2" 
                 StrokeShape="RoundRectangle 20,20,20,20" 
-                Padding="30,10,0,50" 
+                Padding="30,10,0,20" 
                 BackgroundColor="White">
                 <VerticalStackLayout Margin="0,0,30,0">
                     <Label 
@@ -60,7 +59,7 @@
                                     Text="Nome *"
                                     VerticalOptions="Center" 
                                     HorizontalOptions="Start"
-                                    Padding="0,20,190,0"
+                                    Padding="0,20,180,0"
                                     FontSize="15"/>
 
                                 <Border 
