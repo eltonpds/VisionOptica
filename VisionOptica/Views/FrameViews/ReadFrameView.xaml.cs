@@ -67,4 +67,8 @@ public partial class ReadFrameView : ContentPage
     {
         await Shell.Current.GoToAsync("createFrameView", true);
     }
+    private async void GoBack_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
+    }
 }

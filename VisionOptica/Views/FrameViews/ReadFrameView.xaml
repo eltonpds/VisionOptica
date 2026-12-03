@@ -8,7 +8,6 @@
              x:Class="VisionOptica.Views.FrameViews.ReadFrameView"
              x:Name="FrameViewModel"
              Shell.NavBarIsVisible="False"
-             HeightRequest="700"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Behaviors>
@@ -26,7 +25,7 @@
     </ContentPage.Resources>
 
     <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
-        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,10" BackgroundColor="White">
             <VerticalStackLayout>
                 <Label 
                     Text="Armações"
@@ -56,14 +55,14 @@
                             </Border>
 
                             <Border x:Name="DropdownBorder"
-                        StrokeThickness="2" 
-                        StrokeShape="RoundRectangle 20,20,20,20" 
-                        WidthRequest="300">
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="300">
                                 <CollectionView x:Name="FramesList"
-                            SelectionMode="Single"
-                            SelectionChanged="OnSelectionChanged"
-                            IsVisible="False"
-                            BackgroundColor="LightGrey">
+                                SelectionMode="Single"
+                                SelectionChanged="OnSelectionChanged"
+                                IsVisible="False"
+                                BackgroundColor="LightGrey">
                                     <CollectionView.ItemTemplate>
                                         <DataTemplate x:DataType="model:Frame">
                                             <Label Text="{Binding Name}" Padding="10" FontSize="16" />
@@ -79,7 +78,7 @@
                         BackgroundColor="Green"
                         HeightRequest="25"
                         FontAttributes="Bold"
-                        Margin="190,25,0,0"
+                        Margin="10,25,0,0"
                         Clicked="NewFrameButton_Clicked" />
                     </HorizontalStackLayout>
 
@@ -134,6 +133,15 @@
                         </CollectionView>
                     </VerticalStackLayout>
                 </StackLayout>
+                <Button
+                    x:Name="GoBack"
+                    Text="Voltar"
+                    BackgroundColor="Grey"
+                    HeightRequest="25"
+                    HorizontalOptions="Start"
+                    Margin="10,0,0,0"
+                    FontAttributes="Bold"
+                    Clicked="GoBack_Clicked" />
             </VerticalStackLayout>
         </Border>
     </Grid>
