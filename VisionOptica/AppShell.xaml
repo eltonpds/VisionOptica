@@ -34,7 +34,7 @@
     <FlyoutItem Title="Ordem de Serviço">
         <ShellContent
         ContentTemplate="{DataTemplate serviceOrder:ServiceOrderView}"
-            Route="serviceOrder"/>
+            Route="serviceOrderView"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Clientes">
@@ -52,13 +52,13 @@
     <FlyoutItem Title="Tela de Armação">
         <ShellContent
         ContentTemplate="{DataTemplate frameView:ReadFrameView}"
-            Route="crudFrame"/>
+            Route="readFrameView"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Lentes">
         <ShellContent
         ContentTemplate="{DataTemplate lensView:ReadLensView}"
-            Route="crudLens"/>
+            Route="readLensView"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Marca de Armação">
