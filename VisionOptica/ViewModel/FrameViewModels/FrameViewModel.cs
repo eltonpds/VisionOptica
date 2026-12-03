@@ -159,7 +159,7 @@ namespace VisionOptica.ViewModel.FrameViewModels
 
         private void OrganizeInformationsForDisplay(VisionOptica.Model.Frame frame)
         {
-            frame.PriceNewCurrent = $"R$ {ExtensionMethods.TransformNumbersCulture(frame.Price)}";
+            frame.PriceNewCurrent = ExtensionMethods.TransformNumbersCulture(frame.Price);
         }
 
         private async Task _emptyAllValues()

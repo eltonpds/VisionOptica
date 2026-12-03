@@ -22,7 +22,6 @@
     <ContentPage.Resources>
         <ResourceDictionary>
             <boolToBooleanConverter:BoolToBooleanConverter x:Key="BoolConverter" />
-            <doubleToDecimalConverter:DoubleToDecimalConverter x:Key="DecimalConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
 
@@ -127,10 +126,6 @@
                                         Placeholder="R$ 0,00"
                                         MaxLength="10"
                                         Keyboard="Numeric">
-
-                                        <Entry.Behaviors>
-                                            <toolkit:MaskedBehavior Mask="XXX,XX" />
-                                        </Entry.Behaviors>
                                     </Entry>
                                 </Border>
                             </VerticalStackLayout>
