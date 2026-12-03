@@ -70,7 +70,7 @@
                         BackgroundColor="Green"
                         HeightRequest="25"
                         FontAttributes="Bold"
-                        Margin="100,25,0,0"
+                        Margin="10,30,0,0"
                         Clicked="NewLensManufacturerButton_Clicked" />
                     </HorizontalStackLayout>
 
