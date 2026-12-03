@@ -116,6 +116,7 @@ namespace VisionOptica.ViewModel.LensViewModels
 
                     await _lensService.InitializeAsync();
                     await _lensService.CreateLensAsync(lens);
+                    await _emptyAllValues();
                     await _lensService.GetLenssAsync();
 
                     await Shell.Current.GoToAsync("..");
@@ -129,6 +130,16 @@ namespace VisionOptica.ViewModel.LensViewModels
             {
                 await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
             }
+        }
+
+        private async Task _emptyAllValues()
+        {
+            Name = string.Empty;
+            Price = 0;
+            EstimatedDeliveryDays = 0;
+            ItIsSolar = false;
+            ManufacturerName = string.Empty;
+            Observation = string.Empty;
         }
 
         [RelayCommand]

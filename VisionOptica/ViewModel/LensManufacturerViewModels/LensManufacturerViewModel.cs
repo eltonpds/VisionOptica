@@ -80,6 +80,7 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
 
                     await _lensManufacturerService.InitializeAsync();
                     await _lensManufacturerService.CreateLensManufacturerAsync(lensManufacturer);
+                    await _emptyAllValues();
                     await _lensManufacturerService.GetLensManufacturersAsync();
 
                     Name = string.Empty;
@@ -154,7 +155,11 @@ namespace VisionOptica.ViewModel.LensManufacturerViewModels
                 await Shell.Current.GoToAsync("..", animate: true);
                 return lensManufacturers;
             }
+        }
 
+        private async Task _emptyAllValues()
+        {
+            Name = string.Empty;
         }
     }
 }
