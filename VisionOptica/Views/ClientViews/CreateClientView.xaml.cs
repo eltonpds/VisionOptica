@@ -9,9 +9,10 @@ public partial class CreateClientView : ContentPage
 
     public CreateClientView(ClientViewModel clientViewModel, IClientService clientService)
     {
+        BindingContext = clientViewModel;
+
         InitializeComponent();
 
-        BindingContext = clientViewModel;
         _clientService = clientService;
     }
 

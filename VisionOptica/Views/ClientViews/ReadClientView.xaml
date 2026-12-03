@@ -8,7 +8,6 @@
              x:Class="VisionOptica.Views.ClientViews.ReadClientView"
              x:Name="ClientViewModel"
              Shell.NavBarIsVisible="False"
-             HeightRequest="700"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
 
@@ -19,25 +18,25 @@
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
-        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,50" BackgroundColor="White">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,20,10" BackgroundColor="White">
             <VerticalStackLayout>
                 <Label 
-            Text="Clientes"
-            VerticalOptions="Center" 
-            HorizontalOptions="Start"
-            Padding="0,10,0,15"
-            FontSize="30"
-            FontAttributes="Bold"/>
+                Text="Clientes"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start"
+                Padding="10,10,0,15"
+                FontSize="30"
+                FontAttributes="Bold"/>
 
                 <StackLayout Padding="10,0,0,10">
                     <HorizontalStackLayout>
                         <VerticalStackLayout Padding="0,0,0,10">
                             <Label 
-                        Text="Filtrar por Usuário"
-                        VerticalOptions="Center" 
-                        HorizontalOptions="Start"
-                        Padding="0,10,0,10"
-                        FontSize="15"/>
+                            Text="Filtrar por Usuário"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,10,0,10"
+                            FontSize="15"/>
 
                             <Border 
                             StrokeThickness="2" 
@@ -72,7 +71,7 @@
                         BackgroundColor="Green"
                         HeightRequest="25"
                         FontAttributes="Bold"
-                        Margin="100,25,0,0"
+                        Margin="10,25,0,0"
                         Clicked="NewClientButton_Clicked" />
                     </HorizontalStackLayout>
 
@@ -119,6 +118,15 @@
                         </CollectionView>
                     </VerticalStackLayout>
                 </StackLayout>
+                <Button
+                    x:Name="GoBack"
+                    Text="Voltar"
+                    BackgroundColor="Grey"
+                    HeightRequest="25"
+                    HorizontalOptions="Start"
+                    Margin="10,0,0,0"
+                    FontAttributes="Bold"
+                    Clicked="GoBack_Clicked" />
             </VerticalStackLayout>
         </Border>
     </Grid>
