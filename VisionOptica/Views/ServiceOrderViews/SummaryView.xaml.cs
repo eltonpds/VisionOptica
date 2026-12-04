@@ -25,6 +25,8 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
     private double _paymentValue;
 
+    private bool[] calculatedEntriedValue = new bool[Enum.GetNames(typeof(PaymentMethodEnum)).Length];
+
     // The property your Entry will bind to
     public double PaymentValue
     {
@@ -51,9 +53,9 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
     public SummaryView(SummaryViewModel summaryViewModel)
     {
-        InitializeComponent();
-
         BindingContext = summaryViewModel;
+
+        InitializeComponent();
     }
 
     private async void OnIncludeNewPaymentMethodButtonClicked(object sender, EventArgs args)
@@ -93,12 +95,14 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         var allPaymentEntries = PaymentStack.GetVisualTreeDescendants().OfType<Entry>();
 
         var allValues = allPaymentEntries.Select(s => s.Text).ToList();
-
-        foreach (var item in allValues)
+        foreach (var (value, index) in allValues.Select((value, index) => (value, index)))
         {
-            _totalPricePay = _calculateTotalPriceToPay(double.Parse(item), button);
-
-            _verifyViewModelToSendTotalPriceValue(_totalPricePay);
+            if (calculatedEntriedValue[index] is false)
+            {
+                _totalPricePay = _calculateTotalPriceToPay(double.TryParse(value, out double result) ? result : 0, button);
+                _verifyViewModelToSendTotalPriceValue(_totalPricePay);
+                calculatedEntriedValue[index] = true;
+            }
         }
     }
 
@@ -106,19 +110,19 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         if (_totalPricePay - paymentValue < 0)
         {
-            DisplayAlertAsync("Valor não permitido", "Resultado será negativo", "");
+            DisplayAlertAsync("Valor não permitido", "Resultado será negativo", "OK");
             button.IsEnabled = true;
-            return _totalPricePay;
-        }
-        else if (_totalPricePay == 0)
-        {
-            button.IsEnabled = false;
             return _totalPricePay;
         }
         else
         {
-            button.IsEnabled = true;
-            return _totalPricePay -= paymentValue;
+            _totalPricePay -= paymentValue;
+            if (_totalPricePay is 0)
+                button.IsEnabled = false;
+            else
+                button.IsEnabled = true;
+
+            return _totalPricePay;
         }
     }
 
@@ -434,5 +438,10 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         };
 
         return horizontalStack;
+    }
+
+    private async void OnGoBackButtonClicked(object sender, EventArgs args)
+    {
+        await Shell.Current.GoToAsync("..", animate: true);
     }
 }

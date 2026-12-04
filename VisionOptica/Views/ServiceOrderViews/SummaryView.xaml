@@ -8,7 +8,6 @@
              x:DataType="vm:SummaryViewModel"
              x:Name="SummaryViewModel"
              Shell.NavBarIsVisible="False"
-             HeightRequest="700"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Resources>
@@ -123,6 +122,19 @@
                                         Text="{Binding TotalPriceToPayString}"/>
                                 </Border>
                             </VerticalStackLayout>
+                            <HorizontalStackLayout>
+                                <Button Text="Voltar" 
+                                    WidthRequest="150" 
+                                    Margin="0,0,320,0" 
+                                    HorizontalOptions="Start" 
+                                    BackgroundColor="Grey"
+                                    Clicked="OnGoBackButtonClicked"/>
+                                <Button Text="Gerar O.S." 
+                                    WidthRequest="150" 
+                                    HorizontalOptions="End" 
+                                    BackgroundColor="Green"
+                                    Clicked="OnGenerateServiceOrder"/>
+                            </HorizontalStackLayout>
                         </HorizontalStackLayout>
                     </StackLayout>
                 </StackLayout>
