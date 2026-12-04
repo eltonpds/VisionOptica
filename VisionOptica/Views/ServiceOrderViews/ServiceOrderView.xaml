@@ -9,7 +9,6 @@
              x:DataType="vm:ServiceOrderViewModel"
              x:Name="ServiceOrderViewModel"
              Shell.NavBarIsVisible="False"
-             HeightRequest="750"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <ContentPage.Behaviors>
@@ -17,7 +16,7 @@
                 BindingContext="{Binding Source={x:Reference ServiceOrderViewModel}, Path=BindingContext}"
                 Command="{Binding GetClientsDoctorsFramesAndLensesCommand}"  />
     </ContentPage.Behaviors>
-    <StackLayout Padding="0,20,0,100" HorizontalOptions="Center">
+    <StackLayout Padding="0,20,0,100" HorizontalOptions="Center" VerticalOptions="Center">
         <Border StrokeThickness="2"
             StrokeShape="RoundRectangle 20,20,20,20"
             BackgroundColor="White">
@@ -34,7 +33,7 @@
                         <!--#region Client Filter -->
                         <VerticalStackLayout Padding="0,0,5,10">
                             <Label 
-                                Text="Filtrar por Cliente"
+                                Text="Filtrar por Cliente *"
                                 VerticalOptions="Center" 
                                 HorizontalOptions="Start"
                                 Padding="0,10,0,0"
@@ -85,7 +84,7 @@
                         <!--#region Doctor Filter -->
                         <VerticalStackLayout>
                             <Label 
-                                Text="Filtrar por Médico"
+                                Text="Filtrar por Médico *"
                                 VerticalOptions="Center" 
                                 HorizontalOptions="Start"
                                 Padding="0,10,0,0"
@@ -123,7 +122,7 @@
                         <!--#region Frame picker -->
                         <VerticalStackLayout>
                             <Label 
-                            Text="Armação"
+                            Text="Armação *"
                             VerticalOptions="Center" 
                             HorizontalOptions="Start"
                             Padding="0,10,5,0"
@@ -160,7 +159,7 @@
                         <!--#region Lens picker -->
                         <VerticalStackLayout>
                             <Label 
-                            Text="Lente"
+                            Text="Lente *"
                             VerticalOptions="Center" 
                             HorizontalOptions="Start"
                             Padding="0,10,5,0"

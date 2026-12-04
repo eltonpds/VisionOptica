@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
@@ -15,8 +16,6 @@ public partial class ServiceOrderView : ContentPage
 	private readonly IServiceOrderService _serviceOrderService;
     private readonly IClientService _clientService;
     private readonly IDoctorService _doctorService;
-    private readonly IFrameService _frameService;
-    private readonly ILensService _lensService;
 
     public ServiceOrderViewModel ViewModel => BindingContext as ServiceOrderViewModel;
 
@@ -55,11 +54,12 @@ public partial class ServiceOrderView : ContentPage
     public ServiceOrderView(ServiceOrderViewModel serviceOrderViewModel, IServiceOrderService serviceOrderService, IClientService clientService,
                                 IDoctorService doctorService, IFrameService frameService, ILensService lensService)
 	{
+        BindingContext = serviceOrderViewModel;
+
 		InitializeComponent();
         TurnAllDropdwonInvisible();
 
-        BindingContext = serviceOrderViewModel;
-        serviceOrderViewModel.NotifyViewAction = ShowAddedItemDisplay;
+        serviceOrderViewModel.NotifyViewAction = ShowAddedItemDisplayAsync;
         _serviceOrderService = serviceOrderService;
         _clientService = clientService;
         _doctorService = doctorService;
@@ -111,9 +111,12 @@ public partial class ServiceOrderView : ContentPage
             ClientTelefonEntry.Text = clientList.Where(x => x.Name.Equals(selectedClient)).First().Telefon;
             ClientsList.IsVisible = false;
             DropdownBorderClient.IsVisible = false;
-        }
 
-        ((CollectionView)sender).SelectedItem = null;
+            if (BindingContext is ServiceOrderViewModel viewModel)
+                viewModel.SelectedClient = clientList.FirstOrDefault();
+
+            ((CollectionView)sender).SelectedItem = null;
+        }
     }
     #endregion
 
@@ -142,20 +145,23 @@ public partial class ServiceOrderView : ContentPage
 
     private void OnSelectionDoctorChanged(object sender, SelectionChangedEventArgs e)
     {
-        Doctor client = (Doctor)e.CurrentSelection.FirstOrDefault();
-        List<Doctor> clientList = new List<Doctor>();
+        Doctor doctor = (Doctor)e.CurrentSelection.FirstOrDefault();
+        List<Doctor> doctorList = new List<Doctor>();
 
-        if (client is not null)
+        if (doctor is not null)
         {
-            clientList.Add(client);
+            doctorList.Add(doctor);
         }
 
 
-        if (clientList.Any() && clientList.FirstOrDefault().Name is string selectedDoctor)
+        if (doctorList.Any() && doctorList.FirstOrDefault().Name is string selectedDoctor)
         {
             FilterSearchBarDoctor.Text = selectedDoctor;
             DoctorsList.IsVisible = false;
             DropdownBorderDoctor.IsVisible = false;
+
+            if (BindingContext is ServiceOrderViewModel viewModel)
+                viewModel.SelectedDoctor = doctorList.FirstOrDefault();
         }
 
         ((CollectionView)sender).SelectedItem = null;
@@ -170,18 +176,18 @@ public partial class ServiceOrderView : ContentPage
 
             if (serviceOrderLists.Count > 0)
             {
-                bool isConfirmed = await DisplayAlertAsync("Contem itens na lista, ao sair a lista será zerada", "Certeza deseja sair?", "Sim", "Não");
+                bool isConfirmed = await DisplayAlertAsync("Contem itens no carrinho, ao sair, o carrinho será zerado", "Certeza deseja sair?", "Sim", "Não");
 
                 if (isConfirmed)
                 {
                     serviceOrderLists.Clear();
                     viewModel.ButtonIsEnabled = false;
-                    await Shell.Current.GoToAsync("..", animate: true);
+                    await Shell.Current.GoToAsync("//home", animate: true);
                 }
             }
             else
             {
-                await Shell.Current.GoToAsync("..", animate: true);
+                await Shell.Current.GoToAsync("//home", animate: true);
             }
         }
     }
@@ -214,8 +220,43 @@ public partial class ServiceOrderView : ContentPage
             LensPrice.Text = string.Empty;
     }
 
-    private void ShowAddedItemDisplay()
+    private async void ShowAddedItemDisplayAsync()
     {
-        DisplayAlertAsync("Item(ns) adicionados", "1 item adicionado à lista", "OK");
+        if (BindingContext is ServiceOrderViewModel viewModel)
+        {
+            bool isConfirmed = await DisplayAlertAsync("Produto adicionado", "Deseja Zerar os valores?", "Sim", "Não");
+
+            if (isConfirmed)
+            {
+                viewModel.FrameName = string.Empty;
+                viewModel.FramePrice = 0;
+                viewModel.LensName = string.Empty;
+                viewModel.LensPrice = 0;
+
+                FarLeftEyeSphere.Text = string.Empty;
+                FarLeftEyeCylinder.Text = string.Empty;
+                FarLeftEyeAxis.Text = string.Empty;
+                FarLeftEyeNonPapilarDistance.Text = string.Empty;
+                FarLeftEyeHeight.Text = string.Empty;
+
+                NearLeftEyeSphere.Text = string.Empty;
+                NearLeftEyeCylinder.Text = string.Empty;
+                NearLeftEyeAxis.Text = string.Empty;
+                NearLeftEyeNonPapilarDistance.Text = string.Empty;
+                NearLeftEyeHeight.Text = string.Empty;
+
+                FarRightEyeSphere.Text = string.Empty;
+                FarRightEyeCylinder.Text = string.Empty;
+                FarRightEyeAxis.Text = string.Empty;
+                FarRightEyeNonPapilarDistance.Text = string.Empty;
+                FarRightEyeHeight.Text = string.Empty;
+
+                NearRightEyeSphere.Text = string.Empty;
+                NearRightEyeCylinder.Text = string.Empty;
+                NearRightEyeAxis.Text = string.Empty;
+                NearRightEyeNonPapilarDistance.Text = string.Empty;
+                NearRightEyeHeight.Text = string.Empty; 
+            }
+        }
     }
 }
