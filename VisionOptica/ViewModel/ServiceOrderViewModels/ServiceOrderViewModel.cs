@@ -269,6 +269,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 {
                     foreach (var frame in frames)
                     {
+                        frame.PriceNewCurrent = ExtensionMethods.TransformNumbersCulture(frame.Price);
                         FramesList.Add(frame);
                     }
                 }
@@ -353,47 +354,52 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [RelayCommand]
         private void AddServiceOrder()
         {
-            ServiceOrderList serviceOrderList = new()
+            if (_selectedClient is not null && _selectedDoctor is not null && _selectedFrame is not null && _selectedLens is not null)
             {
-                FrameName = _selectedFrame.Name,
-                FramePrice = _selectedFrame.Price,
-                LensName = _selectedLens.Name,
-                LensPrice = _selectedLens.Price,
+                ServiceOrderList serviceOrderList = new()
+                {
+                    FrameName = _selectedFrame.Name,
+                    FramePrice = _selectedFrame.Price,
+                    LensName = _selectedLens.Name,
+                    LensPrice = _selectedLens.Price,
 
-                NearLeftEyeSphere = NearLeftEyeSphere,
-                NearLeftEyeCylinder = NearLeftEyeCylinder,
-                NearLeftEyeAxis = NearLeftEyeAxis,
-                NearLeftEyeNonPapilarDistance = NearLeftEyeNonPapilarDistance,
-                NearLeftEyeHeight = NearLeftEyeHeight,
+                    NearLeftEyeSphere = NearLeftEyeSphere,
+                    NearLeftEyeCylinder = NearLeftEyeCylinder,
+                    NearLeftEyeAxis = NearLeftEyeAxis,
+                    NearLeftEyeNonPapilarDistance = NearLeftEyeNonPapilarDistance,
+                    NearLeftEyeHeight = NearLeftEyeHeight,
 
-                FarLeftEyeSphere = FarLeftEyeSphere,
-                FarLeftEyeCylinder = FarLeftEyeCylinder,
-                FarLeftEyeAxis = FarLeftEyeAxis,
-                FarLeftEyeNonPapilarDistance = FarLeftEyeNonPapilarDistance,
-                FarLeftEyeHeight = FarLeftEyeHeight,
+                    FarLeftEyeSphere = FarLeftEyeSphere,
+                    FarLeftEyeCylinder = FarLeftEyeCylinder,
+                    FarLeftEyeAxis = FarLeftEyeAxis,
+                    FarLeftEyeNonPapilarDistance = FarLeftEyeNonPapilarDistance,
+                    FarLeftEyeHeight = FarLeftEyeHeight,
 
-                NearRightEyeSphere = NearRightEyeSphere,
-                NearRightEyeCylinder = NearRightEyeCylinder,
-                NearRightEyeAxis = NearRightEyeAxis,
-                NearRightEyeNonPapilarDistance = NearLeftEyeNonPapilarDistance,
-                NearRightEyeHeight = NearRightEyeHeight,
+                    NearRightEyeSphere = NearRightEyeSphere,
+                    NearRightEyeCylinder = NearRightEyeCylinder,
+                    NearRightEyeAxis = NearRightEyeAxis,
+                    NearRightEyeNonPapilarDistance = NearLeftEyeNonPapilarDistance,
+                    NearRightEyeHeight = NearRightEyeHeight,
 
-                FarRightEyeSphere = FarRightEyeSphere,
-                FarRightEyeCylinder = FarRightEyeCylinder,
-                FarRightEyeAxis = FarRightEyeAxis,
-                FarRightEyeNonPapilarDistance = FarLeftEyeNonPapilarDistance,
-                FarRightEyeHeight = FarRightEyeHeight
-            };
+                    FarRightEyeSphere = FarRightEyeSphere,
+                    FarRightEyeCylinder = FarRightEyeCylinder,
+                    FarRightEyeAxis = FarRightEyeAxis,
+                    FarRightEyeNonPapilarDistance = FarLeftEyeNonPapilarDistance,
+                    FarRightEyeHeight = FarRightEyeHeight
+                };
 
-            ServiceOrdersList.Add(serviceOrderList);
+                ServiceOrdersList.Add(serviceOrderList);
 
-            NotifyViewAction?.Invoke();
+                NotifyViewAction?.Invoke();
 
-            ButtonIsEnabled = true;
+                ButtonIsEnabled = true;
 
-            GoToSummaryCommand.NotifyCanExecuteChanged();
+                GoToSummaryCommand.NotifyCanExecuteChanged();
 
-            ClearAllPickers();
+                ClearAllPickers();
+            }
+            else
+                Shell.Current.DisplayAlertAsync("Erro", "Campos Obrigatórios não preenchidos", "Fechar");
         }
 
         [RelayCommand(CanExecute = nameof(CanEnableButton))]
