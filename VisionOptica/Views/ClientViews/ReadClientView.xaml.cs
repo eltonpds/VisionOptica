@@ -10,9 +10,10 @@ public partial class ReadClientView : ContentPage
 	
 	public ReadClientView(ClientViewModel clientViewModel, IClientService clientService)
 	{
+		BindingContext = clientViewModel;
+
 		InitializeComponent();
 
-		BindingContext = clientViewModel;
 		_clientService = clientService;
         DropdownBorder.IsVisible = false;
     }
@@ -65,5 +66,10 @@ public partial class ReadClientView : ContentPage
     private async void NewClientButton_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("createClientView", true);
+    }
+
+    private async void GoBack_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
     }
 }

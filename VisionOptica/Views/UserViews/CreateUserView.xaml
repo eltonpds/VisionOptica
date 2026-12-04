@@ -7,11 +7,10 @@
              Shell.NavBarIsVisible="False"
              Shell.PresentationMode="ModalAnimated"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
-             HeightRequest="580"
              Title="Cadastrar novo usuário">
 
-    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="420">
-        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="30,10,0,50" BackgroundColor="White">
+    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="30,10,0,30" BackgroundColor="White">
             <VerticalStackLayout Margin="0,0,30,0">
             <Label 
                 Text="Novo Usuário"
@@ -91,7 +90,7 @@
 
                 </VerticalStackLayout>
 
-                <HorizontalStackLayout>
+                <HorizontalStackLayout Margin="0,0,0,10">
                     
                 <Button
                     x:Name="GoBack"

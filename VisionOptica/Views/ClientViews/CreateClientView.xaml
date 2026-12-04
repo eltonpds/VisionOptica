@@ -6,10 +6,9 @@
              xmlns:vm="clr-namespace:VisionOptica.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.PresentationMode="ModalAnimated"
-             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}"
-             HeightRequest="700">
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
     
-    <HorizontalStackLayout HorizontalOptions="Center" HeightRequest="350">
+    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
         <Border StrokeThickness="2" 
                 StrokeShape="RoundRectangle 20,20,20,20" 
                 Padding="30,10,0,50" 
@@ -30,10 +29,10 @@
                     FontSize="15"/>
 
                 <Border 
-             StrokeThickness="2" 
-             StrokeShape="RoundRectangle 20,20,20,20" 
-             HorizontalOptions="Fill"
-             Padding="5,0,0,0">
+                     StrokeThickness="2" 
+                     StrokeShape="RoundRectangle 20,20,20,20" 
+                     HorizontalOptions="Fill"
+                     Padding="5,0,0,0">
 
                     <Entry Text="{Binding Name, Mode=TwoWay}" 
                  Margin="5,0,0,0" 

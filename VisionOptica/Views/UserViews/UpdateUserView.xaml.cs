@@ -1,4 +1,4 @@
-using VisionOptica.Services;
+using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
 
 namespace VisionOptica.Views.UserViews;
@@ -9,9 +9,9 @@ public partial class UpdateUserView : ContentPage
 
     public UpdateUserView(UpdateUserViewModel updateUserViewModel, IUserService userService)
 	{
+        BindingContext = updateUserViewModel;
 		InitializeComponent();
 
-        BindingContext = updateUserViewModel;
         _userService = userService;
     }
 

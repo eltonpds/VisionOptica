@@ -1,6 +1,4 @@
-﻿using System.ComponentModel;
-
-namespace VisionOptica.Model.Enums
+﻿namespace VisionOptica.Model.Enums
 {
     public enum StateEnum
     {

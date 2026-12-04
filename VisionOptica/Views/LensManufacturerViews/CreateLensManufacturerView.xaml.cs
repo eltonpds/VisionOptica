@@ -9,9 +9,10 @@ public partial class CreateLensManufacturerView : ContentPage
 
     public CreateLensManufacturerView(LensManufacturerViewModel lensManufacturerViewModel, ILensManufacturerService lensManufacturerService)
     {
+        BindingContext = lensManufacturerViewModel;
+
         InitializeComponent();
 
-        BindingContext = lensManufacturerViewModel;
         _lensManufacturerService = lensManufacturerService;
     }
 

@@ -2,6 +2,7 @@
 
 namespace VisionOptica.Model
 {
+    [Table("LensManufacturer")]
     public class LensManufacturer
     {
         [PrimaryKey, AutoIncrement]

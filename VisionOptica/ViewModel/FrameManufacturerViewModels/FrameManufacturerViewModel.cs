@@ -57,7 +57,10 @@ namespace VisionOptica.ViewModel.FrameManufacturerViewModels
 
                     await _frameManufacturerService.InitializeAsync();
                     await _frameManufacturerService.CreateFrameManufacturerAsync(frameManufacturer);
+                    await _emptyAllValues();
                     await _frameManufacturerService.GetFrameManufacturersAsync();
+
+                    Name = string.Empty;
 
                     await Shell.Current.GoToAsync("..");
                 }
@@ -97,6 +100,11 @@ namespace VisionOptica.ViewModel.FrameManufacturerViewModels
                     await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
                 }
             }
+        }
+
+        private async Task _emptyAllValues()
+        {
+            Name = string.Empty;
         }
     }
 }

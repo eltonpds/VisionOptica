@@ -10,9 +10,10 @@ public partial class ReadLensManufacturerView : ContentPage
 
     public ReadLensManufacturerView(LensManufacturerViewModel lensManufacturerViewModel, ILensManufacturerService lensManufacturerService)
     {
+        BindingContext = lensManufacturerViewModel;
+
         InitializeComponent();
 
-        BindingContext = lensManufacturerViewModel;
         _lensManufacturerService = lensManufacturerService;
         DropdownBorder.IsVisible = false;
     }
@@ -65,5 +66,9 @@ public partial class ReadLensManufacturerView : ContentPage
     private async void NewLensManufacturerButton_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("createLensManufacturerView", true);
+    }
+    private async void OnGoBackButtonClicked(object sender, EventArgs args)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
     }
 }

@@ -1,5 +1,6 @@
 using VisionOptica.Model;
 using VisionOptica.Services.FrameManufacturerServices;
+using VisionOptica.ViewModel;
 using VisionOptica.ViewModel.FrameManufacturerViewModels;
 
 namespace VisionOptica.Views.FrameManufacturerViews;
@@ -10,9 +11,10 @@ public partial class ReadFrameManufacturerView : ContentPage
 
     public ReadFrameManufacturerView(FrameManufacturerViewModel frameManufacturerViewModel, IFrameManufacturerService frameManufacturerService)
     {
+        BindingContext = frameManufacturerViewModel;
+
         InitializeComponent();
 
-        BindingContext = frameManufacturerViewModel;
         _frameManufacturerService = frameManufacturerService;
         DropdownBorder.IsVisible = false;
     }
@@ -65,5 +67,9 @@ public partial class ReadFrameManufacturerView : ContentPage
     private async void NewFrameManufacturerButton_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("createFrameManufacturerView", true);
+    }
+    private async void OnGoBackButtonClicked(object sender, EventArgs args)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
     }
 }

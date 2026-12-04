@@ -9,9 +9,10 @@ public partial class UpdateClientView : ContentPage
 
     public UpdateClientView(UpdateClientViewModel updateClientViewModel, IClientService clientService)
     {
+        BindingContext = updateClientViewModel;
+
         InitializeComponent();
 
-        BindingContext = updateClientViewModel;
         _clientService = clientService;
     }
 

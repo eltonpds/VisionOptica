@@ -9,9 +9,10 @@ public partial class UpdateFrameManufacturerView : ContentPage
 
     public UpdateFrameManufacturerView(UpdateFrameManufacturerViewModel updateFrameManufacturerViewModel, IFrameManufacturerService frameManufacturerService)
     {
+        BindingContext = updateFrameManufacturerViewModel;
+
         InitializeComponent();
 
-        BindingContext = updateFrameManufacturerViewModel;
         _frameManufacturerService = frameManufacturerService;
     }
 

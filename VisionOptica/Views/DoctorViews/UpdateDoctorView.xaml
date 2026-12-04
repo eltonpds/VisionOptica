@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+            xmlns:model="clr-namespace:VisionOptica.Model"
+            xmlns:vm="clr-namespace:VisionOptica.ViewModel.DoctorViewModel"
+             xmlns:enum="clr-namespace:VisionOptica.Model.Enums"
+            x:Class="VisionOptica.Views.DoctorViews.UpdateDoctorView"
+            x:DataType="vm:UpdateDoctorViewModel"
+            Shell.NavBarIsVisible="False"
+            Shell.PresentationMode="ModalAnimated"
+         BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
+
+    <ContentPage.Resources>
+        <toolkit:EnumToIntConverter x:Key="EnumToIntConverter" />
+    </ContentPage.Resources>
+
+    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+        <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="10,10,10,10" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label 
+                        Text="Atualizar Médico"
+                        VerticalOptions="Center" 
+                        HorizontalOptions="Start"
+                        Padding="0,10,0,0"
+                        FontSize="30"
+                        FontAttributes="Bold"/>
+
+                <HorizontalStackLayout>
+                    <VerticalStackLayout Margin="0,0,20,0">
+                        <Label 
+                             Text="Nome *"
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Start"
+                             Padding="0,10,250,0"
+                             FontSize="15"/>
+
+                        <Border 
+                             StrokeThickness="2" 
+                             StrokeShape="RoundRectangle 20,20,20,20" 
+                             HorizontalOptions="Fill"
+                             Padding="5,0,0,0">
+
+                            <Entry Text="{Binding Doctor.Name, Mode=TwoWay}" 
+                                Margin="5,0,0,0" 
+                                Placeholder="Insira o nome" 
+                                FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="Endereço *"
+                        VerticalOptions="Center" 
+                        HorizontalOptions="Start"
+                        Padding="0,10,225,0"
+                        FontSize="15"/>
+
+                        <Border 
+                             StrokeThickness="2" 
+                             StrokeShape="RoundRectangle 20,20,20,20" 
+                             HorizontalOptions="Fill"
+                             Padding="5,0,0,0">
+
+                            <Entry Text="{Binding Doctor.Adress, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Insira o endereço" 
+                            FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="Número"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,20,0,0"
+                         FontSize="15"/>
+
+                        <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0"
+                        Margin="0,0,15,0">
+
+                            <Entry 
+                            Text="{Binding Doctor.AdressNumber, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            FontSize="15"
+                            WidthRequest="80" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="Bairro *"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,20,0,0"
+                         FontSize="15"/>
+
+                        <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0"
+                        WidthRequest="220"
+                        Margin="0,0,20,0">
+
+                            <Entry 
+                            Text="{Binding Doctor.Neighberhood, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Insira o Bairro" 
+                            FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="Cidade *"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,20,0,0"
+                         FontSize="15"/>
+
+                        <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0"
+                        WidthRequest="280">
+
+                            <Entry 
+                            Text="{Binding Doctor.City, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Insira o Cidade" 
+                            FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="UF *"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,20,0,0"
+                         FontSize="15"/>
+
+                        <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0"
+                        Margin="0,0,15,0">
+
+                            <Picker
+                            ItemsSource="{Binding MyUfList}"
+                            SelectedIndex="{Binding SelectedState, 
+                            Mode=TwoWay, 
+                            Converter={StaticResource EnumToIntConverter}, 
+                            ConverterParameter={x:Type enum:StateEnum}}" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="Complemento"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,20,0,0"
+                         FontSize="15"/>
+
+                        <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0"
+                        WidthRequest="540">
+
+                            <Entry 
+                            Text="{Binding Doctor.Complement, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Complemento" 
+                            FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="Ponto de Referência"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,20,0,0"
+                         FontSize="15"/>
+
+                        <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0"
+                        WidthRequest="630">
+
+                            <Entry 
+                            Text="{Binding Doctor.ReferencePoint, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Ponto de referência" 
+                            FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Margin="0,20,0,0">
+                    <Button
+                    x:Name="GoBack"
+                    Text="Voltar"
+                    BackgroundColor="Grey"
+                    HeightRequest="25"
+                    FontAttributes="Bold"
+                    Clicked="GoBack_Clicked" />
+
+                    <Button
+                    x:Name="SaveDoctor"
+                    Text="Salvar"
+                    BackgroundColor="Green"
+                    HeightRequest="25"
+                    FontAttributes="Bold"
+                    Margin="490,0,0,0"
+                    Command="{Binding UpdateDoctorCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </HorizontalStackLayout>
+</ContentPage>

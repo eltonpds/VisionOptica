@@ -9,9 +9,10 @@ public partial class UpdateLensManufacturerView : ContentPage
 
     public UpdateLensManufacturerView(UpdateLensManufacturerViewModel updateLensManufacturerViewModel, ILensManufacturerService lensManufacturerService)
     {
+        BindingContext = updateLensManufacturerViewModel;
+
         InitializeComponent();
 
-        BindingContext = updateLensManufacturerViewModel;
         _lensManufacturerService = lensManufacturerService;
     }
 

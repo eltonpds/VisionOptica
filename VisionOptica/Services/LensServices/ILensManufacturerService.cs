@@ -7,6 +7,7 @@ namespace VisionOptica.Services.LensServices
         Task InitializeAsync();
         Task<IEnumerable<LensManufacturer>> GetLensManufacturersAsync();
         Task<IEnumerable<LensManufacturer>> GetLensManufacturerByNameAsync(string name);
+        Task<IEnumerable<LensManufacturer>> GetLensManufacturersForLensAsync();
         Task<int> CreateLensManufacturerAsync(LensManufacturer lensManufacturer);
         Task<int> DeleteLensManufacturerAsync(LensManufacturer lensManufacturer);
         Task<int> UpdateLensManufacturerAsync(LensManufacturer lensManufacturer);

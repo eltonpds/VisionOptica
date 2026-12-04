@@ -60,6 +60,7 @@ namespace VisionOptica.ViewModel.ClientViewModels
 
                     await _clientService.InitializeAsync();
                     await _clientService.CreateClientAsync(client);
+                    await _emptyAllValues();
                     await _clientService.GetClientsAsync();
 
                     await Shell.Current.GoToAsync("..");
@@ -73,6 +74,12 @@ namespace VisionOptica.ViewModel.ClientViewModels
             {
                 await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
             }
+        }
+
+        private async Task _emptyAllValues()
+        {
+            Name = string.Empty;
+            Telefon = string.Empty;
         }
 
         [RelayCommand]

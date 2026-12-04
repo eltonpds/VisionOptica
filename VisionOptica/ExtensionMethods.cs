@@ -1,7 +1,6 @@
-﻿using CommunityToolkit.Maui.Core;
-using System.Text.Json;
-using System.Xml;
+﻿using System.Text.Json;
 using VisionOptica.Model;
+using System.Globalization;
 
 namespace VisionOptica
 {
@@ -44,10 +43,29 @@ namespace VisionOptica
 
         public static string IfNoNumberReplaceWithNoNumberString(string adressNumber)
         {
-            if (string.IsNullOrEmpty(adressNumber) || string.IsNullOrWhiteSpace(adressNumber) || int.Parse(adressNumber).Equals(0))
-                return "S/N";
+            if (int.TryParse(adressNumber, out var number))
+            {
+                return adressNumber = number.Equals(0) ? adressNumber = "S/N" : adressNumber = number.ToString();
+            }
             else
-                return adressNumber;
+                return adressNumber = "S/N";
+        }
+
+        public static string TransformNumbersCulture(double number)
+        {
+            string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
+            return $"R$ {numberString}";
+        }
+        public static int CreateOrderNumberAcordinglyToDate()
+        {
+            int year, month, day, hour, minute;
+            year = DateTime.Now.Year;
+            month = DateTime.Now.Month;
+            day = DateTime.Now.Day;
+            hour = DateTime.Now.Hour;
+            minute = DateTime.Now.Minute;
+
+            return int.Parse($"{year}{month}{day}{hour}{minute}");
         }
     }
 }

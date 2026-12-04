@@ -8,12 +8,13 @@ public partial class CreateFrameManufacturerView : ContentPage
 {
     private readonly IFrameManufacturerService _frameManufacturerService;
 
-    public CreateFrameManufacturerView(FrameManufacturerViewModel frameManufacturerViewModel1, IFrameManufacturerService frameManufacturerService1)
+    public CreateFrameManufacturerView(FrameManufacturerViewModel frameManufacturerViewModel, IFrameManufacturerService frameManufacturerService)
     {
+        BindingContext = frameManufacturerViewModel;
+
         InitializeComponent();
 
-        BindingContext = frameManufacturerViewModel1;
-        _frameManufacturerService = frameManufacturerService1;
+        _frameManufacturerService = frameManufacturerService;
     }
 
     private async void GoBack_Clicked(object sender, EventArgs e)

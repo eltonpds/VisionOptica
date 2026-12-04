@@ -7,6 +7,11 @@
     xmlns:doctorView="clr-namespace:VisionOptica.Views.DoctorViews"
     xmlns:clientView="clr-namespace:VisionOptica.Views.ClientViews"
     xmlns:userView="clr-namespace:VisionOptica.Views.UserViews"
+    xmlns:lensView="clr-namespace:VisionOptica.Views.LensViews"
+    xmlns:frameView="clr-namespace:VisionOptica.Views.FrameViews"
+    xmlns:frameManufacturerView="clr-namespace:VisionOptica.Views.FrameManufacturerViews"
+    xmlns:lensManufacturerView="clr-namespace:VisionOptica.Views.LensManufacturerViews"
+    xmlns:serviceOrder="clr-namespace:VisionOptica.Views.ServiceOrderViews"
     Title="VisionOptica"
     Shell.ForegroundColor="White">
 
@@ -28,8 +33,14 @@
 
     <FlyoutItem Title="Ordem de Serviço">
         <ShellContent
-        ContentTemplate="{DataTemplate local:ServiceOrderView}"
-            Route="serviceOrder"/>
+        ContentTemplate="{DataTemplate serviceOrder:ServiceOrderView}"
+            Route="serviceOrderView"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Clientes">
+        <ShellContent
+        ContentTemplate="{DataTemplate clientView:ReadClientView}"
+            Route="readClientView"/>
     </FlyoutItem>
     
     <FlyoutItem Title="Tela de Médicos">
@@ -38,22 +49,28 @@
             Route="readDoctorView"/>
     </FlyoutItem>
 
-    <FlyoutItem Title="Tela de Clientes">
-        <ShellContent
-        ContentTemplate="{DataTemplate clientView:ReadClientView}"
-            Route="readClientView"/>
-    </FlyoutItem>
-
     <FlyoutItem Title="Tela de Armação">
         <ShellContent
-        ContentTemplate="{DataTemplate local:CrudFrameView}"
-            Route="crudFrame"/>
+        ContentTemplate="{DataTemplate frameView:ReadFrameView}"
+            Route="readFrameView"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Lentes">
         <ShellContent
-        ContentTemplate="{DataTemplate local:CrudLensView}"
-            Route="crudLens"/>
+        ContentTemplate="{DataTemplate lensView:ReadLensView}"
+            Route="readLensView"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Marca de Armação">
+        <ShellContent
+        ContentTemplate="{DataTemplate frameManufacturerView:ReadFrameManufacturerView}"
+            Route="readFrameManufacturerView"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tela de Marca de Lentes">
+        <ShellContent
+        ContentTemplate="{DataTemplate lensManufacturerView:ReadLensManufacturerView}"
+            Route="readLensManufacturerView"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Usuário">
