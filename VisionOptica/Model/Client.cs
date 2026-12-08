@@ -11,5 +11,7 @@ namespace VisionOptica.Model
         public string Name { get; set; }
         [MaxLength(50)]
         public string? Telefon { get; set; }
+        [MaxLength(250), NotNull]
+        public string Adress { get; set; }
     }
 }

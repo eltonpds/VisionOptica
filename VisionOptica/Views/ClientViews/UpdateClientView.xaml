@@ -13,54 +13,79 @@
         <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="30,10,0,50" BackgroundColor="White">
             <VerticalStackLayout Margin="0,0,30,0">
                 <Label 
-            Text="Atualizar Usuário"
+            Text="Atualizar Cliente"
             VerticalOptions="Center" 
             HorizontalOptions="Start"
             Padding="0,10,0,0"
             FontSize="30"
             FontAttributes="Bold"/>
-                <Label 
-             Text="Nome"
-             VerticalOptions="Center" 
-             HorizontalOptions="Start"
-             Padding="0,10,0,0"
-             FontSize="15"/>
+                <VerticalStackLayout>
+                    <Label 
+                    Text="Nome"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Start"
+                    Padding="0,10,0,0"
+                    FontSize="15"/>
 
-                <Border 
-             StrokeThickness="2" 
-             StrokeShape="RoundRectangle 20,20,20,20" 
-             HorizontalOptions="Fill"
-             Padding="5,0,0,0">
+                    <Border 
+                    StrokeThickness="2" 
+                    StrokeShape="RoundRectangle 20,20,20,20" 
+                    HorizontalOptions="Fill"
+                    Padding="5,0,0,0">
 
-                    <Entry Text="{Binding Client.Name}" 
-                 Margin="5,0,0,0" 
-                    Placeholder="Insira o nome" 
-                    FontSize="15" />
-                </Border>
+                        <Entry Text="{Binding Client.Name}" 
+                           Margin="5,0,0,0" 
+                           Placeholder="Insira o nome" 
+                           FontSize="15" />
+                    </Border>
+                </VerticalStackLayout>
 
-                <Label 
-             Text="Usuário"
-             VerticalOptions="Center" 
-             HorizontalOptions="Start"
-             Padding="0,15,0,0"
-             FontSize="15"/>
+                <VerticalStackLayout>
+                    <Label 
+                        Text="Usuário"
+                        VerticalOptions="Center" 
+                        HorizontalOptions="Start"
+                        Padding="0,15,0,0"
+                        FontSize="15"/>     
 
-                <Border 
-             StrokeThickness="2" 
-             StrokeShape="RoundRectangle 20,20,20,20" 
-             HorizontalOptions="Fill"
-             Padding="5,0,0,0">
+                    <Border 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 20,20,20,20" 
+                        HorizontalOptions="Fill"
+                        Padding="5,0,0,0">
 
-                    <Entry x:Name="ClientNumber" Text="{Binding Client.Telefon, Mode=TwoWay}" Keyboard="Telephone"
-                        Margin="5,5,5,0" 
-                           Placeholder="(81) 9 9999 9999" 
-                           FontSize="15"
-                           MaxLength="16">
-                        <Entry.Behaviors>
-                            <toolkit:MaskedBehavior Mask="(XX) X XXXX-XXXX" />
-                        </Entry.Behaviors>
-                    </Entry>
-                </Border>
+                        <Entry x:Name="ClientNumber" Text="{Binding Client.Telefon, Mode=TwoWay}" Keyboard="Telephone"
+                            Margin="5,5,5,0" 
+                              Placeholder="(81) 9 9999 9999" 
+                              FontSize="15"
+                              MaxLength="16">
+                            <Entry.Behaviors>
+                                <toolkit:MaskedBehavior Mask="(XX) X XXXX-XXXX" />
+                            </Entry.Behaviors>
+                        </Entry>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label 
+                        Text="Endereço *"
+                        VerticalOptions="Center" 
+                        HorizontalOptions="Start"
+                        Padding="0,10,225,0"
+                        FontSize="15"/>
+
+                    <Border 
+                         StrokeThickness="2" 
+                         StrokeShape="RoundRectangle 20,20,20,20" 
+                         HorizontalOptions="Fill"
+                         Padding="5,0,0,0">
+
+                        <Entry Text="{Binding Client.Adress, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Insira o endereço" 
+                            FontSize="15" />
+                    </Border>
+                </VerticalStackLayout>
 
                 <HorizontalStackLayout Margin="0,20,0,0">
                     <Button

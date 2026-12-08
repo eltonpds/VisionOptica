@@ -15,6 +15,8 @@ namespace VisionOptica.ViewModel.ClientViewModels
         private string _name;
         [ObservableProperty]
         private string _telefon;
+        [ObservableProperty]
+        private string _adress;
 
         public ClientViewModel(IClientService clientService)
         {
@@ -55,7 +57,8 @@ namespace VisionOptica.ViewModel.ClientViewModels
                     Client client = new()
                     {
                         Name = Name,
-                        Telefon = Telefon
+                        Telefon = Telefon,
+                        Adress = Adress
                     };
 
                     await _clientService.InitializeAsync();
