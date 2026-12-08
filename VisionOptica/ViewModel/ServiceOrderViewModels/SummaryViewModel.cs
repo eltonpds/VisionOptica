@@ -41,5 +41,11 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
 
         }
+
+        [RelayCommand]
+        private async Task GenerateServiceOrderPDF()
+        {
+            await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
+        }
     }
 }
