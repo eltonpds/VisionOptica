@@ -135,6 +135,8 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private double _farLeftEyeHeight;
         [ObservableProperty]
+        private double _farLeftEyeNotes;
+        [ObservableProperty]
         private double _nearLeftEyeSphere;
         [ObservableProperty]
         private double _nearLeftEyeCylinder;
@@ -144,6 +146,8 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private double _nearLeftEyeNonPapilarDistance;
         [ObservableProperty]
         private double _nearLeftEyeHeight;
+        [ObservableProperty]
+        private double _nearLeftEyeNotes;
         [ObservableProperty]
         private double _farRightEyeSphere;
         [ObservableProperty]
@@ -155,6 +159,8 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private double _farRightEyeHeight;
         [ObservableProperty]
+        private double _farRightEyeNotes;
+        [ObservableProperty]
         private double _nearRightEyeSphere;
         [ObservableProperty]
         private double _nearRightEyeCylinder;
@@ -164,6 +170,8 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private double _nearRightEyeNonPapilarDistance;
         [ObservableProperty]
         private double _nearRightEyeHeight;
+        [ObservableProperty]
+        private double _nearRightEyeNotes;
         #endregion
 
         public ServiceOrderViewModel(IServiceOrderService serviceOrderService, IClientService clientService,

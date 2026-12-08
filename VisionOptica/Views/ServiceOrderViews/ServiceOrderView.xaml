@@ -16,11 +16,11 @@
                 BindingContext="{Binding Source={x:Reference ServiceOrderViewModel}, Path=BindingContext}"
                 Command="{Binding GetClientsDoctorsFramesAndLensesCommand}"  />
     </ContentPage.Behaviors>
-    <StackLayout Padding="0,20,0,100" HorizontalOptions="Center" VerticalOptions="Center">
+    <StackLayout Padding="0,5,0,100" HorizontalOptions="Center" VerticalOptions="Center" x:Name="ServiceOrderStack">
         <Border StrokeThickness="2"
             StrokeShape="RoundRectangle 20,20,20,20"
             BackgroundColor="White">
-            <VerticalStackLayout Padding="10">
+            <VerticalStackLayout Padding="5">
                 <Label 
                 Text="Gerar Ordem de Serviço"
                 VerticalOptions="Center" 
@@ -31,7 +31,7 @@
                 <StackLayout Padding="10">
                     <HorizontalStackLayout>
                         <!--#region Client Filter -->
-                        <VerticalStackLayout Padding="0,0,5,10">
+                        <VerticalStackLayout Padding="0,0,5,5">
                             <Label 
                                 Text="Filtrar por Cliente *"
                                 VerticalOptions="Center" 
@@ -125,7 +125,7 @@
                             Text="Armação *"
                             VerticalOptions="Center" 
                             HorizontalOptions="Start"
-                            Padding="0,10,5,0"
+                            Padding="0,0,5,0"
                             FontSize="15"/>
 
                             <Border 
@@ -145,7 +145,7 @@
                             Text="Valor"
                             VerticalOptions="Center" 
                             HorizontalOptions="Start"
-                            Padding="0,10,0,0"
+                            Padding="0,0,0,0"
                             FontSize="15"/>
                             <Border 
                             StrokeThickness="2" 
@@ -162,7 +162,7 @@
                             Text="Lente *"
                             VerticalOptions="Center" 
                             HorizontalOptions="Start"
-                            Padding="0,10,5,0"
+                            Padding="0,0,5,0"
                             FontSize="15"/>
 
                             <Border 
@@ -183,7 +183,7 @@
                             Text="Valor"
                             VerticalOptions="Center" 
                             HorizontalOptions="Start"
-                            Padding="0,10,0,0"
+                            Padding="0,0,0,0"
                             FontSize="15"/>
                             <Border 
                             StrokeThickness="2" 
@@ -200,13 +200,13 @@
                                     HeightRequest="2" 
                                     VerticalOptions="Start" 
                                     HorizontalOptions="Fill"
-                                Margin="0,20,0,0"/>
+                                Margin="0,10,0,0"/>
                     
                     <StackLayout Margin="0,10,0,0">
                         <Grid RowSpacing="2" ColumnSpacing="2" BackgroundColor="LightGrey">
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="150"/>
-                                <RowDefinition Height="150"/>
+                                <RowDefinition Height="220"/>
+                                <RowDefinition Height="220"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="2*" />
@@ -248,7 +248,6 @@
                                             <Entry Text="{Binding FarLeftEyeSphere, Mode=TwoWay}" 
                                                 x:Name="FarLeftEyeSphere"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -265,11 +264,11 @@
                                                 StrokeShape="RoundRectangle 20,20,20,20" 
                                                 HorizontalOptions="Fill"
                                                 Padding="-5,0,0,0">
-
+                                            
                                             <Entry Text="{Binding FarLeftEyeCylinder, Mode=TwoWay}" 
                                                 x:Name="FarLeftEyeCylinder"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -286,11 +285,10 @@
                                                 StrokeShape="RoundRectangle 20,20,20,20" 
                                                 HorizontalOptions="Fill"
                                                 Padding="-5,0,0,0">
-
                                             <Entry Text="{Binding FarLeftEyeAxis, Mode=TwoWay}" 
                                                 x:Name="FarLeftEyeAxis"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -311,7 +309,6 @@
                                             <Entry Text="{Binding FarLeftEyeNonPapilarDistance, Mode=TwoWay}" 
                                                 x:Name="FarLeftEyeNonPapilarDistance"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -332,7 +329,28 @@
                                             <Entry Text="{Binding FarLeftEyeHeight, Mode=TwoWay}" 
                                                 x:Name="FarLeftEyeHeight"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout>
+                                        <Label 
+                                            Text="Observação"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,280,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                            StrokeThickness="2" 
+                                            StrokeShape="RoundRectangle 20,20,20,20" 
+                                            HorizontalOptions="Fill"
+                                            Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarLeftEyeNotes, Mode=TwoWay}" 
+                                                x:Name="FarLeftEyeNotes"
+                                                Margin="5,0,0,0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -367,11 +385,10 @@
                                                 StrokeShape="RoundRectangle 20,20,20,20" 
                                                 HorizontalOptions="Fill"
                                                 Padding="-5,0,0,0">
-
                                             <Entry Text="{Binding FarRightEyeSphere, Mode=TwoWay}" 
                                                 x:Name="FarRightEyeSphere"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -392,7 +409,6 @@
                                             <Entry Text="{Binding FarRightEyeCylinder, Mode=TwoWay}" 
                                                 x:Name="FarRightEyeCylinder"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -413,7 +429,6 @@
                                             <Entry Text="{Binding FarRightEyeAxis, Mode=TwoWay}" 
                                                 x:Name="FarRightEyeAxis"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -434,7 +449,6 @@
                                             <Entry Text="{Binding FarRightEyeNonPapilarDistance, Mode=TwoWay}" 
                                                 x:Name="FarRightEyeNonPapilarDistance"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -455,7 +469,28 @@
                                             <Entry Text="{Binding FarRightEyeHeight, Mode=TwoWay}" 
                                                 x:Name="FarRightEyeHeight"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout>
+                                        <Label 
+                                            Text="Observação"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,280,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                            StrokeThickness="2" 
+                                            StrokeShape="RoundRectangle 20,20,20,20" 
+                                            HorizontalOptions="Fill"
+                                            Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding FarRightEyeNotes, Mode=TwoWay}" 
+                                                x:Name="FarRightEyeNotes"
+                                                Margin="5,0,0,0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -494,7 +529,6 @@
                                             <Entry Text="{Binding NearLeftEyeSphere, Mode=TwoWay}" 
                                                 x:Name="NearLeftEyeSphere"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -515,7 +549,6 @@
                                             <Entry Text="{Binding NearLeftEyeCylinder, Mode=TwoWay}" 
                                                 x:Name="NearLeftEyeCylinder"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -536,7 +569,6 @@
                                             <Entry Text="{Binding NearLeftEyeAxis, Mode=TwoWay}" 
                                                 x:Name="NearLeftEyeAxis"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -557,7 +589,6 @@
                                             <Entry Text="{Binding NearLeftEyeNonPapilarDistance, Mode=TwoWay}" 
                                                 x:Name="NearLeftEyeNonPapilarDistance"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -578,7 +609,28 @@
                                             <Entry Text="{Binding NearLeftEyeHeight, Mode=TwoWay}" 
                                                 x:Name="NearLeftEyeHeight"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout>
+                                        <Label 
+                                            Text="Observação"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,280,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                            StrokeThickness="2" 
+                                            StrokeShape="RoundRectangle 20,20,20,20" 
+                                            HorizontalOptions="Fill"
+                                            Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearLeftEyeNotes, Mode=TwoWay}" 
+                                                x:Name="NearLeftEyeNotes"
+                                                Margin="5,0,0,0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -617,7 +669,6 @@
                                             <Entry Text="{Binding NearRightEyeSphere, Mode=TwoWay}" 
                                                 x:Name="NearRightEyeSphere"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -638,7 +689,6 @@
                                             <Entry Text="{Binding NearRightEyeCylinder, Mode=TwoWay}" 
                                                 x:Name="NearRightEyeCylinder"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -659,7 +709,6 @@
                                             <Entry Text="{Binding NearRightEyeAxis, Mode=TwoWay}" 
                                                 x:Name="NearRightEyeAxis"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -680,7 +729,6 @@
                                             <Entry Text="{Binding NearRightEyeNonPapilarDistance, Mode=TwoWay}" 
                                                 x:Name="NearRightEyeNonPapilarDistance"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>
@@ -701,7 +749,28 @@
                                             <Entry Text="{Binding NearRightEyeHeight, Mode=TwoWay}" 
                                                 x:Name="NearRightEyeHeight"
                                                 Margin="5,0,0,0" 
-                                                Placeholder="0" 
+                                                FontSize="15" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout>
+                                    <VerticalStackLayout>
+                                        <Label 
+                                            Text="Observação"
+                                            VerticalOptions="Center" 
+                                            HorizontalOptions="Start"
+                                            Padding="0,10,280,0"
+                                            FontSize="15"/>
+
+                                        <Border 
+                                            StrokeThickness="2" 
+                                            StrokeShape="RoundRectangle 20,20,20,20" 
+                                            HorizontalOptions="Fill"
+                                            Padding="-5,0,0,0">
+
+                                            <Entry Text="{Binding NearRightEyeNotes, Mode=TwoWay}" 
+                                                x:Name="NearRightEyeNotes"
+                                                Margin="5,0,0,0" 
                                                 FontSize="15" />
                                         </Border>
                                     </VerticalStackLayout>

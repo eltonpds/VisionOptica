@@ -1,5 +1,3 @@
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
 using VisionOptica.Services.ClientServices;
@@ -58,6 +56,8 @@ public partial class ServiceOrderView : ContentPage
 
 		InitializeComponent();
         TurnAllDropdwonInvisible();
+
+        _emptyAllEntriesAsync();
 
         serviceOrderViewModel.NotifyViewAction = ShowAddedItemDisplayAsync;
         _serviceOrderService = serviceOrderService;
@@ -222,41 +222,27 @@ public partial class ServiceOrderView : ContentPage
 
     private async void ShowAddedItemDisplayAsync()
     {
+        bool isConfirmed = await DisplayAlertAsync("Item Adicionado", "Deseja zerar os campos?", "Sim", "Não");
+
         if (BindingContext is ServiceOrderViewModel viewModel)
         {
-            bool isConfirmed = await DisplayAlertAsync("Produto adicionado", "Deseja Zerar os valores?", "Sim", "Não");
+            viewModel.FrameName = string.Empty;
+            viewModel.FramePrice = 0;
+            viewModel.LensName = string.Empty;
+            viewModel.LensPrice = 0;
 
             if (isConfirmed)
-            {
-                viewModel.FrameName = string.Empty;
-                viewModel.FramePrice = 0;
-                viewModel.LensName = string.Empty;
-                viewModel.LensPrice = 0;
+                _emptyAllEntriesAsync();
+        }
+    }
 
-                FarLeftEyeSphere.Text = string.Empty;
-                FarLeftEyeCylinder.Text = string.Empty;
-                FarLeftEyeAxis.Text = string.Empty;
-                FarLeftEyeNonPapilarDistance.Text = string.Empty;
-                FarLeftEyeHeight.Text = string.Empty;
+    private async void _emptyAllEntriesAsync()
+    {
+        var allEntries = ServiceOrderStack.GetVisualTreeDescendants().OfType<Entry>();
 
-                NearLeftEyeSphere.Text = string.Empty;
-                NearLeftEyeCylinder.Text = string.Empty;
-                NearLeftEyeAxis.Text = string.Empty;
-                NearLeftEyeNonPapilarDistance.Text = string.Empty;
-                NearLeftEyeHeight.Text = string.Empty;
-
-                FarRightEyeSphere.Text = string.Empty;
-                FarRightEyeCylinder.Text = string.Empty;
-                FarRightEyeAxis.Text = string.Empty;
-                FarRightEyeNonPapilarDistance.Text = string.Empty;
-                FarRightEyeHeight.Text = string.Empty;
-
-                NearRightEyeSphere.Text = string.Empty;
-                NearRightEyeCylinder.Text = string.Empty;
-                NearRightEyeAxis.Text = string.Empty;
-                NearRightEyeNonPapilarDistance.Text = string.Empty;
-                NearRightEyeHeight.Text = string.Empty; 
-            }
+        foreach (var item in allEntries)
+        {
+            item.Text = string.Empty;
         }
     }
 }

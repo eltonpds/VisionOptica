@@ -21,7 +21,7 @@
 
     <ScrollView>
         <Grid x:Name="MainGrid" 
-              RowDefinitions="2*,*" 
+              RowDefinitions="2*,*,*" 
               VerticalOptions="Center" 
               HorizontalOptions="Center">
             <Border StrokeThickness="2"
@@ -122,19 +122,25 @@
                                         Text="{Binding TotalPriceToPayString}"/>
                                 </Border>
                             </VerticalStackLayout>
-                            <HorizontalStackLayout>
-                                <Button Text="Voltar" 
-                                    WidthRequest="150" 
-                                    Margin="0,0,320,0" 
+                        </HorizontalStackLayout>
+
+                        <BoxView BackgroundColor="LightGrey" 
+                                    HeightRequest="2" 
+                                    VerticalOptions="Start" 
+                                    HorizontalOptions="Fill"
+                                Margin="0,20,0,0"/>
+                        
+                        <HorizontalStackLayout Margin="0,20,0,0">
+                            <Button Text="Voltar" 
+                                    WidthRequest="100" 
+                                    Margin="0,0,175,0" 
                                     HorizontalOptions="Start" 
                                     BackgroundColor="Grey"
                                     Clicked="OnGoBackButtonClicked"/>
-                                <Button Text="Gerar PDF" 
-                                    WidthRequest="150" 
-                                    Margin="0,0,10,0" 
+                            <Button Text="Gerar PDF" 
+                                    WidthRequest="100" 
                                     HorizontalOptions="End" 
                                     Command="{Binding GenerateServiceOrderPDFCommand}" />
-                            </HorizontalStackLayout>
                         </HorizontalStackLayout>
                     </StackLayout>
                 </StackLayout>
