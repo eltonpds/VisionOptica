@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using QuestPDF.Infrastructure;
 using VisionOptica.Services.ClientServices;
 using VisionOptica.Services.DoctorServices;
 using VisionOptica.Services.FrameManufacturerServices;
@@ -33,6 +34,8 @@ namespace VisionOptica
     {
         public static MauiApp CreateMauiApp()
         {
+            QuestPDF.Settings.License = LicenseType.Community;
+
             var builder = MauiApp.CreateBuilder();
 
             builder.Services.AddSingleton<ILoginService, LoginService>();
