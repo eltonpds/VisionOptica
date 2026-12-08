@@ -3,16 +3,18 @@ using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
 using VisionOptica.Model.Enums;
+using VisionOptica.PdfGenerater;
 using VisionOptica.Services.ServiceOrderServices;
 
 namespace VisionOptica.ViewModel.ServiceOrderViewModels
 {
-    [QueryProperty(nameof(ServiceOrderList), "ServiceOrderListSummary")]
+    [QueryProperty(nameof(ServiceOrder), "ServiceOrderSummary")]
     public partial class SummaryViewModel : ObservableObject
     {
         private readonly IServiceOrderService _serviceOrderService;
 
-        private ObservableCollection<ServiceOrderList> _serviceOrderList;
+        [ObservableProperty]
+        private ServiceOrder _serviceOrder;
 
         [ObservableProperty]
         private double _totalPriceToPay;
@@ -25,10 +27,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         public ObservableCollection<ItemPickerEnum> PickerEnumList { get; set; } = new();
 
         public ItemPickerEnum SelectedPickerEnum { get; set; }
-
-        public SummaryViewModel()
-        {
-        }
 
         [RelayCommand]
         private async Task GetPaymentMethodPickers()

@@ -26,9 +26,9 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         public ObservableCollection<Doctor> DoctorsList { get; set; } = new();
         public ObservableCollection<VisionOptica.Model.Frame> FramesList { get; set; } = new();
         public ObservableCollection<Lens> LensesList { get; set; } = new();
+        public ObservableCollection<ServiceOrderItens> ServiceOrderItensCollection { get; set; } = new();
 
-        public ObservableCollection<ServiceOrderList> ServiceOrdersList { get; set; } = new();
-
+        private ServiceOrder _serviceOrderObject { get; set; }
         private Client _selectedClient;
         private Doctor _selectedDoctor { get; set; }
         private VisionOptica.Model.Frame _selectedFrame { get; set; }
@@ -101,7 +101,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private ItemPickerEnum _selectedPickerEnum;
 
-        public string ButtonText => $"Adicionar {( ServiceOrdersList.Count.Equals(0) ? "" : $"[{ServiceOrdersList.Count}]")}";
+        public string ButtonText => $"Adicionar {(ServiceOrderItensCollection.Count.Equals(0) ? "" : $"[{ServiceOrderItensCollection.Count}]")}";
 
         [ObservableProperty]
         private bool _buttonIsEnabled = false;
@@ -114,6 +114,8 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private string _clientName;
         [ObservableProperty]
         private string _clientTelefone;
+        [ObservableProperty]
+        private string _clientAddress;
         [ObservableProperty]
         private string _doctorName;
         [ObservableProperty]
@@ -173,15 +175,15 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             _frameService = frameService;
             _lensService = lensService;
 
-            ServiceOrdersList = new ObservableCollection<ServiceOrderList>();
+            ServiceOrderItensCollection = new ObservableCollection<ServiceOrderItens>();
 
-            ServiceOrdersList.CollectionChanged += OnChangingServiceOrderList;
+            ServiceOrderItensCollection.CollectionChanged += OnChangingServiceOrderItens;
         }
 
         [RelayCommand]
         private async Task GetServiceOrders()
         {
-            ServiceOrdersList.Clear();
+            ServiceOrderItensCollection.Clear();
 
             try
             {
@@ -192,7 +194,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 {
                     foreach (var serviceOrder in serviceOrders)
                     {
-                        //ServiceOrdersList.Add(serviceOrder);
+                        //ServiceOrderItens.Add(serviceOrder);
                     }
                 }
             }
@@ -304,7 +306,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private void OnChangingServiceOrderList(object sender, NotifyCollectionChangedEventArgs e)
+        private void OnChangingServiceOrderItens(object sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(ButtonText));
         }
@@ -319,9 +321,10 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 {
                     ServiceOrder serviceOrder = new()
                     {
-                        OrderNumber = ExtensionMethods.CreateOrderNumberAcordinglyToDate(),
+                        OrderNumber = ExtensionMethods.CreateOrderNumber(),
                         ClientName = ClientName,
                         ClientTelefone = ClientTelefone,
+                        ClientAddress = ClientAddress,
                         DoctorName = DoctorName,
 
                         Observation = Observation
@@ -354,14 +357,17 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [RelayCommand]
         private void AddServiceOrder()
         {
-            if (_selectedClient is not null && _selectedDoctor is not null && _selectedFrame is not null && _selectedLens is not null)
+            if (_selectedClient is not null && _selectedDoctor is not null && _selectedLens is not null)
             {
-                ServiceOrderList serviceOrderList = new()
+                ServiceOrder serviceOrder = new();
+
+                ServiceOrderItens serviceOrderItens = new()
                 {
                     FrameName = _selectedFrame.Name,
                     FramePrice = _selectedFrame.Price,
                     LensName = _selectedLens.Name,
                     LensPrice = _selectedLens.Price,
+                    EstimatedDeliveryDays = _selectedLens.EstimatedDeliveryDays,
 
                     NearLeftEyeSphere = NearLeftEyeSphere,
                     NearLeftEyeCylinder = NearLeftEyeCylinder,
@@ -388,7 +394,9 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                     FarRightEyeHeight = FarRightEyeHeight
                 };
 
-                ServiceOrdersList.Add(serviceOrderList);
+                serviceOrder.ServiceOrderItens.Add(serviceOrderItens);
+
+                _serviceOrderObject = serviceOrder;
 
                 NotifyViewAction?.Invoke();
 
@@ -405,12 +413,24 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [RelayCommand(CanExecute = nameof(CanEnableButton))]
         private async Task GoToSummary()
         {
-            var serviceOrderList = new Dictionary<string, object>
+            _serviceOrderObject.OrderNumber = ExtensionMethods.CreateOrderNumber();
+            _serviceOrderObject.ClientName = SelectedClient.Name;
+            _serviceOrderObject.ClientTelefone = SelectedClient.Telefon;
+            _serviceOrderObject.ClientAddress = SelectedClient.Adress;
+            _serviceOrderObject.DoctorName = SelectedDoctor.Name;
+            _serviceOrderObject.Observation = Observation;
+
+            foreach (var item in ServiceOrderItensCollection)
             {
-                { "ServiceOrderListSummary", ServiceOrdersList }
+                _serviceOrderObject.ServiceOrderItens.Add(item);                
+            }
+
+            var serviceOrderSummary = new Dictionary<string, object>
+            {
+                { "ServiceOrderSummary", _serviceOrderObject },
             };
 
-            await Shell.Current.GoToAsync("summaryView", parameters: serviceOrderList, animate: true);
+            await Shell.Current.GoToAsync("summaryView", parameters: serviceOrderSummary, animate: true);
         }
         private bool CanEnableButton() => ButtonIsEnabled;
 

@@ -19,7 +19,7 @@ public partial class ServiceOrderView : ContentPage
 
     public ServiceOrderViewModel ViewModel => BindingContext as ServiceOrderViewModel;
 
-    private ObservableCollection<ServiceOrderList> _serviceOrderLists;
+    private ObservableCollection<ServiceOrderItens> _serviceOrderItens;
 
     private VisionOptica.Model.Frame _selectedFrame;
 
@@ -172,15 +172,15 @@ public partial class ServiceOrderView : ContentPage
     {
         if (BindingContext is ServiceOrderViewModel viewModel)
         { 
-            var serviceOrderLists = viewModel.ServiceOrdersList;
+            var serviceOrderItens = viewModel.ServiceOrderItensCollection;
 
-            if (serviceOrderLists.Count > 0)
+            if (serviceOrderItens.Count > 0)
             {
                 bool isConfirmed = await DisplayAlertAsync("Contem itens no carrinho, ao sair, o carrinho será zerado", "Certeza deseja sair?", "Sim", "Não");
 
                 if (isConfirmed)
                 {
-                    serviceOrderLists.Clear();
+                    serviceOrderItens.Clear();
                     viewModel.ButtonIsEnabled = false;
                     await Shell.Current.GoToAsync("//home", animate: true);
                 }

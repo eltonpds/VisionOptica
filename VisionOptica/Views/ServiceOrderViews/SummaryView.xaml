@@ -129,11 +129,11 @@
                                     HorizontalOptions="Start" 
                                     BackgroundColor="Grey"
                                     Clicked="OnGoBackButtonClicked"/>
-                                <Button Text="Gerar O.S." 
+                                <Button Text="Gerar PDF" 
                                     WidthRequest="150" 
+                                    Margin="0,0,10,0" 
                                     HorizontalOptions="End" 
-                                    BackgroundColor="Green"
-                                    Clicked="OnGenerateServiceOrder"/>
+                                    Command="{Binding GenerateServiceOrderPDFCommand}" />
                             </HorizontalStackLayout>
                         </HorizontalStackLayout>
                     </StackLayout>

@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Maui.Controls.Shapes;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -8,18 +9,18 @@ using VisionOptica.ViewModel.ServiceOrderViewModels;
 
 namespace VisionOptica.Views.ServiceOrderViews;
 
-[QueryProperty(nameof(ServiceOrderList), "ServiceOrderListSummary")]
+[QueryProperty(nameof(ServiceOrder), "ServiceOrderSummary")]
 public partial class SummaryView : ContentPage, INotifyPropertyChanged
 {
     private readonly IServiceOrderService _serviceOrderService;
-    private ObservableCollection<ServiceOrderList> _serviceOrderList;
+    private ServiceOrder _serviceOrder;
 
     Color lighGrey = Color.FromArgb("FFD3D3D3");
     double size = 250, valueSize = 100, paymentEntrySize = 200;
 
     private double _totalPricePay;
 
-    public ObservableCollection<ItemPickerEnum> PickerEnumList { get; set; } = new();
+    public List<ItemPickerEnum> PickerEnumList { get; set; } = new();
 
     private ItemPickerEnum _selectedPickerEnum;
 
@@ -41,13 +42,13 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    public ObservableCollection<ServiceOrderList> ServiceOrderList
+    public ServiceOrder ServiceOrder
     {
-        get => _serviceOrderList;
+        get => _serviceOrder;
         set
         {
-            _serviceOrderList = value;
-            CreateAndPopulateEntriesAccordinglyToTheList(_serviceOrderList);
+            _serviceOrder = value;
+            CreateAndPopulateEntriesAccordinglyToTheList(_serviceOrder);
         }
     }
 
@@ -156,23 +157,23 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    private void CreateAndPopulateEntriesAccordinglyToTheList(ObservableCollection<ServiceOrderList> serviceOrderLists)
+    private void CreateAndPopulateEntriesAccordinglyToTheList(ServiceOrder serviceOrder)
     {
-        if (serviceOrderLists.Count() >= 2)
+        if (serviceOrder.ServiceOrderItens.Count() >= 2)
         {
-            _createGridForMoreThanOneServiceOrder(serviceOrderLists);
+            _createGridForMoreThanOneServiceOrder(serviceOrder);
         }
         else
         {
-            _createGridForOneServiceOrder(serviceOrderLists);
+            _createGridForOneServiceOrder(serviceOrder);
         }
     }
 
-    private void _createGridForMoreThanOneServiceOrder(ObservableCollection<ServiceOrderList> serviceOrderLists)
+    private void _createGridForMoreThanOneServiceOrder(ServiceOrder serviceOrder)
     {
-        foreach (var item in serviceOrderLists)
+        foreach (var item in serviceOrder.ServiceOrderItens)
         {
-            var itemId = serviceOrderLists.IndexOf(item);
+            var itemId = serviceOrder.ServiceOrderItens.IndexOf(item);
             var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
             var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
             var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
@@ -231,7 +232,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
             };
 
             imageButton.CommandParameter = layout;
-            imageButton.Clicked += _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderList;
+            imageButton.Clicked += _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderItens;
 
             MainStack.Children.Add(layout);
             MainStack.WidthRequest = 800;
@@ -240,9 +241,9 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    private void _createGridForOneServiceOrder(ObservableCollection<ServiceOrderList> serviceOrderLists)
+    private void _createGridForOneServiceOrder(ServiceOrder serviceOrder)
     {
-        foreach (var item in serviceOrderLists)
+        foreach (var item in serviceOrder.ServiceOrderItens)
         {
             var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
             var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
@@ -304,7 +305,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    private void _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderList(object? sender, EventArgs e)
+    private void _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderItens(object? sender, EventArgs e)
     {
         var button = (ImageButton)sender;
 
@@ -314,7 +315,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
         MainStack.Remove(layout);
 
-        ServiceOrderList.RemoveAt(int.Parse(layout.AutomationId));
+        ServiceOrder.ServiceOrderItens.RemoveAt(int.Parse(layout.AutomationId));
     }
 
     private Border _createAndPopulatePickerPaymentMethodWithBorders(ObservableCollection<ItemPickerEnum> itemPickerEnums)
