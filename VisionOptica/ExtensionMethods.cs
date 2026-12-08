@@ -56,16 +56,9 @@ namespace VisionOptica
             string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
             return $"R$ {numberString}";
         }
-        public static int CreateOrderNumberAcordinglyToDate()
+        public static int CreateOrderNumber()
         {
-            int year, month, day, hour, minute;
-            year = DateTime.Now.Year;
-            month = DateTime.Now.Month;
-            day = DateTime.Now.Day;
-            hour = DateTime.Now.Hour;
-            minute = DateTime.Now.Minute;
-
-            return int.Parse($"{year}{month}{day}{hour}{minute}");
+            return Random.Shared.Next(1001, 9999);
         }
     }
 }
