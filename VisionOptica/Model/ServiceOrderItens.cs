@@ -1,4 +1,6 @@
-﻿namespace VisionOptica.Model
+﻿using SQLite;
+
+namespace VisionOptica.Model
 {
     public class ServiceOrderItens
     {

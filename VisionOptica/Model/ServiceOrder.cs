@@ -20,9 +20,10 @@ namespace VisionOptica.Model
 
         public PaymentMethodEnum PaymentMethod { get; set; }
         public double PaymentPrice { get; set; }
-        public List<PaymentMethodItem> PaymentMethodItems { get; set; }
+        public List<PaymentOption> PaymentOptions = new List<PaymentOption>();
         public double TotalPrice { get; set; }
 
-        public List<ServiceOrderItens> ServiceOrderItens { get; set; } = new();
+        public User User { get; set; }
+        public List<ServiceOrderItens> ServiceOrderItens = new List<ServiceOrderItens>();
     }
 }
