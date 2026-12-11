@@ -94,6 +94,7 @@
                     
                 <Button
                     x:Name="GoBack"
+                    IsVisible="{Binding IsNotFirstUser}"
                     Text="Voltar"
                     BackgroundColor="Grey"
                     HeightRequest="25"

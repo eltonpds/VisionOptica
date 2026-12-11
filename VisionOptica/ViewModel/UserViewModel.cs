@@ -2,11 +2,12 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
+using VisionOptica.Security;
 using VisionOptica.Services.UserServices;
 
 namespace VisionOptica.ViewModel
 {
-    public partial class UserViewModel: ObservableObject
+    public partial class UserViewModel: ObservableObject, IQueryAttributable
     {
         private readonly IUserService _userService;
         public ObservableCollection<User> Users { get; set; } = new();
@@ -17,6 +18,12 @@ namespace VisionOptica.ViewModel
         private string _username;
         [ObservableProperty]
         private string _password;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsNotFirstUser))]
+        private bool _isFirstUser;
+
+        public bool IsNotFirstUser => !IsFirstUser;
 
         public UserViewModel(IUserService userService)
         {
@@ -61,11 +68,21 @@ namespace VisionOptica.ViewModel
                         Password = Password
                     };
 
+                    user = await SecurityServiceProvider.CreateSaltAndEncryptPasswordAsync(user);
+
                     await _userService.InitializeAsync();
                     await _userService.CreateUserAsync(user);
+
+                    if (IsFirstUser)
+                    {
+                        await Shell.Current.DisplayAlertAsync("Sucesso", "Usuário cadastrado! Faça login para continuar.", "OK");
+                        await Shell.Current.GoToAsync("login", animate: true);
+                        return;
+                    }
+
                     await _userService.GetUsersAsync();
 
-                    await Shell.Current.GoToAsync("..");
+                    await Shell.Current.GoToAsync("..", animate: true);
                 }
                 else
                 {
@@ -103,6 +120,14 @@ namespace VisionOptica.ViewModel
                     await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
                 }
             }
+        }
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("IsFirstUser", out var value) && value is bool result)
+                IsFirstUser = result;
+            else
+                IsFirstUser = false;
         }
     }
 }
