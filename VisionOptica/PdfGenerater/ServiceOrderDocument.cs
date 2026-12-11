@@ -201,7 +201,7 @@ namespace VisionOptica.PdfGenerater
                         header.Cell().Element(CellStyle).Padding(5).Text($"ASSINATURA: ");
 
                         header.Cell().Element(CellStyle).Padding(5).Text($"VISION ÓTICA: (81) 9 8469-0425");
-                        header.Cell().Element(CellStyle).Padding(5).Text($"DATA: {DateTime.Now:dd/MM/yyyy}");
+                        header.Cell().Element(CellStyle).Padding(5).Text($"EMISSÃO: {DateTime.Now:dd/MM/yyyy}");
                         header.Cell().Element(CellStyle).Padding(5).Text($"MÉDICO: {ServiceOrder.DoctorName}");
 
                         foreach (var item in ServiceOrder.ServiceOrderItens)
@@ -214,9 +214,9 @@ namespace VisionOptica.PdfGenerater
                         header.Cell().Element(CellStyle).Padding(5).Text($"ENDEREÇO: {ServiceOrder.ClientAddress}");
                         header.Cell().Element(CellStyle).Padding(5).Text("FORMA PAGAMENTO:");
 
-                        foreach (var item in ServiceOrder.PaymentMethodItems)
+                        foreach (var item in ServiceOrder.PaymentOptions)
                         {
-                            header.Cell().Element(CellStyle).Padding(5).Text($"{item.SelectedPaymentItem.Description}: R$ {item.Value}");
+                            header.Cell().Element(CellStyle).Padding(5).Text($"{item.Description}: R$ {item.Value}");
                         }
 
                         header.Cell().Element(CellStyle).Padding(5).Text("NÃO CANCELAMOS SERVIÇOS EM ANDAMENTO").BackgroundColor(QuestPDF.Infrastructure.Color.FromRGB(255,255,0));
