@@ -28,8 +28,9 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         public List<PaymentOption> AvailablePayments { get; set; } = new();
         public ObservableCollection<PaymentMethodItem> PaymentMethods { get; } = new();
 
-        public SummaryViewModel()
+        public SummaryViewModel(IServiceOrderService serviceOrderService)
         {
+            _serviceOrderService = serviceOrderService;
             GeneratePaymentOptionsList();
 
             // 1º item fixo já conectado ao recálculo automático
@@ -69,19 +70,37 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         {
             foreach (var item in PaymentMethods)
             {
-                PaymentMethodItem paymentMethodItem = new PaymentMethodItem()
+                PaymentOption paymentMethod = new PaymentOption()
                 {
-                    SelectedPaymentItem = item.SelectedPaymentItem,
+                    Description = item.SelectedPaymentItem.Description,
                     Value = item.Value
                 };
 
-                ServiceOrder.PaymentMethodItems.Add(paymentMethodItem);
+                ServiceOrder.PaymentOptions.Add(paymentMethod);
                 ServiceOrder.PaymentPrice = item.Value;
             }
 
-            await ServiceOrderViewModel.CreateServiceOrder(ServiceOrder);
+            await _ceateServiceOrderAsync(ServiceOrder);
 
             await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
+
+            await Shell.Current.GoToAsync("//home", animate: true);
+        }
+
+        private async Task _ceateServiceOrderAsync(ServiceOrder serviceOrder)
+        {
+            try
+            {
+                await _serviceOrderService.InitializeAsync();
+
+                serviceOrder.OrderNumber = await _serviceOrderService.GenerateAndVerifyIfServiceOrderNumberExistsAsync();
+
+                await _serviceOrderService.CreateServiceOrderAsync(serviceOrder);
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
+            }
         }
     }
 }

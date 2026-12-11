@@ -306,20 +306,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             OnPropertyChanged(nameof(ButtonText));
         }
 
-        public static async Task CreateServiceOrder(ServiceOrder serviceOrder)
-        {
-            try
-            {
-                ServiceOrderService serviceOrderService = new ServiceOrderService();
-                await serviceOrderService.InitializeAsync();
-                await serviceOrderService.CreateServiceOrderAsync(serviceOrder);
-            }
-            catch (Exception ex)
-            {
-                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
-            }
-        }
-
         #region All Commands
         [RelayCommand]
         private async Task UpdateServiceOrder(ServiceOrder serviceOrder) =>
@@ -371,8 +357,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                     FarRightEyeHeight = FarRightEyeHeight,
                     FarRightEyeNotes = FarRightEyeNotes
                 };
-
-                serviceOrder.OrderNumber = await _serviceOrderService.GenerateAndVerifyIfServiceOrderNumberExistsAsync();
 
                 serviceOrder.EmissionDate = DateTime.Now;
                 serviceOrder.TotalPrice += (double)(serviceOrderItens.FramePrice + serviceOrderItens.LensPrice);
