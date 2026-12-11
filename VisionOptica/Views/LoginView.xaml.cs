@@ -1,4 +1,5 @@
 using VisionOptica.Services.LoginServices;
+using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
 
 namespace VisionOptica.Views;
@@ -6,12 +7,15 @@ namespace VisionOptica.Views;
 public partial class LoginView : ContentPage
 {
     private readonly ILoginService _loginService;
+    private readonly IUserService _userService;
 
-	public LoginView(ILoginService loginService, LoginViewModel loginViewModel)
+    public LoginView(LoginViewModel loginViewModel, IUserService userService, ILoginService loginService)
     {
+        BindingContext = loginViewModel;
+
         InitializeComponent();
 
-        BindingContext = loginViewModel;
+        _userService = userService;
         _loginService = loginService;
     }
 

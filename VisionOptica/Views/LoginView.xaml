@@ -6,9 +6,8 @@
              xmlns:vm="clr-namespace:VisionOptica.ViewModel" 
              x:Class="VisionOptica.Views.LoginView"
              x:DataType="vm:LoginViewModel"
-             Title="Login View"
+             Shell.FlyoutBehavior="Disabled"
              Shell.NavBarIsVisible="False"
-             HeightRequest="600"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
     <Grid x:Name="MainGrid" RowDefinitions="2*,*" VerticalOptions="Center" HorizontalOptions="Center">
