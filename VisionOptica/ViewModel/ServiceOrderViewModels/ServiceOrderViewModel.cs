@@ -306,35 +306,13 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             OnPropertyChanged(nameof(ButtonText));
         }
 
-        #region All Commands
-        [RelayCommand]
-        private async Task CreateServiceOrder()
+        public static async Task CreateServiceOrder(ServiceOrder serviceOrder)
         {
             try
             {
-                if (!string.IsNullOrEmpty("ClientName"))
-                {
-                    ServiceOrder serviceOrder = new()
-                    {
-                        OrderNumber = ExtensionMethods.CreateOrderNumber(),
-                        ClientName = ClientName,
-                        ClientTelefone = ClientTelefone,
-                        ClientAddress = ClientAddress,
-                        DoctorName = DoctorName,
-
-                        Observation = Observation
-                    };
-
-                    await _serviceOrderService.InitializeAsync();
-                    await _serviceOrderService.CreateServiceOrderAsync(serviceOrder);
-                    await _serviceOrderService.GetServiceOrdersAsync();
-
-                    await Shell.Current.GoToAsync("..");
-                }
-                else
-                {
-                    await Shell.Current.DisplayAlertAsync("Erro", "Campos obrigatórios em branco", "OK");
-                }
+                ServiceOrderService serviceOrderService = new ServiceOrderService();
+                await serviceOrderService.InitializeAsync();
+                await serviceOrderService.CreateServiceOrderAsync(serviceOrder);
             }
             catch (Exception ex)
             {
@@ -342,6 +320,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
+        #region All Commands
         [RelayCommand]
         private async Task UpdateServiceOrder(ServiceOrder serviceOrder) =>
        await Shell.Current.GoToAsync("updateServiceOrderView", animate: true, new Dictionary<string, object>
@@ -350,9 +329,9 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         });
 
         [RelayCommand]
-        private void AddServiceOrder()
+        private async Task AddServiceOrder()
         {
-            if (_selectedClient is not null && _selectedDoctor is not null && _selectedLens is not null)
+            if (_selectedClient is not null && _selectedDoctor is not null && (_selectedLens is not null || _selectedFrame is not null))
             {
                 ServiceOrder serviceOrder = new();
 
@@ -393,8 +372,10 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                     FarRightEyeNotes = FarRightEyeNotes
                 };
 
+                serviceOrder.OrderNumber = await _serviceOrderService.GenerateAndVerifyIfServiceOrderNumberExistsAsync();
+
                 serviceOrder.EmissionDate = DateTime.Now;
-                serviceOrder.TotalPrice += serviceOrderItens.FramePrice + serviceOrderItens.LensPrice;
+                serviceOrder.TotalPrice += (double)(serviceOrderItens.FramePrice + serviceOrderItens.LensPrice);
                 serviceOrder.ServiceOrderItens.Add(serviceOrderItens);
 
                 _serviceOrderObject = serviceOrder;
@@ -406,13 +387,12 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 GoToSummaryCommand.NotifyCanExecuteChanged();
             }
             else
-                Shell.Current.DisplayAlertAsync("Erro", "Campos Obrigatórios não preenchidos", "Fechar");
+                await Shell.Current.DisplayAlertAsync("Erro", "Campos Obrigatórios não preenchidos", "Fechar");
         }
 
         [RelayCommand(CanExecute = nameof(CanEnableButton))]
         private async Task GoToSummary()
         {
-            _serviceOrderObject.OrderNumber = ExtensionMethods.CreateOrderNumber();
             _serviceOrderObject.ClientName = SelectedClient.Name;
             _serviceOrderObject.ClientTelefone = SelectedClient.Telefon;
             _serviceOrderObject.ClientAddress = SelectedClient.Adress;
