@@ -7,10 +7,12 @@ namespace VisionOptica.PdfGenerater
     public class ServiceOrderDocument : IDocument
     {
         public ServiceOrder ServiceOrder { get; }
+        public List<PaymentMethodItem> PaymentMethods { get; }
 
-        public ServiceOrderDocument(ServiceOrder serviceOrder)
+        public ServiceOrderDocument(ServiceOrder serviceOrder, List<PaymentMethodItem> paymentMethods)
         {
             ServiceOrder = serviceOrder;
+            PaymentMethods = paymentMethods;
         }
 
         public DocumentMetadata GetMetadata() => new DocumentMetadata
@@ -111,13 +113,13 @@ namespace VisionOptica.PdfGenerater
                     table2.ColumnsDefinition(columns =>
                     {
                         columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(10);
+                        columns.RelativeColumn(6);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(14);
                     });
 
                     table2.Header(header =>
@@ -203,12 +205,20 @@ namespace VisionOptica.PdfGenerater
 
                         foreach (var item in ServiceOrder.ServiceOrderItens)
                         {
-                            header.Cell().Element(CellStyle).Padding(5).Text($"ARMAÇÃO: {item.FrameName} ({item.FramePrice})");
-                            header.Cell().Element(CellStyle).Padding(5).Text($"LENTES: {item.LensName} ({item.LensPrice})");
+                            header.Cell().Element(CellStyle).Padding(5).Text($"ARMAÇÃO: {item.FrameName} (R$ {item.FramePrice})");
+                            header.Cell().Element(CellStyle).Padding(5).Text($"LENTE: {item.LensName} (R$ {item.LensPrice})");
                         }
 
-                        //header.Cell().Element(CellStyle).AlignRight().Text($"TOTAL: {ServiceOrder.} ENTREGA: {deliveryDays} dias");
+                        header.Cell().Element(CellStyle).Padding(5).Text($"TOTAL: R$ {ServiceOrder.TotalPrice} ENTREGA: {deliveryDays}");
                         header.Cell().Element(CellStyle).Padding(5).Text($"ENDEREÇO: {ServiceOrder.ClientAddress}");
+                        header.Cell().Element(CellStyle).Padding(5).Text("FORMA PAGAMENTO:");
+
+                        foreach (var item in PaymentMethods)
+                        {
+                            header.Cell().Element(CellStyle).Padding(5).Text($"{item.SelectedPaymentItem.Description}: R$ {item.Value}");
+                        }
+
+                        header.Cell().Element(CellStyle).Padding(5).Text("NÃO CANCELAMOS SERVIÇOS EM ANDAMENTO").BackgroundColor(QuestPDF.Infrastructure.Color.FromRGB(255,255,0));
 
                         static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
                         {
@@ -219,11 +229,11 @@ namespace VisionOptica.PdfGenerater
             });
         }
 
-        private DateTime _getHighestDelivaryDayFromList(List<ServiceOrderItens> serviceOrderItens)
+        private string _getHighestDelivaryDayFromList(List<ServiceOrderItens> serviceOrderItens)
         {
             var highestDelivaryDay = serviceOrderItens.Select(s => s.EstimatedDeliveryDays).Max();
 
-            return DateTime.Today.AddDays(highestDelivaryDay);
+            return DateTime.Today.AddDays(highestDelivaryDay).ToString("dd/MM/yyyy");
         }
     }
 }
