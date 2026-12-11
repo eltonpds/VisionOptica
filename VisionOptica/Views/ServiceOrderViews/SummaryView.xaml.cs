@@ -20,15 +20,10 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
     private double _totalPricePay;
 
-    public List<ItemPickerEnum> PickerEnumList { get; set; } = new();
-
-    private ItemPickerEnum _selectedPickerEnum;
-
     private double _paymentValue;
 
-    private bool[] calculatedEntriedValue = new bool[Enum.GetNames(typeof(PaymentMethodEnum)).Length];
+    private IEnumerable<Entry> _allPaymentEntries;
 
-    // The property your Entry will bind to
     public double PaymentValue
     {
         get => _paymentValue;
@@ -58,52 +53,18 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
         InitializeComponent();
     }
-
-    private async void OnIncludeNewPaymentMethodButtonClicked(object sender, EventArgs args)
-    {
-        var pickerEnumList = _verifyViewModelToGetPickerEnumList();
-
-        var framePickerPaymentMethod = _createAndPopulatePickerPaymentMethodWithBorders(pickerEnumList);
-        var frameEntryPrice = _createAndPopulateEntryValueWithBorders(isValueFromPaymentMethod: true);
-
-        var imageButton = _createImageButtonToRemoveLayoutWhenClicked();
-
-        HorizontalStackLayout horizontalLayout = _createNewPaymentMethodBeneath(picker: framePickerPaymentMethod, 
-                                                                                    entry: frameEntryPrice, 
-                                                                                        imageButton: imageButton);
-
-        imageButton.CommandParameter = horizontalLayout;
-        imageButton.Clicked += _onDeletePaymentMethodClicked;
-        PaymentStack.Children.Add(horizontalLayout);
-    }
-
-    private void _onDeletePaymentMethodClicked(object? sender, EventArgs e)
-    {
-        var button = (ImageButton)sender;
-
-        var id = button.Parent.Parent.Id;
-
-        var layout = Window.GetVisualTreeDescendants().OfType<HorizontalStackLayout>().Where(x => x.Id == id).FirstOrDefault();
-
-        PaymentStack.Remove(layout);
-    }
-
     private void OnRefreshTotalPriceToPayClicked(object sender, EventArgs e)
     {
+        _totalPricePay = _serviceOrder.TotalPrice;
         var button = RefreshTotalPriceButton;
         button.IsEnabled = false;
 
-        var allPaymentEntries = PaymentStack.GetVisualTreeDescendants().OfType<Entry>();
+        var allValues = _getAllPaymentEntries().Select(s => s.Text);
 
-        var allValues = allPaymentEntries.Select(s => s.Text).ToList();
         foreach (var (value, index) in allValues.Select((value, index) => (value, index)))
         {
-            if (calculatedEntriedValue[index] is false)
-            {
-                _totalPricePay = _calculateTotalPriceToPay(double.TryParse(value, out double result) ? result : 0, button);
-                _verifyViewModelToSendTotalPriceValue(_totalPricePay);
-                calculatedEntriedValue[index] = true;
-            }
+            _totalPricePay = _calculateTotalPriceToPay(double.TryParse(value, out double result) ? result : 0, button);
+            _verifyViewModelToSendTotalPriceValue(_totalPricePay);
         }
     }
 
@@ -127,14 +88,17 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    private ObservableCollection<ItemPickerEnum> _verifyViewModelToGetPickerEnumList()
+    private IEnumerable<Entry> _getAllPaymentEntries()
     {
-        if (BindingContext is SummaryViewModel viewModel)
+        return PaymentStack.GetVisualTreeDescendants().OfType<Entry>();
+    }
+
+    private void _resetAllPaymentEntries()
+    {
+        foreach (var item in _allPaymentEntries)
         {
-            var pickerEnumList = viewModel.PickerEnumList;
-            return pickerEnumList;
+            item.Text = string.Empty;
         }
-        else { return new ObservableCollection<ItemPickerEnum>() { }; }
     }
 
     private void _verifyViewModelToSendTotalPriceValue(double totalPricePay)
@@ -318,29 +282,6 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         ServiceOrder.ServiceOrderItens.RemoveAt(int.Parse(layout.AutomationId));
     }
 
-    private Border _createAndPopulatePickerPaymentMethodWithBorders(ObservableCollection<ItemPickerEnum> itemPickerEnums)
-    {
-        var picker = new Picker
-        {
-            WidthRequest = paymentEntrySize,
-            ItemsSource = itemPickerEnums,
-            ItemDisplayBinding = new Binding("Description"),
-            SelectedItem = _selectedPickerEnum,
-        };
-
-        var border = new Border
-        {
-            StrokeThickness = 2,
-            StrokeShape = new RoundRectangle
-            {
-                CornerRadius = new CornerRadius(20, 20, 20, 20)
-            },
-            Content = picker
-        };
-
-        return border;
-    }
-
     private Border _createAndPopulateEntryNameWithBorders(string entryName)
     {
         var entry = new Entry
@@ -400,49 +341,11 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         return deletePaymentMethodButton;
     }
 
-    private HorizontalStackLayout _createNewPaymentMethodBeneath(Border picker, Border entry, ImageButton imageButton)
-    {
-        HorizontalStackLayout horizontalStack = new HorizontalStackLayout
-        {
-            Spacing = 10,
-            Children =
-                {
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label {
-                                FontSize = 15,
-                                Text = "Forma de Pagamento: ",
-                                VerticalOptions = LayoutOptions.Center,
-                                HorizontalOptions = LayoutOptions.Start,
-                                Padding = new Thickness(0,10,0,0) },
-                            picker
-                        }
-                    },
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label {
-                                Text = "Valor a pagar: ",
-                                FontSize = 15,
-                                Padding = new Thickness(0,10,0,0)},
-                                entry
-                        }
-                    }, new VerticalStackLayout
-                    {
-                        VerticalOptions = LayoutOptions.End,
-                        Children = {
-                                imageButton
-                        }
-                    }
-                }
-        };
-
-        return horizontalStack;
-    }
-
     private async void OnGoBackButtonClicked(object sender, EventArgs args)
     {
+        _resetAllPaymentEntries();
+
+        _totalPricePay = 0;
         await Shell.Current.GoToAsync("..", animate: true);
     }
 }

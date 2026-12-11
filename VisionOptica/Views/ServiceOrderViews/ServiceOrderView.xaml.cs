@@ -57,7 +57,7 @@ public partial class ServiceOrderView : ContentPage
 		InitializeComponent();
         TurnAllDropdwonInvisible();
 
-        _emptyAllEntriesAsync();
+        _emptyAllEntriesAsync(serviceOrderViewModel);
 
         serviceOrderViewModel.NotifyViewAction = ShowAddedItemDisplayAsync;
         _serviceOrderService = serviceOrderService;
@@ -226,18 +226,18 @@ public partial class ServiceOrderView : ContentPage
 
         if (BindingContext is ServiceOrderViewModel viewModel)
         {
-            viewModel.FrameName = string.Empty;
-            viewModel.FramePrice = 0;
-            viewModel.LensName = string.Empty;
-            viewModel.LensPrice = 0;
-
             if (isConfirmed)
-                _emptyAllEntriesAsync();
+                _emptyAllEntriesAsync(viewModel);
         }
     }
 
-    private async void _emptyAllEntriesAsync()
+    private async void _emptyAllEntriesAsync(ServiceOrderViewModel viewModel)
     {
+        viewModel.FrameName = string.Empty;
+        viewModel.FramePrice = 0;
+        viewModel.LensName = string.Empty;
+        viewModel.LensPrice = 0;
+
         var allEntries = ServiceOrderStack.GetVisualTreeDescendants().OfType<Entry>();
 
         foreach (var item in allEntries)

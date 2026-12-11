@@ -1,6 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
+using System.Reflection;
 using VisionOptica.Model;
 using VisionOptica.Model.Enums;
 using VisionOptica.PdfGenerater;
@@ -18,34 +21,53 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
         [ObservableProperty]
         private double _totalPriceToPay;
-        [ObservableProperty]
-        private string _totalPriceToPayString;
-        [ObservableProperty]
-        private double _paymentValue;
 
-        public ObservableCollection<ItemPickerEnum> PaymentMethodList { get; set; } = new();
-        public ObservableCollection<ItemPickerEnum> PickerEnumList { get; set; } = new();
+        [ObservableProperty]
+        private string _totalPriceToPayString = "R$ 0,00";
 
-        public ItemPickerEnum SelectedPickerEnum { get; set; }
+        public List<PaymentOption> AvailablePayments { get; set; } = new();
+        public ObservableCollection<PaymentMethodItem> PaymentMethods { get; } = new();
+
+        public SummaryViewModel()
+        {
+            GeneratePaymentOptionsList();
+
+            // 1º item fixo já conectado ao recálculo automático
+            PaymentMethods.Add(new PaymentMethodItem
+            {
+                CanRemove = false,
+                SelectedPaymentItem = AvailablePayments.FirstOrDefault()
+            });
+        }
+
+        private void GeneratePaymentOptionsList()
+        {
+            AvailablePayments = EnumExtensions.GetPaymentOptions();
+        }
 
         [RelayCommand]
-        private async Task GetPaymentMethodPickers()
+        private void IncludeNewPaymentMethod()
         {
-            PickerEnumList.Clear();
-
-            var items = EnumExtensions.GetItensForPicker<PaymentMethodEnum>();
-
-            foreach (var item in items)
+            PaymentMethods.Add(new PaymentMethodItem
             {
-                PickerEnumList.Add(item);
-            }
+                CanRemove = true,
+                SelectedPaymentItem = AvailablePayments.FirstOrDefault(),
+            });
+        }
 
+        [RelayCommand]
+        private void DeletePaymentMethod(PaymentMethodItem item)
+        {
+            if (item != null && item.CanRemove)
+            {
+                PaymentMethods.Remove(item);
+            }
         }
 
         [RelayCommand]
         private async Task GenerateServiceOrderPDF()
         {
-            await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
+            await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder, PaymentMethods.ToList());
         }
     }
 }

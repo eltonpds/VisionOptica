@@ -1,7 +1,4 @@
-﻿using CommunityToolkit.Maui.Core.Extensions;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
 using System.Reflection;
 
 namespace VisionOptica.Model.Enums
@@ -13,20 +10,26 @@ namespace VisionOptica.Model.Enums
             FieldInfo profileEnum = profileEnums.GetType().GetField(profileEnums.ToString());
             DescriptionAttribute atribute = profileEnum.GetCustomAttribute<DescriptionAttribute>();
 
-            // Se houver um apelido, retorna. Se não, retorna o nome original do enum
             return atribute != null ? atribute.Description : profileEnums.ToString();
         }
 
-        public static ObservableCollection<ItemPickerEnum> GetItensForPicker<T>() where T : Enum
+        public static List<PaymentOption> GetPaymentOptions()
         {
-            return Enum.GetValues(typeof(T))
-                .Cast<T>()
-                .Select(e => new ItemPickerEnum
+            List<PaymentOption> AvailablePayments = new List<PaymentOption>();
+
+            foreach (PaymentMethodEnum item in Enum.GetValues<PaymentMethodEnum>())
+            {
+                var field = item.GetType().GetField(item.ToString());
+                var attribute = field?.GetCustomAttribute<DescriptionAttribute>();
+
+                AvailablePayments.Add(new PaymentOption
                 {
-                    Value = e,
-                    Description = e.DisplayName()
-                })
-                .ToObservableCollection();
+                    EnumValue = item,
+                    Description = attribute?.Description ?? item.ToString()
+                });
+            }
+
+            return AvailablePayments;
         }
     }
 }

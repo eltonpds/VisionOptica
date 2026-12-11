@@ -15,6 +15,7 @@ namespace VisionOptica.Model
         public string DoctorName { get; set; }
 
         public string Observation { get; set; }
+        public DateTime EmissionDate { get; set; }
 
         public PaymentMethodEnum PaymentMethod { get; set; }
         public double PaymentPrice { get; set; }

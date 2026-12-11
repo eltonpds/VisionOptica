@@ -96,11 +96,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public ObservableCollection<ItemPickerEnum> PickerEnumList { get; set; } = new();
-
-        [ObservableProperty]
-        private ItemPickerEnum _selectedPickerEnum;
-
         public string ButtonText => $"Adicionar {(ServiceOrderItensCollection.Count.Equals(0) ? "" : $"[{ServiceOrderItensCollection.Count}]")}";
 
         [ObservableProperty]
@@ -135,7 +130,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private double _farLeftEyeHeight;
         [ObservableProperty]
-        private double _farLeftEyeNotes;
+        private string _farLeftEyeNotes;
         [ObservableProperty]
         private double _nearLeftEyeSphere;
         [ObservableProperty]
@@ -147,7 +142,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private double _nearLeftEyeHeight;
         [ObservableProperty]
-        private double _nearLeftEyeNotes;
+        private string _nearLeftEyeNotes;
         [ObservableProperty]
         private double _farRightEyeSphere;
         [ObservableProperty]
@@ -159,7 +154,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private double _farRightEyeHeight;
         [ObservableProperty]
-        private double _farRightEyeNotes;
+        private string _farRightEyeNotes;
         [ObservableProperty]
         private double _nearRightEyeSphere;
         [ObservableProperty]
@@ -171,7 +166,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private double _nearRightEyeHeight;
         [ObservableProperty]
-        private double _nearRightEyeNotes;
+        private string _nearRightEyeNotes;
         #endregion
 
         public ServiceOrderViewModel(IServiceOrderService serviceOrderService, IClientService clientService,
@@ -210,14 +205,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             {
                 await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
             }
-        }
-
-        private async void ClearAllPickers()
-        {
-            await GetFrames();
-            FramePrice = 0;
-            await GetLens();
-            LensPrice = 0;
         }
 
         private async Task GetClients()
@@ -382,26 +369,32 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                     NearLeftEyeAxis = NearLeftEyeAxis,
                     NearLeftEyeNonPapilarDistance = NearLeftEyeNonPapilarDistance,
                     NearLeftEyeHeight = NearLeftEyeHeight,
+                    NearLeftEyeNotes = NearLeftEyeNotes,
 
                     FarLeftEyeSphere = FarLeftEyeSphere,
                     FarLeftEyeCylinder = FarLeftEyeCylinder,
                     FarLeftEyeAxis = FarLeftEyeAxis,
                     FarLeftEyeNonPapilarDistance = FarLeftEyeNonPapilarDistance,
                     FarLeftEyeHeight = FarLeftEyeHeight,
+                    FarLeftEyeNotes = FarLeftEyeNotes,
 
                     NearRightEyeSphere = NearRightEyeSphere,
                     NearRightEyeCylinder = NearRightEyeCylinder,
                     NearRightEyeAxis = NearRightEyeAxis,
                     NearRightEyeNonPapilarDistance = NearLeftEyeNonPapilarDistance,
                     NearRightEyeHeight = NearRightEyeHeight,
+                    NearRightEyeNotes = NearRightEyeNotes,
 
                     FarRightEyeSphere = FarRightEyeSphere,
                     FarRightEyeCylinder = FarRightEyeCylinder,
                     FarRightEyeAxis = FarRightEyeAxis,
                     FarRightEyeNonPapilarDistance = FarLeftEyeNonPapilarDistance,
-                    FarRightEyeHeight = FarRightEyeHeight
+                    FarRightEyeHeight = FarRightEyeHeight,
+                    FarRightEyeNotes = FarRightEyeNotes
                 };
 
+                serviceOrder.EmissionDate = DateTime.Now;
+                serviceOrder.TotalPrice += serviceOrderItens.FramePrice + serviceOrderItens.LensPrice;
                 serviceOrder.ServiceOrderItens.Add(serviceOrderItens);
 
                 _serviceOrderObject = serviceOrder;
@@ -411,8 +404,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 ButtonIsEnabled = true;
 
                 GoToSummaryCommand.NotifyCanExecuteChanged();
-
-                ClearAllPickers();
             }
             else
                 Shell.Current.DisplayAlertAsync("Erro", "Campos Obrigatórios não preenchidos", "Fechar");
@@ -427,11 +418,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             _serviceOrderObject.ClientAddress = SelectedClient.Adress;
             _serviceOrderObject.DoctorName = SelectedDoctor.Name;
             _serviceOrderObject.Observation = Observation;
-
-            foreach (var item in ServiceOrderItensCollection)
-            {
-                _serviceOrderObject.ServiceOrderItens.Add(item);                
-            }
 
             var serviceOrderSummary = new Dictionary<string, object>
             {
