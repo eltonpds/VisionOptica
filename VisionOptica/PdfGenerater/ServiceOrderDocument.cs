@@ -7,12 +7,10 @@ namespace VisionOptica.PdfGenerater
     public class ServiceOrderDocument : IDocument
     {
         public ServiceOrder ServiceOrder { get; }
-        public List<PaymentMethodItem> PaymentMethods { get; }
 
-        public ServiceOrderDocument(ServiceOrder serviceOrder, List<PaymentMethodItem> paymentMethods)
+        public ServiceOrderDocument(ServiceOrder serviceOrder)
         {
             ServiceOrder = serviceOrder;
-            PaymentMethods = paymentMethods;
         }
 
         public DocumentMetadata GetMetadata() => new DocumentMetadata
@@ -108,7 +106,9 @@ namespace VisionOptica.PdfGenerater
                     }
                 });
 
-                column.Item().Table(table2 =>
+                if (ServiceOrder.ServiceOrderItens.Where(x => x.LensName is not null).Any<ServiceOrderItens>())
+                {
+                    column.Item().Table(table2 =>
                 {
                     table2.ColumnsDefinition(columns =>
                     {
@@ -185,6 +185,7 @@ namespace VisionOptica.PdfGenerater
                         }
                     }
                 });
+                }
 
                 column.Item().Table(table3 =>
                 {
@@ -213,7 +214,7 @@ namespace VisionOptica.PdfGenerater
                         header.Cell().Element(CellStyle).Padding(5).Text($"ENDEREÇO: {ServiceOrder.ClientAddress}");
                         header.Cell().Element(CellStyle).Padding(5).Text("FORMA PAGAMENTO:");
 
-                        foreach (var item in PaymentMethods)
+                        foreach (var item in ServiceOrder.PaymentMethodItems)
                         {
                             header.Cell().Element(CellStyle).Padding(5).Text($"{item.SelectedPaymentItem.Description}: R$ {item.Value}");
                         }

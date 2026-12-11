@@ -1,4 +1,5 @@
 ﻿using SQLite;
+using System.ComponentModel.DataAnnotations;
 using VisionOptica.Model.Enums;
 
 namespace VisionOptica.Model
@@ -14,12 +15,12 @@ namespace VisionOptica.Model
         public string ClientAddress { get; set; }
         public string DoctorName { get; set; }
 
-        public string Observation { get; set; }
+        public string? Observation { get; set; }
         public DateTime EmissionDate { get; set; }
 
         public PaymentMethodEnum PaymentMethod { get; set; }
         public double PaymentPrice { get; set; }
-
+        public List<PaymentMethodItem> PaymentMethodItems { get; set; }
         public double TotalPrice { get; set; }
 
         public List<ServiceOrderItens> ServiceOrderItens { get; set; } = new();

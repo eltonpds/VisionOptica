@@ -7,9 +7,9 @@ namespace VisionOptica.PdfGenerater
 {
     public class GenerateServiceOrderPdf
     {
-        public static async Task GenerateServiceOrderAsync(ServiceOrder serviceOrder, List<PaymentMethodItem> paymentMethods)
+        public static async Task GenerateServiceOrderAsync(ServiceOrder serviceOrder)
         {
-            var document = new ServiceOrderDocument(serviceOrder, paymentMethods);
+            var document = new ServiceOrderDocument(serviceOrder);
 
             //var filePath = Path.Combine(_generatePathString(serviceOrder));
 
