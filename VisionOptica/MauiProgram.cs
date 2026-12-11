@@ -48,15 +48,15 @@ namespace VisionOptica
             builder.Services.AddSingleton<ILensService, LensService>();
             builder.Services.AddSingleton<IServiceOrderService, ServiceOrderService>();
 
-            builder.Services.AddSingleton<LoginViewModel>();
-            builder.Services.AddSingleton<UserViewModel>();     
-            builder.Services.AddSingleton<DoctorViewModel>();
-            builder.Services.AddSingleton<ClientViewModel>();
-            builder.Services.AddSingleton<LensViewModel>();
-            builder.Services.AddSingleton<LensManufacturerViewModel>();
-            builder.Services.AddSingleton<FrameManufacturerViewModel>();
-            builder.Services.AddSingleton<FrameViewModel>();
-            builder.Services.AddSingleton<ServiceOrderViewModel>();
+            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<UserViewModel>();     
+            builder.Services.AddTransient<DoctorViewModel>();
+            builder.Services.AddTransient<ClientViewModel>();
+            builder.Services.AddTransient<LensViewModel>();
+            builder.Services.AddTransient<LensManufacturerViewModel>();
+            builder.Services.AddTransient<FrameManufacturerViewModel>();
+            builder.Services.AddTransient<FrameViewModel>();
+            builder.Services.AddTransient<ServiceOrderViewModel>();
 
             builder.Services.AddTransient<UpdateUserViewModel>();
             builder.Services.AddTransient<UpdateDoctorViewModel>();

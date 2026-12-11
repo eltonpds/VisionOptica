@@ -24,6 +24,12 @@
                 Margin="10,40,0,0"/>
         </Grid>
     </Shell.FlyoutHeader>
+    
+    <ShellContent
+        FlyoutItemIsVisible="False"
+        Shell.FlyoutBehavior="Disabled"
+        ContentTemplate="{DataTemplate local:LoginView}" 
+        Route="login"/>
 
     <FlyoutItem Title="Tela Principal">
         <ShellContent
@@ -78,4 +84,7 @@
         ContentTemplate="{DataTemplate userView:CrudUserView}"
             Route="crudUserView" />
     </FlyoutItem>
+    
+    <MenuItem Text="Sair"
+              Clicked="OnLogoutClicked" />
 </Shell>

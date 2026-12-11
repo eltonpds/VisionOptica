@@ -1,4 +1,5 @@
 ﻿using VisionOptica.Model;
+using VisionOptica.Services.LoginServices;
 using VisionOptica.Views;
 using VisionOptica.Views.ClientViews;
 using VisionOptica.Views.DoctorViews;
@@ -13,14 +14,17 @@ namespace VisionOptica
 {
     public partial class AppShell : Shell
     {
-        public AppShell()
+        private readonly ILoginService _loginService;
+
+        public AppShell(ILoginService loginService)
         {
             InitializeComponent();
 
-            Routing.RegisterRoute("home", typeof(HomeView));
+            _loginService = loginService;
 
             Routing.RegisterRoute("loading", typeof(LoadingView));
-            Routing.RegisterRoute("login", typeof(LoginView));
+
+            Routing.RegisterRoute("home", typeof(HomeView));
 
             Routing.RegisterRoute("createUserView", typeof(CreateUserView));
             Routing.RegisterRoute("updateUserView", typeof(UpdateUserView));
@@ -45,9 +49,16 @@ namespace VisionOptica
 
             Routing.RegisterRoute("serviceOrderView", typeof(ServiceOrderView));
             Routing.RegisterRoute("summaryView", typeof(SummaryView));
+        }
 
-            //User userSession = ExtensionMethods.GetUserSession();
-            //HelloLoggedUser.Text = $"Olá, {userSession.Name}";
+        private async void OnLogoutClicked(object sender, EventArgs e)
+        {
+            bool confirme = await DisplayAlertAsync("SAIR", "Deseja realmente sair?", "Sim", "Não");
+
+            if (confirme)
+            {
+                await _loginService.LogoutAsync();
+            }
         }
     }
 }
