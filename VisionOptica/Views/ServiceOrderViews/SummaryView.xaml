@@ -151,7 +151,7 @@
                             <Button Text="Salvar O.S. e Gerar PDF" 
                                 WidthRequest="100" 
                                 HorizontalOptions="End" 
-                                Command="{Binding GenerateServiceOrderPDFCommand}" />
+                                Command="{Binding SaveServiceOrderAndGeneratePDFCommand}" />
                         </HorizontalStackLayout>
                     </StackLayout>
                 </StackLayout>
