@@ -64,7 +64,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         foreach (var (value, index) in allValues.Select((value, index) => (value, index)))
         {
             _totalPricePay = _calculateTotalPriceToPay(double.TryParse(value, out double result) ? result : 0, button);
-            _verifyViewModelToSendTotalPriceValue(_totalPricePay);
+            _verifyViewModelToSendTotalPriceValue((double)_totalPricePay);
         }
     }
 
@@ -95,6 +95,8 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
     private void _resetAllPaymentEntries()
     {
+        _allPaymentEntries = _getAllPaymentEntries();
+
         foreach (var item in _allPaymentEntries)
         {
             item.Text = string.Empty;
@@ -109,10 +111,10 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    private void _totalPriceToPay(double framePrice, double lensPrice)
+    private void _totalPriceToPay(double? framePrice, double? lensPrice)
     {
-        _totalPricePay += (framePrice is 0) ? 0 : framePrice;
-        _totalPricePay += lensPrice;
+        _totalPricePay += (double)framePrice;
+        _totalPricePay += (double)lensPrice;
 
         if (BindingContext is SummaryViewModel viewModel)
         {
@@ -138,10 +140,11 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         foreach (var item in serviceOrder.ServiceOrderItens)
         {
             var itemId = serviceOrder.ServiceOrderItens.IndexOf(item);
+
             var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
-            var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
+            var frameEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.FramePrice);
             var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
-            var lensEntryPrice = _createAndPopulateEntryValueWithBorders(item.LensPrice);
+            var lensEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.LensPrice);
 
             var imageButton = _createImageButtonToRemoveLayoutWhenClicked();
 
@@ -210,7 +213,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         foreach (var item in serviceOrder.ServiceOrderItens)
         {
             var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
-            var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
+            var frameEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.FramePrice);
 
             HorizontalStackLayout horizontalStack1 = new HorizontalStackLayout
             {
@@ -238,7 +241,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
             MainStack.Children.Add(horizontalStack1);
 
             var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
-            var lensEntryPrice = _createAndPopulateEntryValueWithBorders(item.LensPrice);
+            var lensEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.LensPrice);
 
             HorizontalStackLayout horizontalStack2 = new HorizontalStackLayout
             {
@@ -265,6 +268,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
             _totalPriceToPay(item.FramePrice, item.LensPrice);
 
+            MainStack.WidthRequest = 400;
             MainStack.Children.Add(horizontalStack2);
         }
     }

@@ -14,12 +14,13 @@
 
     <ContentPage.Resources>
         <DataTemplate x:Key="FixedTemplate" x:DataType="models:PaymentMethodItem">
-            <Grid ColumnDefinitions="150, 150" ColumnSpacing="10">
+            <Grid ColumnDefinitions="*, 150" ColumnSpacing="5">
                 <Border Grid.Column="0" 
                     StrokeThickness="2" 
                     StrokeShape="RoundRectangle 20" 
-                    Padding="0,0">
+                    WidthRequest="250">
                     <Picker 
+                        WidthRequest="150"
                         ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type vm:SummaryViewModel}}, Path=AvailablePayments}"
                         ItemDisplayBinding="{Binding Description}"
                         SelectedItem="{Binding SelectedPaymentItem}" />
@@ -27,7 +28,7 @@
                 <Border Grid.Column="1" 
                     StrokeThickness="2" 
                     StrokeShape="RoundRectangle 20" 
-                    Padding="0,0">
+                    WidthRequest="100">
                     <Entry Placeholder="Valor (R$)" 
                        Keyboard="Numeric"
                        Text="{Binding Value}" />
@@ -36,12 +37,12 @@
         </DataTemplate>
 
         <DataTemplate x:Key="TemplateWithRemove" x:DataType="models:PaymentMethodItem">
-            <Grid ColumnDefinitions="150, 150, Auto" ColumnSpacing="10">
+            <Grid ColumnDefinitions="210, 100, auto" ColumnSpacing="10">
                 <Border Grid.Column="0" 
                     StrokeThickness="2" 
-                    StrokeShape="RoundRectangle 20" 
-                    Padding="0,0">
+                    StrokeShape="RoundRectangle 20"     >
                     <Picker Grid.Column="0"
+                        WidthRequest="200"
                         ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type vm:SummaryViewModel}}, Path=AvailablePayments}"
                         ItemDisplayBinding="{Binding Description}"
                         SelectedItem="{Binding SelectedPaymentItem}" />
@@ -52,10 +53,11 @@
                        Text="{Binding Value}" />
                 </Border>
 
-                <Button Grid.Column="2"
-                    Text="Remover"
+                <ImageButton Grid.Column="2"
+                    Source="delete_icon.png"
                     BackgroundColor="Red"
-                    TextColor="White"
+                    HeightRequest="32"
+                    WidthRequest="32"
                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SummaryViewModel}}, Path=DeletePaymentMethodCommand}"
                     CommandParameter="{Binding .}" />
             </Grid>
@@ -96,7 +98,7 @@
                          Margin="0,20,0,0"/>
 
                     <StackLayout>
-                        <VerticalStackLayout HorizontalOptions="Center" Spacing="15" Padding="20" x:Name="PaymentStack">
+                        <VerticalStackLayout HorizontalOptions="Start"  Spacing="10" Padding="0,20,0,0" x:Name="PaymentStack">
 
                             <Label Text="Formas de Pagamento:"
                                FontFamily="Consolas"
@@ -110,8 +112,14 @@
 
                         </VerticalStackLayout>
 
-                        <HorizontalStackLayout HorizontalOptions="End">
-                            <VerticalStackLayout VerticalOptions="Start" Margin="45,30,0,0">
+                        <BoxView BackgroundColor="LightGrey" 
+                         HeightRequest="2" 
+                         VerticalOptions="Start" 
+                         HorizontalOptions="Fill"
+                         Margin="0,20,0,0"/>
+
+                        <HorizontalStackLayout HorizontalOptions="End" Margin="30,20,0,0">
+                            <VerticalStackLayout VerticalOptions="End">
                                 <ImageButton Source="refresh_icon.png"
                                          x:Name="RefreshTotalPriceButton"
                                          HeightRequest="32"
@@ -144,12 +152,12 @@
                         <HorizontalStackLayout Margin="0,20,0,0">
                             <Button Text="Voltar" 
                                 WidthRequest="100" 
-                                Margin="0,0,175,0" 
+                                Margin="0,0,100,0" 
                                 HorizontalOptions="Start" 
                                 BackgroundColor="Grey"
                                 Clicked="OnGoBackButtonClicked"/>
                             <Button Text="Salvar O.S. e Gerar PDF" 
-                                WidthRequest="100" 
+                                WidthRequest="200" 
                                 HorizontalOptions="End" 
                                 Command="{Binding SaveServiceOrderAndGeneratePDFCommand}" />
                         </HorizontalStackLayout>
