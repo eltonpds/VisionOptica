@@ -4,7 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:vm="clr-namespace:VisionOptica.ViewModel" 
-             x:Class="VisionOptica.Views.LoginView"
+             x:Class="VisionOptica.Views.LoginViews.LoginView"
              x:DataType="vm:LoginViewModel"
              Shell.FlyoutBehavior="Disabled"
              Shell.NavBarIsVisible="False"
@@ -56,16 +56,9 @@
                     FontAttributes="Bold"
                     FontFamily="Consolas"
                            Margin="5">
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span FontFamily="Consolas" 
-                                      FontAttributes="Bold" 
-                                      TextColor="{StaticResource Black}"
-                                      TextDecorations="Underline"
-                                      Text="Esqueceu a senha?">
-                                </Span>
-                            </FormattedString>
-                        </Label.FormattedText>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnResetPassword" />
+                        </Label.GestureRecognizers>
                     </Label>
                     <Label Text="{Binding IsButtonEnabled}"/>
                 </VerticalStackLayout>

@@ -2,7 +2,7 @@ using VisionOptica.Services.LoginServices;
 using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
 
-namespace VisionOptica.Views;
+namespace VisionOptica.Views.LoginViews;
 
 public partial class LoginView : ContentPage
 {
