@@ -1,33 +1,31 @@
-﻿using System.Security.Cryptography;
-using System.Text;
+﻿using Isopoh.Cryptography.Argon2;
 using VisionOptica.Model;
 
 namespace VisionOptica.Security
 {
     internal class SecurityServiceProvider
     {
-        private const int iterator = 100000;
-        private const int outputLength = 64;
-        private const int constantSalt = 16;
-
-        internal static async Task<User> CreateSaltAndEncryptPasswordAsync(User user)
+        internal static async Task<string> EncryptPassword(string typedPassword)
         {
-            byte[] salt = RandomNumberGenerator.GetBytes(constantSalt);
+            string hashedTypedPassword = Argon2.Hash(typedPassword);
 
-            var encryptedPassword = Rfc2898DeriveBytes.Pbkdf2(user.Password, salt, iterator, HashAlgorithmName.SHA256, outputLength);
-
-            user.Salt = Convert.ToBase64String(salt);
-            user.Password = Convert.ToBase64String(encryptedPassword);
-            return user;
+            return hashedTypedPassword;
         }
 
-        internal static async Task<string> EncryptPasswordWithUserSalt(string password, string userSalt)
+        internal static async Task<bool> VerifyUserPasswordWithTypedPassword(string hashedPassword, string typedPassword)
         {
-            byte[] salt = Convert.FromBase64String(userSalt);
+            bool isConfirmed = Argon2.Verify(hashedPassword, typedPassword);
 
-            var hashedPassword = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterator, HashAlgorithmName.SHA256, outputLength);
+            return isConfirmed;
+        }
 
-            return Convert.ToBase64String(hashedPassword);
+        internal static async Task<string> ResetPasswordAsync()
+        {
+            const string newPassword = "123456";
+
+            string hashedTypedPassword = Argon2.Hash(newPassword);
+
+            return hashedTypedPassword;
         }
     }
 }
