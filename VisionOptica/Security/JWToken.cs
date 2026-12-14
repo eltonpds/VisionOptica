@@ -13,7 +13,7 @@ namespace VisionOptica.Security
             var claims = new[]
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), 
-                new Claim(ClaimTypes.UserData, user.Username)                            
+                new Claim(ClaimTypes.Name, user.Name)                            
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(user.Password));
@@ -29,9 +29,28 @@ namespace VisionOptica.Security
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
-        internal static bool IsTokenExpired()
+        internal static async Task<string> GetUserNameAsync()
         {
-            var token = SecureStorage.Default.GetAsync("auth_token").ToString();
+            var token = await SecureStorage.Default.GetAsync("auth_token");
+
+            if (string.IsNullOrWhiteSpace(token))
+                return (null);
+
+            var handler = new JwtSecurityTokenHandler();
+            var jwt = handler.ReadJwtToken(token);
+
+            var id = jwt.Claims.FirstOrDefault(c =>
+                c.Type == ClaimTypes.NameIdentifier || c.Type == "nameid" || c.Type == "sub")?.Value;
+
+            var username = jwt.Claims.FirstOrDefault(c =>
+                c.Type == ClaimTypes.Name || c.Type == "unique_name" || c.Type == "name")?.Value;
+
+            return username;
+        }
+
+        internal static async Task<bool> IsTokenExpiredAsync()
+        {
+            var token = await SecureStorage.Default.GetAsync("auth_token");
 
             if (string.IsNullOrWhiteSpace(token))
                 return true;
