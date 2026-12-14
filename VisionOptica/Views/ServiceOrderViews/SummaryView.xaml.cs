@@ -111,10 +111,10 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    private void _totalPriceToPay(double? framePrice, double? lensPrice)
+    private void _totalPriceToPay(double framePrice, double lensPrice)
     {
-        _totalPricePay += (double)framePrice;
-        _totalPricePay += (double)lensPrice;
+        _totalPricePay += framePrice;
+        _totalPricePay += lensPrice;
 
         if (BindingContext is SummaryViewModel viewModel)
         {
@@ -140,11 +140,57 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         foreach (var item in serviceOrder.ServiceOrderItens)
         {
             var itemId = serviceOrder.ServiceOrderItens.IndexOf(item);
+            var frameChildren = new VerticalStackLayout();
+            var lensChildren = new VerticalStackLayout();
+            double framePrice = item.FramePrice is null ? 0 : (double)item.FramePrice;
+            double lensPrice = item.LensPrice is null ? 0 : (double)item.LensPrice;
 
-            var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
-            var frameEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.FramePrice);
-            var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
-            var lensEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.LensPrice);
+            if (item.FrameName is not null)
+            {
+                var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
+                var frameEntryPrice = _createAndPopulateEntryValueWithBorders(framePrice);
+
+                frameChildren =
+                    new VerticalStackLayout
+                    {
+                        Children =
+                        {
+                            new Label { Text = "Armação: " },
+                            frameEntryName
+                        }
+                    };
+                    new VerticalStackLayout
+                    {
+                        Children =
+                        {
+                            new Label { Text = "Valor: " },
+                            frameEntryPrice
+                        }
+                    };
+            }
+
+            if (item.LensName is not null)
+            {
+                var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
+                var lensEntryPrice = _createAndPopulateEntryValueWithBorders(lensPrice);
+
+                lensChildren = new VerticalStackLayout
+                {
+                    Children =
+                    {
+                        new Label { Text = "Lente: "},
+                        lensEntryName
+                    }
+                };
+                new VerticalStackLayout
+                {
+                    Children =
+                    {
+                        new Label { Text = "Valor: "},
+                        lensEntryPrice
+                    }
+                };
+            }
 
             var imageButton = _createImageButtonToRemoveLayoutWhenClicked();
 
@@ -160,38 +206,8 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
                         Spacing = 10,
                         Children =
                         {
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Armação: " },
-                                    frameEntryName
-                                }
-                            },
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Valor: " },
-                                    frameEntryPrice
-                                }
-                            },
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Lente: "},
-                                    lensEntryName
-                                }
-                            },
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Valor: "},
-                                    lensEntryPrice
-                                }
-                            },
+                            frameChildren,
+                            lensChildren,
                             imageButton
                         }
                     }
@@ -204,7 +220,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
             MainStack.Children.Add(layout);
             MainStack.WidthRequest = 800;
 
-            _totalPriceToPay(item.FramePrice, item.LensPrice);
+            _totalPriceToPay(framePrice, lensPrice);
         }
     }
 
@@ -212,64 +228,74 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         foreach (var item in serviceOrder.ServiceOrderItens)
         {
-            var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
-            var frameEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.FramePrice);
+            double framePrice = (item.FramePrice is null ? 0 : (double)item.FramePrice);
+            double lensPrice = item.LensPrice is null ? 0 : (double)item.LensPrice;
 
-            HorizontalStackLayout horizontalStack1 = new HorizontalStackLayout
+            if (item.FrameName is not null)
             {
-                Spacing = 20,
-                Margin = new Thickness(0, 5),
-                Children =
+                var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
+                var frameEntryPrice = _createAndPopulateEntryValueWithBorders(framePrice);
+
+                HorizontalStackLayout horizontalStack1 = new HorizontalStackLayout
                 {
-                    new VerticalStackLayout
+                    Spacing = 20,
+                    Margin = new Thickness(0, 5),
+                    Children =
                     {
-                        Children = {
-                            new Label { Text = "Armação: " },
-                            frameEntryName
-                        }
-                    },
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label { Text = "Valor: " },
-                            frameEntryPrice
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Armação: " },
+                                frameEntryName
+                            }
+                        },
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Valor: " },
+                                frameEntryPrice
+                            }
                         }
                     }
-                }
-            };
+                };
 
-            MainStack.Children.Add(horizontalStack1);
+                MainStack.Children.Add(horizontalStack1);
+            }
 
-            var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
-            var lensEntryPrice = _createAndPopulateEntryValueWithBorders((double)item.LensPrice);
-
-            HorizontalStackLayout horizontalStack2 = new HorizontalStackLayout
+            if (item.LensName is not null)
             {
-                Spacing = 20,
-                Margin = new Thickness(0, 5),
-                Children =
+                var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
+                var lensEntryPrice = _createAndPopulateEntryValueWithBorders(lensPrice);
+
+                HorizontalStackLayout horizontalStack2 = new HorizontalStackLayout
                 {
-                    new VerticalStackLayout
+                    Spacing = 20,
+                    Margin = new Thickness(0, 5),
+                    Children =
                     {
-                        Children = {
-                            new Label { Text = "Lente: "},
-                            lensEntryName
-                        }
-                    },
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label { Text = "Valor: "},
-                            lensEntryPrice
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Lente: "},
+                                lensEntryName
+                            }
+                        },
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Valor: "},
+                                lensEntryPrice
+                            }
                         }
                     }
-                }
-            };
+                };
 
-            _totalPriceToPay(item.FramePrice, item.LensPrice);
+                MainStack.Children.Add(horizontalStack2);
+            }
+
+            _totalPriceToPay(framePrice, lensPrice);
 
             MainStack.WidthRequest = 400;
-            MainStack.Children.Add(horizontalStack2);
         }
     }
 
@@ -286,7 +312,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         ServiceOrder.ServiceOrderItens.RemoveAt(int.Parse(layout.AutomationId));
     }
 
-    private Border _createAndPopulateEntryNameWithBorders(string entryName)
+    private Border _createAndPopulateEntryNameWithBorders(string? entryName)
     {
         var entry = new Entry
         {
