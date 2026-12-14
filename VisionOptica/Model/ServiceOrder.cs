@@ -23,7 +23,7 @@ namespace VisionOptica.Model
         public List<PaymentOption> PaymentOptions = new List<PaymentOption>();
         public double TotalPrice { get; set; }
 
-        public User User { get; set; }
+        public string Username { get; set; }
         public List<ServiceOrderItens> ServiceOrderItens = new List<ServiceOrderItens>();
     }
 }

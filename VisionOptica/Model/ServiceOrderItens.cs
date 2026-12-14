@@ -8,7 +8,7 @@ namespace VisionOptica.Model
         public double? FramePrice { get; set; }
         public string? LensName { get; set; }
         public double? LensPrice { get; set; }
-        public int EstimatedDeliveryDays { get; set; }
+        public int? EstimatedDeliveryDays { get; set; }
 
         public double NearLeftEyeSphere { get; set; }
         public double NearLeftEyeCylinder { get; set; }
