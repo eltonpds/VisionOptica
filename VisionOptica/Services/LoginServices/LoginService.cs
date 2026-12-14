@@ -26,35 +26,24 @@ namespace VisionOptica.Services.LoginServices
             }
         }
 
-        public async Task<bool> LoginAsync(string username, string password)
+        public async Task<bool> LoginAsync(string username, string typedPassword)
         {
-            var salt = await _getSaltByUserAsync(username);
-            string hashedPassword;
+            User user = await _dbConnection.Table<User>().Where(x => x.Username.Equals(username)).FirstOrDefaultAsync();
 
-            if (salt.Length is not 0)
+            if (user is not null)
             {
-                hashedPassword = await SecurityServiceProvider.EncryptPasswordWithUserSalt(password, salt);
+                bool isConfirmed = await SecurityServiceProvider.VerifyUserPasswordWithTypedPassword(user.Password, typedPassword);
 
-                var user = await _dbConnection.Table<User>().Where(x => x.Username.Equals(username) && x.Password.Equals(hashedPassword)).FirstOrDefaultAsync();
-                if (user is not null)
-                {
-                    await SaveUserSessionAsync(user, hashedPassword);
-                    await Shell.Current.GoToAsync("///home", animate: true);
-
-                    return true;
-                }
-                else
+                if (isConfirmed is false)
                     return false;
+
+                await SaveUserSessionAsync(user);
+                await Shell.Current.GoToAsync("///home", animate: true);
+
+                return true;
             }
             else
                 return false;
-        }
-
-        private async Task<string> _getSaltByUserAsync(string username)
-        {
-            var user = await _dbConnection.Table<User>().Where(x => x.Username.Equals(username)).FirstOrDefaultAsync();
-
-            return user.Salt;
         }
 
         public async Task LogoutAsync()
@@ -64,21 +53,18 @@ namespace VisionOptica.Services.LoginServices
             await Shell.Current.GoToAsync("//login");
         }
 
-        public async Task<User?> GetUserSessionAsync()
+        public async Task<string?> GetTokenAsync()
         {
-            var userJson = await SecureStorage.Default.GetAsync("logged_user");
-            if (string.IsNullOrEmpty(userJson))
-                return null;
-
-            return JsonSerializer.Deserialize<User>(userJson);
+            return await SecureStorage.Default.GetAsync("auth_token");
         }
 
-        public async Task SaveUserSessionAsync(User user, string token)
+        public async Task SaveUserSessionAsync(User user)
         {
-            var userJson = JsonSerializer.Serialize(user);
+            var token = await JWToken.GenerateJwtTokenAsync(user);
+            var userJson = JsonSerializer.Serialize(user.Username);
+
             await SecureStorage.Default.SetAsync("logged_user", userJson);
             await SecureStorage.Default.SetAsync("auth_token", token);
-
         }
     }
 }

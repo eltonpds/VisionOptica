@@ -7,7 +7,7 @@ namespace VisionOptica.Services.LoginServices
         Task InitializeAsync();
         Task<bool> LoginAsync(string username, string password);
         Task LogoutAsync();
-        Task<User?> GetUserSessionAsync();
-        Task SaveUserSessionAsync(User user, string token);
+        Task<string?> GetTokenAsync();
+        Task SaveUserSessionAsync(User user);
     }
 }
