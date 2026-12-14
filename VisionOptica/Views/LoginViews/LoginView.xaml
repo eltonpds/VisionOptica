@@ -5,6 +5,7 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:vm="clr-namespace:VisionOptica.ViewModel" 
              x:Class="VisionOptica.Views.LoginViews.LoginView"
+             x:Name="UserViewModel"
              x:DataType="vm:LoginViewModel"
              Shell.FlyoutBehavior="Disabled"
              Shell.NavBarIsVisible="False"
@@ -30,7 +31,7 @@
                 <VerticalStackLayout HorizontalOptions="Fill">
                     <Label FontFamily="Consolas" Text="Usuário" Padding="0,0,0,10" FontSize="18" />
                     <Border StrokeThickness="2"
-                        StrokeShape="RoundRectangle 20,20,20,20">                        
+                        StrokeShape="RoundRectangle 20,20,20,20">
                         <Entry x:Name="Username" Text="{Binding Username,Mode=TwoWay}" Margin="5,5,5,0" Placeholder="Usuário" FontSize="15">
                         </Entry>
                     </Border>
@@ -41,7 +42,7 @@
 
                     <Border StrokeThickness="2"
                         StrokeShape="RoundRectangle 20,20,20,20">
-                        <Entry x:Name="PasswordEntry" Text="{Binding Password,Mode=TwoWay}" Margin="5,0,0,0" Placeholder="Senha"
+                        <Entry x:Name="PasswordEntry" Text="{Binding Password,Mode=TwoWay}" Margin="5,5,5,0" Placeholder="Senha"
                         IsPassword="True" FontSize="15">
                         </Entry>
                     </Border>
@@ -52,12 +53,15 @@
                             CheckedChanged="ShowHidePassword_CheckedChanged" />
                         <Label Text="Mostrar Senha" VerticalOptions="Center" />
                     </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Padding="10">
                     <Label HorizontalOptions="Start"
-                    FontAttributes="Bold"
-                    FontFamily="Consolas"
-                           Margin="5">
+                            FontAttributes="Bold"
+                            FontFamily="Consolas"
+                               Text="Esqueceu a senha?"
+                                   Margin="5">
                         <Label.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnResetPassword" />
+                            <TapGestureRecognizer Command="{Binding OpenRecoverModalCommand}" />
                         </Label.GestureRecognizers>
                     </Label>
                     <Label Text="{Binding IsButtonEnabled}"/>
@@ -73,5 +77,72 @@
                 </VerticalStackLayout>
             </StackLayout>
         </VerticalStackLayout>
+
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding IsModalOpen}">
+            <Border StrokeThickness="2" StrokeShape="RoundRectangle 20,20,20,20" Padding="30,10,0,10" BackgroundColor="White">
+                <VerticalStackLayout Margin="0,0,30,0">
+                    <Label 
+                        Text="Resetar Senha do Usuário"
+                        VerticalOptions="Center" 
+                        HorizontalOptions="Start"
+                        Padding="0,10,0,0"
+                        FontSize="30"
+                        FontAttributes="Bold"/> 
+                    
+                    <Label 
+                         Text="Nome"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,10,0,0"
+                         FontSize="15"/>
+                    <Border 
+                         StrokeThickness="2" 
+                         StrokeShape="RoundRectangle 20,20,20,20" 
+                         HorizontalOptions="Fill"
+                         Padding="5,0,0,0">
+
+                        <Entry Text="{Binding Name, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Insira o nome" 
+                            FontSize="15" />
+                    </Border>
+
+                    <Label 
+                         Text="Usuário"
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Start"
+                         Padding="0,15,0,0"
+                         FontSize="15"/>
+                    <Border 
+                         StrokeThickness="2" 
+                         StrokeShape="RoundRectangle 20,20,20,20" 
+                         HorizontalOptions="Fill"
+                         Padding="5,0,0,0">
+
+                        <Entry Text="{Binding Username, Mode=TwoWay}" 
+                            Margin="5,0,0,0" 
+                            Placeholder="Insira o usuário" 
+                            FontSize="15" />
+                    </Border>
+
+                    <HorizontalStackLayout Margin="0,20,0,0">
+                        <Button
+                            x:Name="CloseModal"
+                            Text="Voltar"
+                            BackgroundColor="Grey"
+                            HeightRequest="25"
+                            FontAttributes="Bold"
+                            Command="{Binding CloseModalCommand}" /> 
+                        <Button
+                            Text="Resetar senha"
+                            BackgroundColor="Green"
+                            HeightRequest="25"
+                            FontAttributes="Bold"
+                            Margin="90,0,0,0"
+                            Command="{Binding GetUserToResetPasswordCommand }"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </HorizontalStackLayout>
     </Grid>
 </ContentPage>

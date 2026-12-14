@@ -11,9 +11,9 @@ public partial class LoginView : ContentPage
 
     public LoginView(LoginViewModel loginViewModel, IUserService userService, ILoginService loginService)
     {
-        BindingContext = loginViewModel;
-
         InitializeComponent();
+
+        BindingContext = loginViewModel;
 
         _userService = userService;
         _loginService = loginService;
