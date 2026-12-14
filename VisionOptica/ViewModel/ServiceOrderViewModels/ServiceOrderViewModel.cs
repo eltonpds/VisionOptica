@@ -5,7 +5,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using VisionOptica.Model;
-using VisionOptica.Model.Enums;
+using VisionOptica.Security;
 using VisionOptica.Services.ClientServices;
 using VisionOptica.Services.DoctorServices;
 using VisionOptica.Services.FrameServices;
@@ -323,11 +323,11 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
                 ServiceOrderItens serviceOrderItens = new()
                 {
-                    FrameName = _selectedFrame.Name,
-                    FramePrice = _selectedFrame.Price,
-                    LensName = _selectedLens.Name,
-                    LensPrice = _selectedLens.Price,
-                    EstimatedDeliveryDays = _selectedLens.EstimatedDeliveryDays,
+                    FrameName = _selectedFrame?.Name,
+                    FramePrice = _selectedFrame?.Price,
+                    LensName = _selectedLens?.Name,
+                    LensPrice = _selectedLens?.Price,
+                    EstimatedDeliveryDays = _selectedLens?.EstimatedDeliveryDays,
 
                     NearLeftEyeSphere = NearLeftEyeSphere,
                     NearLeftEyeCylinder = NearLeftEyeCylinder,
@@ -359,7 +359,11 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 };
 
                 serviceOrder.EmissionDate = DateTime.Now;
-                serviceOrder.TotalPrice += (double)(serviceOrderItens.FramePrice + serviceOrderItens.LensPrice);
+
+                double framePrice = serviceOrderItens.FramePrice is null ? 0 : (double)serviceOrderItens.FramePrice;
+                double lensePrice = serviceOrderItens.LensPrice is null ? 0 : (double)serviceOrderItens.LensPrice;
+
+                serviceOrder.TotalPrice += (framePrice + lensePrice);
                 serviceOrder.ServiceOrderItens.Add(serviceOrderItens);
 
                 _serviceOrderObject = serviceOrder;
@@ -382,6 +386,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             _serviceOrderObject.ClientAddress = SelectedClient.Adress;
             _serviceOrderObject.DoctorName = SelectedDoctor.Name;
             _serviceOrderObject.Observation = Observation;
+            _serviceOrderObject.Username = await JWToken.GetUserNameAsync();
 
             var serviceOrderSummary = new Dictionary<string, object>
             {
