@@ -68,23 +68,30 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [RelayCommand]
         private async Task SaveServiceOrderAndGeneratePDF()
         {
-            foreach (var item in PaymentMethods)
+            try
             {
-                PaymentOption paymentMethod = new PaymentOption()
+                foreach (var item in PaymentMethods)
                 {
-                    Description = item.SelectedPaymentItem.Description,
-                    Value = item.Value
-                };
+                    PaymentOption paymentMethod = new PaymentOption()
+                    {
+                        Description = item.SelectedPaymentItem.Description,
+                        Value = item.Value
+                    };
 
-                ServiceOrder.PaymentOptions.Add(paymentMethod);
-                ServiceOrder.PaymentPrice = item.Value;
+                    ServiceOrder.PaymentOptions.Add(paymentMethod);
+                    ServiceOrder.PaymentPrice = item.Value;
+                }
+
+                await _ceateServiceOrderAsync(ServiceOrder);
+
+                await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
+
+                await Shell.Current.GoToAsync("//serviceOrderView", animate: true);
             }
-
-            await _ceateServiceOrderAsync(ServiceOrder);
-
-            await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
-
-            await Shell.Current.GoToAsync("//home", animate: true);
+            catch
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", "Por favor selecione ao menos 1 Forma de Pagamento", "Fechar");
+            }
         }
 
         private async Task _ceateServiceOrderAsync(ServiceOrder serviceOrder)
