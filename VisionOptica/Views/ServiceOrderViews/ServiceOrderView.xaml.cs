@@ -242,7 +242,8 @@ public partial class ServiceOrderView : ContentPage
 
         foreach (var item in allEntries)
         {
-            item.Text = string.Empty;
+            if (item.FindByName(ClientTelefonEntry.ToString()) is false)
+                item.Text = string.Empty;
         }
     }
 }
