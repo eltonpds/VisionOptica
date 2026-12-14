@@ -1,4 +1,5 @@
-﻿using VisionOptica.Services.LoginServices;
+﻿using VisionOptica.Security;
+using VisionOptica.Services.LoginServices;
 using VisionOptica.ViewModel;
 using VisionOptica.Views;
 
@@ -7,8 +8,6 @@ namespace VisionOptica
     public partial class App : Application
     {
         private readonly ILoginService _loginService;
-        private readonly TimeSpan _limitedTimeInactivity = TimeSpan.FromMinutes(5);
-        private const string KeyPauseDate = "LastPauseUTC";
 
         public App(ILoginService loginService)
         {
@@ -21,47 +20,29 @@ namespace VisionOptica
         protected override void OnStart()
         {
             base.OnStart();
-            _verifyInactiveTime();
-            var user = _loginService.GetUserSessionAsync();
 
-            if (user.Result is not null)
-                Shell.Current.GoToAsync("///home", animate: true);
-            else 
+            var token = _loginService.GetToken();
+
+            bool isExpired = JWToken.IsTokenExpired();
+
+            if (isExpired)
                 Shell.Current.GoToAsync("login", animate: true);
-        }
-
-        protected override void OnSleep()
-        {
-            base.OnSleep();
-
-            Preferences.Default.Set(KeyPauseDate, DateTime.UtcNow.Ticks);
+            else
+                Shell.Current.GoToAsync("///home", animate: true);
         }
 
         protected override void OnResume()
         {
             base.OnResume();
-            _verifyInactiveTime();
-        }
 
-        private void _verifyInactiveTime()
-        {
-            if (Preferences.Default.ContainsKey(KeyPauseDate))
-            {
-                long ticksSalvos = Preferences.Default.Get(KeyPauseDate, 0L);
+            var token = _loginService.GetToken();
 
-                Preferences.Default.Remove(KeyPauseDate);
+            bool isExpired = JWToken.IsTokenExpired();
 
-                if (ticksSalvos > 0)
-                {
-                    DateTime pauseDate = new DateTime(ticksSalvos, DateTimeKind.Utc);
-                    TimeSpan pausedTime = DateTime.UtcNow - pauseDate;
-
-                    if (pausedTime > _limitedTimeInactivity)
-                    {
-                        _loginService.LogoutAsync();
-                    }
-                }
-            }
+            if (isExpired)
+                Shell.Current.GoToAsync("login", animate: true);
+            else
+                Shell.Current.GoToAsync("///home", animate: true);
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
@@ -73,12 +54,6 @@ namespace VisionOptica
                 Width = 1920,
                 Height = 1080,
                 IsMaximizable = true
-            };
-
-            window.Destroying += (s, e) =>
-            {
-                if (_loginService.GetUserSessionAsync() is not null)
-                    _loginService.LogoutAsync();
             };
 
             return window;

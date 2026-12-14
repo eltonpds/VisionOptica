@@ -20,14 +20,30 @@ namespace VisionOptica.Security
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
-                issuer: "sua-api",
-                audience: "seu-app",
+                audience: "visionOptica",
                 claims: claims,
-                expires: DateTime.UtcNow.AddHours(2),
+                expires: DateTime.UtcNow.AddMinutes(30),
                 signingCredentials: creds
             );
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        internal static bool IsTokenExpired()
+        {
+            var token = SecureStorage.Default.GetAsync("auth_token").ToString();
+
+            if (string.IsNullOrWhiteSpace(token))
+                return true;
+
+            var handler = new JwtSecurityTokenHandler();
+
+            if (!handler.CanReadToken(token))
+                return true;
+
+            var jwtToken = handler.ReadJwtToken(token);
+
+            return jwtToken.ValidTo <= DateTime.UtcNow.AddSeconds(30);
         }
     }
 }
