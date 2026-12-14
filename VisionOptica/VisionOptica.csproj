@@ -110,9 +110,6 @@
 	  <Compile Update="Views\HomeView.xaml.cs">
 	    <DependentUpon>HomeView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Views\LoginViews\RecoverView.xaml.cs">
-	    <DependentUpon>RecoverView.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="Views\ServiceOrderViews\SummaryView.xaml.cs">
 	    <DependentUpon>SummaryView.xaml</DependentUpon>
 	  </Compile>
@@ -174,9 +171,6 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\LoginViews\LoadingView.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Views\LoginViews\RecoverView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\ServiceOrderViews\ServiceOrderView.xaml">

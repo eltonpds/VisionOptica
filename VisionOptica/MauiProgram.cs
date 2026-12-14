@@ -18,16 +18,15 @@ using VisionOptica.ViewModel.FrameViewModels;
 using VisionOptica.ViewModel.LensManufacturerViewModels;
 using VisionOptica.ViewModel.LensViewModels;
 using VisionOptica.ViewModel.ServiceOrderViewModels;
-using VisionOptica.Views;
-using VisionOptica.Views.LoginViews;
 using VisionOptica.Views.ClientViews;
 using VisionOptica.Views.DoctorViews;
 using VisionOptica.Views.FrameManufacturerViews;
 using VisionOptica.Views.FrameViews;
 using VisionOptica.Views.LensManufacturerViews;
 using VisionOptica.Views.LensViews;
-using VisionOptica.Views.UserViews;
+using VisionOptica.Views.LoginViews;
 using VisionOptica.Views.ServiceOrderViews;
+using VisionOptica.Views.UserViews;
 
 namespace VisionOptica
 {

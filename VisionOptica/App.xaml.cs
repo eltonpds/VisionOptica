@@ -1,61 +1,74 @@
-﻿using VisionOptica.Security;
+﻿using Microsoft.IdentityModel.Tokens;
+using VisionOptica.Security;
 using VisionOptica.Services.LoginServices;
+using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
-using VisionOptica.Views;
+using VisionOptica.Views.LoginViews;
 
 namespace VisionOptica
 {
     public partial class App : Application
     {
         private readonly ILoginService _loginService;
+        private readonly IUserService _userService;
 
-        public App(ILoginService loginService)
+        public App(ILoginService loginService, IUserService userService)
         {
             InitializeComponent();
 
             _loginService = loginService;
+            _userService = userService;
 
             UserAppTheme = AppTheme.Light;
         }
-        protected override void OnStart()
+
+        protected override async void OnStart()
         {
-            base.OnStart();
+            try
+            {
+                base.OnStart();
 
-            var token = _loginService.GetToken();
-
-            bool isExpired = JWToken.IsTokenExpired();
-
-            if (isExpired)
-                Shell.Current.GoToAsync("login", animate: true);
-            else
-                Shell.Current.GoToAsync("///home", animate: true);
+                await _onAuthenticatAsync();
+            }
+            catch
+            {
+                if (Windows.Count > 0)
+                    Windows[0].Page = new NavigationPage(new LoadingView(_loginService));
+            }
         }
 
-        protected override void OnResume()
+        protected override async void OnResume()
         {
             base.OnResume();
 
-            var token = _loginService.GetToken();
+            await _onAuthenticatAsync();
+        }
 
-            bool isExpired = JWToken.IsTokenExpired();
+        private async Task _onAuthenticatAsync()
+        {
+
+            var token = await _loginService.GetTokenAsync();
+
+            bool isExpired = await JWToken.IsTokenExpiredAsync();
 
             if (isExpired)
-                Shell.Current.GoToAsync("login", animate: true);
+                await Shell.Current.GoToAsync("///login", animate: true);
             else
-                Shell.Current.GoToAsync("///home", animate: true);
+                await Shell.Current.GoToAsync("///home", animate: true);
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var window = new Window(new AppShell(_loginService))
-            {
-                X = -8,
-                Y = 0,
-                Width = 1920,
-                Height = 1080,
-                IsMaximizable = true
-            };
+            var window = new Window(new AppShell(_loginService));
 
+#if WINDOWS
+            window.HandlerChanged += (s, e) =>
+            {
+                if (window.Handler?.PlatformView is Microsoft.UI.Xaml.Window nativeWindow)
+                    if (nativeWindow.AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter)
+                        presenter.Maximize();
+            };
+#endif
             return window;
         }
     }
