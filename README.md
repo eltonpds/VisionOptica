@@ -41,6 +41,8 @@ The application currently targets **Windows**.
 ### Authentication and Users
 - Login screen.
 - User record management.
+- Reset User password
+- JWT Token for Authentication and Expiration Token
 
 ### Customer Management
 - Create, view, search, update, and delete customer records.
@@ -81,6 +83,8 @@ The application currently targets **Windows**.
 | MVVM Community Toolkit | MVVM helpers and source generators |
 | CommunityToolkit.Maui | .NET MAUI extensions |
 | Microsoft.Extensions.DependencyInjection | Dependency injection and service registration |
+| Isopoh.Cryptography.Argon2 | Encrypt User Password |
+| System.IdentityModel.Tokens.Jwt | Generate Token for authenticated User |
 
 ### Main NuGet Packages
 
@@ -88,6 +92,8 @@ The application currently targets **Windows**.
 - `CommunityToolkit.Mvvm` – 8.4.2
 - `sqlite-net-pcl` – 1.9.172
 - `Microsoft.Maui.Controls` – 10.0.0
+- `Isopoh.Cryptography` – 2.0.0
+- `System.IdentityModel.Tokens.Jwt` – 8.25.0
 
 Package versions are based on the project file and may be updated as the project evolves.
 
@@ -103,7 +109,9 @@ The solution is organized into the following main layers:
 | `Views` | XAML screens and their code-behind files |
 | `ViewModel` | Presentation logic, commands, and data binding |
 | `Services` | Data access and application operations |
+| `Security` | Encription and Token operations |
 | `Converters` | Value converters used by the user interface |
+| `Selectors` | Selectors to generate dynamic views accordingly to data |
 
 Services are registered through .NET MAUI dependency injection in `MauiProgram.cs`. Interfaces are used by service implementations and ViewModels to keep responsibilities separated.
 
@@ -118,8 +126,8 @@ Services are registered through .NET MAUI dependency injection in `MauiProgram.c
            | Data Binding / Commands
            v
 +----------------------+
-|      ViewModels      |
-| Presentation Logic   |
+|      ViewModels      | 
+| Presentation Logic   | 
 +----------+-----------+
            |
            | Service Interfaces
@@ -128,8 +136,8 @@ Services are registered through .NET MAUI dependency injection in `MauiProgram.c
 |       Services       |
 | Data Operations      |
 +----------+-----------+
-           |
-           v
+           |  
+           v 
 +----------------------+
 |       SQLite         |
 |    Local Database    |
@@ -143,9 +151,11 @@ The main source-code structure is organized as follows:
 ```text
 VisionOptica/
 ├── Converters/
+├── Selectors/
 ├── Data/
 ├── Model/
 │   └── Enums/
+├── PdfGenerater/
 ├── Platforms/
 │   ├── Android/
 │   ├── iOS/
@@ -153,6 +163,7 @@ VisionOptica/
 │   └── Windows/
 ├── Resources/
 │   └── Styles/
+├── Security/
 ├── Services/
 │   ├── ClientServices/
 │   ├── DoctorServices/
@@ -166,10 +177,13 @@ VisionOptica/
 │   ├── DoctorViewModel/
 │   ├── FrameManufacturerViewModels/
 │   ├── FrameViewModels/
+│   ├── LoginViewModel/
 │   ├── LensManufacturerViewModels/
 │   ├── LensViewModels/
 │   └── ServiceOrderViewModels/
 ├── Views/
+│   ├── LoginViews/
+│   ├── LensViews/
 │   ├── ClientViews/
 │   ├── DoctorViews/
 │   ├── FrameManufacturerViews/
