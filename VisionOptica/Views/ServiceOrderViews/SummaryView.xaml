@@ -6,7 +6,7 @@
              xmlns:vm="clr-namespace:VisionOptica.ViewModel.ServiceOrderViewModels" 
              xmlns:selectors="clr-namespace:VisionOptica.Model.Selectors"
              xmlns:models="clr-namespace:VisionOptica.Model"
-             x:Class="VisionOptica.Views.ServiceOrderViews.SummaryView"
+             x:Class="VisionOptica.Views.CreateServiceOrderViews.SummaryView"
              x:DataType="vm:SummaryViewModel"
              x:Name="SummaryViewModel"
              Shell.NavBarIsVisible="False"

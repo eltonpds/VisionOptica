@@ -1,8 +1,6 @@
-﻿using Microsoft.IdentityModel.Tokens;
-using VisionOptica.Security;
+﻿using VisionOptica.Security;
 using VisionOptica.Services.LoginServices;
 using VisionOptica.Services.UserServices;
-using VisionOptica.ViewModel;
 using VisionOptica.Views.LoginViews;
 
 namespace VisionOptica

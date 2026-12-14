@@ -9,7 +9,7 @@ using VisionOptica.ViewModel.ServiceOrderViewModels;
 
 namespace VisionOptica.Views.ServiceOrderViews;
 
-public partial class ServiceOrderView : ContentPage
+public partial class CreateServiceOrderView : ContentPage
 {
 	private readonly IServiceOrderService _serviceOrderService;
     private readonly IClientService _clientService;
@@ -49,7 +49,7 @@ public partial class ServiceOrderView : ContentPage
         }
     }
 
-    public ServiceOrderView(ServiceOrderViewModel serviceOrderViewModel, IServiceOrderService serviceOrderService, IClientService clientService,
+    public CreateServiceOrderView(ServiceOrderViewModel serviceOrderViewModel, IServiceOrderService serviceOrderService, IClientService clientService,
                                 IDoctorService doctorService, IFrameService frameService, ILensService lensService)
 	{
         BindingContext = serviceOrderViewModel;

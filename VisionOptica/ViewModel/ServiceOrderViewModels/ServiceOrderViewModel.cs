@@ -309,7 +309,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         #region All Commands
         [RelayCommand]
         private async Task UpdateServiceOrder(ServiceOrder serviceOrder) =>
-       await Shell.Current.GoToAsync("updateServiceOrderView", animate: true, new Dictionary<string, object>
+       await Shell.Current.GoToAsync("updateCreateServiceOrderView", animate: true, new Dictionary<string, object>
         {
             {"ServiceOrderObject", serviceOrder }
         });

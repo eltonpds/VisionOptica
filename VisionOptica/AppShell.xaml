@@ -12,7 +12,7 @@
     xmlns:frameView="clr-namespace:VisionOptica.Views.FrameViews"
     xmlns:frameManufacturerView="clr-namespace:VisionOptica.Views.FrameManufacturerViews"
     xmlns:lensManufacturerView="clr-namespace:VisionOptica.Views.LensManufacturerViews"
-    xmlns:serviceOrder="clr-namespace:VisionOptica.Views.ServiceOrderViews"
+    xmlns:serviceOrder="clr-namespace:VisionOptica.Views.CreateServiceOrderViews"
     Title="VisionOptica"
     Shell.ForegroundColor="White">
 
@@ -40,7 +40,7 @@
 
     <FlyoutItem Title="Ordem de Serviço">
         <ShellContent
-        ContentTemplate="{DataTemplate serviceOrder:ServiceOrderView}"
+        ContentTemplate="{DataTemplate serviceOrder:CreateServiceOrderView}"
             Route="serviceOrderView"/>
     </FlyoutItem>
 

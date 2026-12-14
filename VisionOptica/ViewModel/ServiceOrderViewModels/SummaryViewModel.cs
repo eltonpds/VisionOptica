@@ -1,9 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Globalization;
-using System.Reflection;
 using VisionOptica.Model;
 using VisionOptica.Model.Enums;
 using VisionOptica.PdfGenerater;

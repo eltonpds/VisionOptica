@@ -29,18 +29,20 @@
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
+            <RowDefinition Height="100"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="250"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="btnServiceOrderView" Grid.Row="0" Grid.Column="0" Text="Gerar O. S." />
-        <Button x:Name="btnClientView"  Grid.Row="0" Grid.Column="1" Text="Clientes" />
-        <Button x:Name="btnLensView"  Grid.Row="1" Grid.Column="0" Text="Lentes" />
-        <Button x:Name="btnFrameView"  Grid.Row="1" Grid.Column="1" Text="Armações" />
-        <Button x:Name="btnLensManufacturerView"  Grid.Row="2" Grid.Column="0" Text="Marcas de Lentes" />
-        <Button x:Name="btnFrameManufacturerView"  Grid.Row="2" Grid.Column="1" Text="Marcas de Armações" />
-        <Button x:Name="btnDoctorView"  Grid.Row="3" Grid.Column="0" Text="Médicos" />
-        <Button x:Name="btnCrudUser"  Grid.Row="3" Grid.Column="1" Text="Usuário" />
+        <Button x:Name="btnServiceOrderView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Visualizar todas O. S." />
+        <Button x:Name="btnCreateServiceOrderView" Grid.Row="1" Grid.Column="0" Text="Gerar O. S." />
+        <Button x:Name="btnClientView"  Grid.Row="1" Grid.Column="1" Text="Clientes" />
+        <Button x:Name="btnLensView"  Grid.Row="2" Grid.Column="0" Text="Lentes" />
+        <Button x:Name="btnFrameView"  Grid.Row="2" Grid.Column="1" Text="Armações" />
+        <Button x:Name="btnLensManufacturerView"  Grid.Row="3" Grid.Column="0" Text="Marcas de Lentes" />
+        <Button x:Name="btnFrameManufacturerView"  Grid.Row="3" Grid.Column="1" Text="Marcas de Armações" />
+        <Button x:Name="btnDoctorView"  Grid.Row="4" Grid.Column="0" Text="Médicos" />
+        <Button x:Name="btnCrudUser"  Grid.Row="4" Grid.Column="1" Text="Usuário" />
     </Grid>
 </ContentPage>

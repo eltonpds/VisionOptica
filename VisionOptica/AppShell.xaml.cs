@@ -48,7 +48,7 @@ namespace VisionOptica
             Routing.RegisterRoute("createLensView", typeof(CreateLensView));
             Routing.RegisterRoute("updateLensView", typeof(UpdateLensView));
 
-            Routing.RegisterRoute("serviceOrderView", typeof(ServiceOrderView));
+            Routing.RegisterRoute("createServiceOrderView", typeof(CreateServiceOrderView));
             Routing.RegisterRoute("summaryView", typeof(SummaryView));
         }
 
