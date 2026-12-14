@@ -1,9 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
 using VisionOptica.Security;
 using VisionOptica.Services.UserServices;
+using static VisionOptica.ViewModel.LoginViewModel;
 
 namespace VisionOptica.ViewModel
 {
@@ -44,6 +46,7 @@ namespace VisionOptica.ViewModel
                 {
                     foreach (var user in users)
                     {
+                        user.Password = string.Empty;
                         Users.Add(user);
                     }
                 }
@@ -68,7 +71,7 @@ namespace VisionOptica.ViewModel
                         Password = Password
                     };
 
-                    user = await SecurityServiceProvider.CreateSaltAndEncryptPasswordAsync(user);
+                    user.Password = await SecurityServiceProvider.EncryptPassword(user.Password);
 
                     await _userService.InitializeAsync();
                     await _userService.CreateUserAsync(user);
@@ -76,7 +79,7 @@ namespace VisionOptica.ViewModel
                     if (IsFirstUser)
                     {
                         await Shell.Current.DisplayAlertAsync("Sucesso", "Usuário cadastrado! Faça login para continuar.", "OK");
-                        await Shell.Current.GoToAsync("login", animate: true);
+                        await Shell.Current.GoToAsync("///login", animate: true);
                         return;
                     }
 
