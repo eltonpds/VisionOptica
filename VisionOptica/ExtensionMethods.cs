@@ -39,8 +39,12 @@ namespace VisionOptica
 
         public static string TransformNumbersCulture(double number)
         {
-            string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
-            return $"R$ {numberString}";
+            if (double.TryParse(number.ToString(), out double result))
+            {
+                string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
+                return $"R$ {numberString}";
+            }
+            return string.Empty;
         }
         public static int CreateOrderNumber()
         {
