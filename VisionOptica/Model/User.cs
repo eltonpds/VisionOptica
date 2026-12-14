@@ -12,8 +12,6 @@ namespace VisionOptica.Model
         public string? Name { get; set; }
         [MaxLength(50), NotNull]
         public string? Username { get; set; }
-        [MaxLength(64), NotNull]
-        public string Salt { get; set; }
         [MaxLength(256), NotNull]
         public string? Password { get; set; }
     }
