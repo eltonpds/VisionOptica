@@ -6,7 +6,7 @@
              xmlns:vm="clr-namespace:VisionOptica.ViewModel.ServiceOrderViewModels" 
              xmlns:selectors="clr-namespace:VisionOptica.Model.Selectors"
              xmlns:models="clr-namespace:VisionOptica.Model"
-             x:Class="VisionOptica.Views.CreateServiceOrderViews.SummaryView"
+             x:Class="VisionOptica.Views.ServiceOrderViews.SummaryView"
              x:DataType="vm:SummaryViewModel"
              x:Name="SummaryViewModel"
              Shell.NavBarIsVisible="False"
@@ -40,7 +40,7 @@
             <Grid ColumnDefinitions="210, 100, auto" ColumnSpacing="10">
                 <Border Grid.Column="0" 
                     StrokeThickness="2" 
-                    StrokeShape="RoundRectangle 20"     >
+                    StrokeShape="RoundRectangle 20">
                     <Picker Grid.Column="0"
                         WidthRequest="200"
                         ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type vm:SummaryViewModel}}, Path=AvailablePayments}"
@@ -99,7 +99,6 @@
 
                     <StackLayout>
                         <VerticalStackLayout HorizontalOptions="Start"  Spacing="10" Padding="0,20,0,0" x:Name="PaymentStack">
-
                             <Label Text="Formas de Pagamento:"
                                FontFamily="Consolas"
                                FontSize="15" />

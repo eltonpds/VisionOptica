@@ -1,10 +1,12 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Maui.Core.Extensions;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using VisionOptica.Model;
+using VisionOptica.Model.Enums;
 using VisionOptica.Security;
 using VisionOptica.Services.ClientServices;
 using VisionOptica.Services.DoctorServices;
@@ -22,10 +24,12 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private readonly IFrameService _frameService;
         private readonly ILensService _lensService;
 
+        public ObservableCollection<MonthOption> MonthOptions { get; set; } = new();
         public ObservableCollection<Client> ClientsList { get; set; } = new();
         public ObservableCollection<Doctor> DoctorsList { get; set; } = new();
         public ObservableCollection<VisionOptica.Model.Frame> FramesList { get; set; } = new();
         public ObservableCollection<Lens> LensesList { get; set; } = new();
+        public ObservableCollection<ServiceOrder> ServiceOrderList { get; set; } = new();
         public ObservableCollection<ServiceOrderItens> ServiceOrderItensCollection { get; set; } = new();
 
         private ServiceOrder _serviceOrderObject { get; set; }
@@ -33,6 +37,29 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private Doctor _selectedDoctor { get; set; }
         private VisionOptica.Model.Frame _selectedFrame { get; set; }
         private Lens _selectedLens { get; set; }
+        
+        public ObservableCollection<string> Years { get; set; } = new ObservableCollection<string> { "Todos" };
+
+
+        //public ObservableCollection<ServiceOrderDTO> ServiceOrderDTOs { get; set; } = new();
+
+        //public void LoadTable(List<ServiceOrder> orders)
+        //{
+        //    var lines = orders.SelectMany(os => os.ServiceOrderItens.Select(item => new ServiceOrderDTO
+        //    {
+        //        OrderNumber = os.OrderNumber,
+        //        ClienteName = os.ClientName,
+        //        FrameName = item.FrameName,
+        //        FramePrice = (item.FramePrice is null ? 0 : (double)item.FramePrice),
+        //        LensName = item.LensName,
+        //        LensPrice = (item.LensPrice is null ? 0 : (double)item.LensPrice),
+        //        TotalPrice = os.TotalPrice,
+        //        EmissionDate = os.EmissionDate,
+        //        UserName = os.Username
+        //    }));
+
+        //    ServiceOrderDTOs = new ObservableCollection<ServiceOrderDTO>(lines);
+        //}
 
         #region SelectedProperties
         public Client SelectedClient
@@ -179,25 +206,39 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             _lensService = lensService;
 
             ServiceOrderItensCollection = new ObservableCollection<ServiceOrderItens>();
-
             ServiceOrderItensCollection.CollectionChanged += OnChangingServiceOrderItens;
+
+            MonthOptions = EnumExtensions.GetMonthOptions();
         }
 
         [RelayCommand]
-        private async Task GetServiceOrders()
+        private async Task GetServiceOrdersAndClients()
         {
-            ServiceOrderItensCollection.Clear();
+            ServiceOrderList.Clear();
 
             try
             {
                 await _serviceOrderService.InitializeAsync();
+                await GetClientsAsync();
                 var serviceOrders = await _serviceOrderService.GetServiceOrdersAsync();
 
                 if (serviceOrders.Any())
                 {
-                    foreach (var serviceOrder in serviceOrders)
+                    var reorderedList = serviceOrders.OrderByDescending(o => o.EmissionDate);
+
+                    var years = serviceOrders.Select(s => s.EmissionDate.Year).Distinct().ToObservableCollection();
+
+                    foreach (var year in years)
                     {
-                        //ServiceOrderItens.Add(serviceOrder);
+                        Years.Add(year.ToString()); 
+                    }
+
+                    foreach (var serviceOrder in reorderedList)
+                    {
+                        serviceOrder.DoctorName = ExtensionMethods.ReduceFullNameToOnlyTwoWords(serviceOrder.DoctorName);
+                        serviceOrder.EmissionDateString = serviceOrder.EmissionDate.ToShortDateString();
+
+                        ServiceOrderList.Add(serviceOrder);
                     }
                 }
             }
@@ -207,7 +248,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private async Task GetClients()
+        private async Task GetClientsAsync()
         {
             ClientsList.Clear();
 
@@ -230,7 +271,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private async Task GetDoctors()
+        private async Task GetDoctorsAsync()
         {
             DoctorsList.Clear();
 
@@ -253,7 +294,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private async Task GetFrames()
+        private async Task GetFramesAsync()
         {
             FramesList.Clear();
 
@@ -277,7 +318,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private async Task GetLens()
+        private async Task GetLensAsync()
         {
             LensesList.Clear();
 
@@ -400,10 +441,10 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [RelayCommand]
         private async Task GetClientsDoctorsFramesAndLenses()
         {
-            await GetClients();
-            await GetDoctors();
-            await GetFrames();
-            await GetLens();
+            await GetClientsAsync();
+            await GetDoctorsAsync();
+            await GetFramesAsync();
+            await GetLensAsync();
         }
         #endregion
     }

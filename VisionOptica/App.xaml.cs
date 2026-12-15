@@ -51,8 +51,6 @@ namespace VisionOptica
 
             if (isExpired)
                 await Shell.Current.GoToAsync("///login", animate: true);
-            else
-                await Shell.Current.GoToAsync("///home", animate: true);
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

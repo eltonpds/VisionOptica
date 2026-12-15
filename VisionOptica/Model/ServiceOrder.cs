@@ -17,6 +17,7 @@ namespace VisionOptica.Model
 
         public string? Observation { get; set; }
         public DateTime EmissionDate { get; set; }
+        public string EmissionDateString { get; set; }
 
         public PaymentMethodEnum PaymentMethod { get; set; }
         public double PaymentPrice { get; set; }
@@ -25,5 +26,7 @@ namespace VisionOptica.Model
 
         public string Username { get; set; }
         public List<ServiceOrderItens> ServiceOrderItens = new List<ServiceOrderItens>();
+
+        public bool IsExcluded { get; set; } = false;
     }
 }

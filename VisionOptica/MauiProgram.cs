@@ -98,6 +98,7 @@ namespace VisionOptica
             builder.Services.AddTransient<CreateFrameView>();
             builder.Services.AddTransient<UpdateFrameView>();
 
+            builder.Services.AddTransient<ServiceOrderView>();
             builder.Services.AddTransient<CreateServiceOrderView>();
 
             builder

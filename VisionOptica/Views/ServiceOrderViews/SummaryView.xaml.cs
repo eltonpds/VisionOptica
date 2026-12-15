@@ -7,7 +7,7 @@ using VisionOptica.Model.Enums;
 using VisionOptica.Services.ServiceOrderServices;
 using VisionOptica.ViewModel.ServiceOrderViewModels;
 
-namespace VisionOptica.Views.CreateServiceOrderViews;
+namespace VisionOptica.Views.ServiceOrderViews;
 
 [QueryProperty(nameof(ServiceOrder), "ServiceOrderSummary")]
 public partial class SummaryView : ContentPage, INotifyPropertyChanged

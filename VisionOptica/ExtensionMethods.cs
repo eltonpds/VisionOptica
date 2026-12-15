@@ -48,7 +48,7 @@ namespace VisionOptica
         }
         public static int CreateOrderNumber()
         {
-            return Random.Shared.Next(1001, 9999);
+            return Random.Shared.Next(0000, 9999);
         }
     }
 }
