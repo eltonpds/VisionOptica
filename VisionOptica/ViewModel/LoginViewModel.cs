@@ -60,7 +60,7 @@ namespace VisionOptica.ViewModel
                 {
                     await _loginService.InitializeAsync();
 
-                    bool userExists = await _loginService.LoginAsync(Username, Password);
+                    bool userExists = await _loginService.LoginAsync(Username.Trim(), Password.Trim());
 
                     if (userExists is false)
                     {
@@ -94,7 +94,7 @@ namespace VisionOptica.ViewModel
         {
             if (!string.IsNullOrEmpty(Name) && !string.IsNullOrEmpty(Username))
             {
-                User user = await _userService.GetUserByNameAndUsernameAsync(Name, Username);
+                User user = await _userService.GetUserByNameAndUsernameAsync(Name.Trim(), Username.Trim());
 
                 if (user is not null)
                 {

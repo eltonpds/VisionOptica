@@ -21,10 +21,13 @@ namespace VisionOptica.ViewModel
         [RelayCommand]
         private async Task UpdateUser()
         {
-            if (!string.IsNullOrEmpty(User.Name))
+            if (!string.IsNullOrEmpty(User.Name) && !string.IsNullOrEmpty(User.Username) && !string.IsNullOrEmpty(User.Password))
             {
+                User.Username = User.Username.Trim();
+                User.Password = await Security.SecurityServiceProvider.EncryptPassword(User.Password.Trim());
+
                 await _userService.InitializeAsync();
-                await _userService.UpdateUserAsync(_user);
+                await _userService.UpdateUserAsync(User);
 
                 await Shell.Current.GoToAsync("..", animate: true);
             }

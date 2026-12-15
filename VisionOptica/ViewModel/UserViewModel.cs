@@ -67,8 +67,8 @@ namespace VisionOptica.ViewModel
                     User user = new()
                     {
                         Name = Name,
-                        Username = Username,
-                        Password = Password
+                        Username = Username.Trim(),
+                        Password = Password.Trim()
                     };
 
                     user.Password = await SecurityServiceProvider.EncryptPassword(user.Password);
