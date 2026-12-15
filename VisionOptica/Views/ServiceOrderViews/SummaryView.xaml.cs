@@ -370,8 +370,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
         return deletePaymentMethodButton;
     }
-
-    private async void OnGoBackButtonClicked(object sender, EventArgs args)
+private async void OnGoBackButtonClicked(object sender, EventArgs args)
     {
         _resetAllPaymentEntries();
 

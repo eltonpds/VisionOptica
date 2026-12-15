@@ -58,7 +58,7 @@ namespace VisionOptica.PdfGenerater
                         .AlignCenter();
                 });
 
-                column.Item().Column(row =>
+                column.Item().PaddingBottom(5).Column(row =>
                 {
                     row.Item().Text(text =>
                     {
@@ -86,20 +86,20 @@ namespace VisionOptica.PdfGenerater
                     });
 
                     
-                    table1.Cell().Element(CellStyle).Padding(5).Text($"Cliente: {ServiceOrder.ClientName}");
+                    table1.Cell().Element(CellStyle).Padding(5).Text($"CLIENTE: {ServiceOrder.ClientName}");
 
-                    table1.Cell().Element(CellStyle).Padding(5).Text($"Telefone: {ServiceOrder.ClientTelefone}");
+                    table1.Cell().Element(CellStyle).Padding(5).Text($"TELEFONE: {ServiceOrder.ClientTelefone}");
 
-                    table1.Cell().Element(CellStyle).Padding(5).Text($"Médico: {ServiceOrder.DoctorName}");
+                    table1.Cell().Element(CellStyle).Padding(5).Text($"MÉDICO: {ServiceOrder.DoctorName}");
 
-                    table1.Cell().Element(CellStyle).Padding(5).Text("Vendedor(a): Débora Santos");
+                    table1.Cell().Element(CellStyle).Padding(5).Text("VENDEDOR(A): Débora Santos");
 
                     foreach (var item in ServiceOrder.ServiceOrderItens)
                     {
                         if (item.FrameName is not null)
-                            table1.Cell().Element(CellStyle).Padding(10).Text($"Armação: {item.FrameName}");
+                            table1.Cell().Element(CellStyle).Padding(10).Text($"ARMAÇÃO: {item.FrameName}");
                         if (item.LensName is not null)
-                            table1.Cell().Element(CellStyle).Padding(10).Text($"Lentes: {item.LensName}");
+                            table1.Cell().Element(CellStyle).Padding(10).Text($"LENTES: {item.LensName}");
                     }
 
                     static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
@@ -203,7 +203,7 @@ namespace VisionOptica.PdfGenerater
                         header.Cell().Element(CellStyle).Padding(5).Text($"ASSINATURA: ");
 
                         header.Cell().Element(CellStyle).Padding(5).Text($"VISION ÓTICA: (81) 9 8469-0425");
-                        header.Cell().Element(CellStyle).Padding(5).Text($"EMISSÃO: {DateTime.Now:dd/MM/yyyy}");
+                        header.Cell().Element(CellStyle).Padding(5).Text($"EMISSÃO: {ServiceOrder.EmissionDate.ToShortDateString()}");
                         header.Cell().Element(CellStyle).Padding(5).Text($"MÉDICO: {ServiceOrder.DoctorName}");
 
                         foreach (var item in ServiceOrder.ServiceOrderItens)

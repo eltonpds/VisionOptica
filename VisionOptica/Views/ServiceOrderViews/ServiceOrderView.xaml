@@ -104,7 +104,7 @@
                             </VerticalStackLayout>
                             <Button
                             x:Name="NewServiceOrder"
-                            Text="Novo Médico"
+                            Text="Gerar Nova O.S."
                             BackgroundColor="Green"
                             HeightRequest="35"
                             FontAttributes="Bold"

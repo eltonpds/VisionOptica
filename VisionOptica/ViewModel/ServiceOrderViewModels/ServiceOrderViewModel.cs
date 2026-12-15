@@ -40,27 +40,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         
         public ObservableCollection<string> Years { get; set; } = new ObservableCollection<string> { "Todos" };
 
-
-        //public ObservableCollection<ServiceOrderDTO> ServiceOrderDTOs { get; set; } = new();
-
-        //public void LoadTable(List<ServiceOrder> orders)
-        //{
-        //    var lines = orders.SelectMany(os => os.ServiceOrderItens.Select(item => new ServiceOrderDTO
-        //    {
-        //        OrderNumber = os.OrderNumber,
-        //        ClienteName = os.ClientName,
-        //        FrameName = item.FrameName,
-        //        FramePrice = (item.FramePrice is null ? 0 : (double)item.FramePrice),
-        //        LensName = item.LensName,
-        //        LensPrice = (item.LensPrice is null ? 0 : (double)item.LensPrice),
-        //        TotalPrice = os.TotalPrice,
-        //        EmissionDate = os.EmissionDate,
-        //        UserName = os.Username
-        //    }));
-
-        //    ServiceOrderDTOs = new ObservableCollection<ServiceOrderDTO>(lines);
-        //}
-
         #region SelectedProperties
         public Client SelectedClient
         {
@@ -350,7 +329,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         #region All Commands
         [RelayCommand]
         private async Task UpdateServiceOrder(ServiceOrder serviceOrder) =>
-       await Shell.Current.GoToAsync("updateCreateServiceOrderView", animate: true, new Dictionary<string, object>
+       await Shell.Current.GoToAsync("updateServiceOrderView", animate: true, new Dictionary<string, object>
         {
             {"ServiceOrderObject", serviceOrder }
         });
@@ -405,8 +384,9 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 double lensePrice = serviceOrderItens.LensPrice is null ? 0 : (double)serviceOrderItens.LensPrice;
 
                 serviceOrder.TotalPrice += (framePrice + lensePrice);
-                serviceOrder.ServiceOrderItens.Add(serviceOrderItens);
+                ServiceOrderItensCollection.Add(serviceOrderItens);
 
+                serviceOrder.ServiceOrderItens = ServiceOrderItensCollection.ToList();
                 _serviceOrderObject = serviceOrder;
 
                 NotifyViewAction?.Invoke();

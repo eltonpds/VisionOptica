@@ -10,8 +10,7 @@
              x:DataType="vm:SummaryViewModel"
              x:Name="SummaryViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
-
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">    
     <ContentPage.Resources>
         <DataTemplate x:Key="FixedTemplate" x:DataType="models:PaymentMethodItem">
             <Grid ColumnDefinitions="*, 150" ColumnSpacing="5">
@@ -117,30 +116,51 @@
                          HorizontalOptions="Fill"
                          Margin="0,20,0,0"/>
 
-                        <HorizontalStackLayout HorizontalOptions="End" Margin="30,20,0,0">
-                            <VerticalStackLayout VerticalOptions="End">
-                                <ImageButton Source="refresh_icon.png"
-                                         x:Name="RefreshTotalPriceButton"
-                                         HeightRequest="32"
-                                         WidthRequest="32"
-                                         Clicked="OnRefreshTotalPriceToPayClicked" />
-                            </VerticalStackLayout>
-                            <VerticalStackLayout>
-                                <Label Text="Valor Total"
-                                   FontFamily="Consolas"
-                                   Padding="5"/>
+                        <Grid ColumnDefinitions="Auto, Auto" RowDefinitions="Auto" Margin="20">
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                                <Label 
+                                     Text="Selecione uma Data"
+                                     VerticalOptions="Center" 
+                                     HorizontalOptions="Start"
+                                     Padding="0,0,5,0"
+                                     FontSize="15"/>
 
-                                <Border StrokeThickness="2"
-                                    StrokeShape="RoundRectangle 20,20,20,20">
-                                    <Entry x:Name="TotalPriceToPayEntry"
+                                <Border 
+                                     StrokeThickness="2" 
+                                     StrokeShape="RoundRectangle 20,20,20,20" 
+                                     WidthRequest="240"
+                                     Margin="0,0,5,0">
+                                    <DatePicker x:Name="ServiceOrderDatePicker"  Date="{Binding SelectedDate, Mode=TwoWay}"
+                                        MinimumDate="{Binding MinDate}"
+                                        MaximumDate="{Binding MaxDate}"
+                                        Format="d" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2">
+                                <VerticalStackLayout>
+                                    <ImageButton Source="refresh_icon.png"
+                                    x:Name="RefreshTotalPriceButton"
+                                    HeightRequest="32"
+                                    WidthRequest="32"
+                                    Clicked="OnRefreshTotalPriceToPayClicked" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout>
+                                    <Label Text="Valor Total"
+                                       FontFamily="Consolas"
+                                       Padding="5"/>
+
+                                    <Border StrokeThickness="2"
+                                            StrokeShape="RoundRectangle 20,20,20,20">
+                                        <Entry x:Name="TotalPriceToPayEntry"
                                        IsReadOnly="True"
                                        BackgroundColor="LightGrey"
                                        WidthRequest="100"
                                        FontSize="15"
                                        Text="{Binding TotalPriceToPayString}"/>
-                                </Border>
+                                    </Border>
+                                </VerticalStackLayout>
                             </VerticalStackLayout>
-                        </HorizontalStackLayout>
+                        </Grid>
 
                         <BoxView BackgroundColor="LightGrey" 
                              HeightRequest="2" 

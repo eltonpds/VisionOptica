@@ -25,12 +25,23 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         public List<PaymentOption> AvailablePayments { get; set; } = new();
         public ObservableCollection<PaymentMethodItem> PaymentMethods { get; } = new();
 
+        [ObservableProperty]
+        private DateTime? _selectedDate;
+
+        [ObservableProperty]
+        private DateTime? _minDate = new DateTime(2020, 1, 1);
+
+        [ObservableProperty]
+        private DateTime? _maxDate = DateTime.Now;
+
+        [RelayCommand]
+        void ClearDate() => SelectedDate = null;
+
         public SummaryViewModel(IServiceOrderService serviceOrderService)
         {
             _serviceOrderService = serviceOrderService;
             GeneratePaymentOptionsList();
 
-            // 1º item fixo já conectado ao recálculo automático
             PaymentMethods.Add(new PaymentMethodItem
             {
                 CanRemove = false,
@@ -75,6 +86,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                         Value = item.Value
                     };
 
+                    ServiceOrder.EmissionDate = (SelectedDate is null ? DateTime.Now : SelectedDate.Value);
                     ServiceOrder.PaymentOptions.Add(paymentMethod);
                     ServiceOrder.PaymentPrice = item.Value;
                 }

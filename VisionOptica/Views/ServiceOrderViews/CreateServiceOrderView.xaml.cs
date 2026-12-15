@@ -182,12 +182,12 @@ public partial class CreateServiceOrderView : ContentPage
                 {
                     serviceOrderItens.Clear();
                     viewModel.ButtonIsEnabled = false;
-                    await Shell.Current.GoToAsync("//home", animate: true);
+                    await Shell.Current.GoToAsync("..", animate: true);
                 }
             }
             else
             {
-                await Shell.Current.GoToAsync("//home", animate: true);
+                await Shell.Current.GoToAsync("..", animate: true);
             }
         }
     }
@@ -234,15 +234,15 @@ public partial class CreateServiceOrderView : ContentPage
     private async void _emptyAllEntriesAsync(ServiceOrderViewModel viewModel)
     {
         viewModel.FrameName = string.Empty;
-        viewModel.FramePrice = 0;
         viewModel.LensName = string.Empty;
-        viewModel.LensPrice = 0;
 
         var allEntries = ServiceOrderStack.GetVisualTreeDescendants().OfType<Entry>();
 
         foreach (var item in allEntries)
         {
-            if (item.FindByName(ClientTelefonEntry.ToString()) is false)
+            var entry = item.FindByName(ClientTelefonEntry.ToString());
+
+            if (entry is null)
                 item.Text = string.Empty;
         }
     }
