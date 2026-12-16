@@ -8,6 +8,7 @@
             x:DataType="vm:ServiceOrderViewModel"
              x:Name="ServiceOrderViewModel"
              Shell.NavBarIsVisible="False"
+             Title="ServiceOrderView"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
     <ContentPage.Behaviors>
         <toolkit:EventToCommandBehavior EventName="Appearing"
@@ -26,9 +27,9 @@
                     Padding="10,10,0,15"
                     FontSize="30"
                     FontAttributes="Bold"/>
-                    <StackLayout Padding="10,0,0,0">
-                        <HorizontalStackLayout>
-                            <VerticalStackLayout Padding="0,0,5,5">
+                    <StackLayout Padding="10,15,0,0">
+                        <HorizontalStackLayout Margin="0,0,0,5">
+                            <VerticalStackLayout Padding="0,0,5,0">
                                 <Label 
                                     Text="Filtrar por Cliente"
                                     VerticalOptions="Center" 
@@ -106,7 +107,7 @@
                             x:Name="NewServiceOrder"
                             Text="Gerar Nova O.S."
                             BackgroundColor="Green"
-                            HeightRequest="35"
+                            HeightRequest="20"
                             FontAttributes="Bold"
                             Margin="10,25,0,0"
                             Clicked="NewServiceOrderButton_Clicked" />
@@ -141,36 +142,35 @@
                                         <Label Grid.Column="4" Text="{Binding EmissionDateString}" VerticalOptions="Center" />
                                         <Label Grid.Column="5" Text="{Binding Username}" VerticalOptions="Center" />
                                         <ImageButton Grid.Column="6"
-                                             Source="pdf_icon.png"
-                                             SemanticProperties.Description="Visualizar O.S."
-                                             HorizontalOptions="Center"
-                                             VerticalOptions="Center"
-                                             WidthRequest="24"
-                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiceOrderViewModel}}, Path=VizualiseServiceOrderCommand}"
-                                             CommandParameter="{Binding .}" />
+                                            Source="pdf_icon.png"
+                                            SemanticProperties.Description="Visualizar O.S."
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            WidthRequest="24"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiceOrderViewModel}}, Path=VizualiseServiceOrderCommand}"
+                                            CommandParameter="{Binding .}" />
                                         <ImageButton Grid.Column="7"
-                                             Source="delete_icon.png"
-                                             SemanticProperties.Description="Visualizar O.S."
-                                             HorizontalOptions="Center"
-                                             VerticalOptions="Center"
-                                             WidthRequest="24"
-                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiceOrderViewModel}}, Path=DeletServiceOrderCommand}"
-                                             CommandParameter="{Binding .}" />
+                                            Source="delete_icon.png"
+                                            SemanticProperties.Description="Visualizar O.S."
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            WidthRequest="24"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiceOrderViewModel}}, Path=DeletServiceOrderCommand}"
+                                            CommandParameter="{Binding .}" />
                                     </Grid>
                                 </VerticalStackLayout>
                             </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-
                 <HorizontalStackLayout Grid.Row="2" Margin="10,5,0,5" HorizontalOptions="Start">
-                    <Button Text="Voltar" 
-                        WidthRequest="150" 
-                        HeightRequest="35"
-                        FontAttributes="Bold"
-                        HorizontalOptions="Start" 
-                        BackgroundColor="Grey"
-                        Clicked="OnGoBackButtonClicked"/>
+                <Button Text="Voltar" 
+                    WidthRequest="150" 
+                    HeightRequest="35"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Start" 
+                    BackgroundColor="Grey"
+                    Clicked="OnGoBackButtonClicked"/>
                 </HorizontalStackLayout>
             </Grid>
         </Border>
