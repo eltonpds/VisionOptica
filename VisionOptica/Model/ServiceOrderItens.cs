@@ -37,5 +37,6 @@ namespace VisionOptica.Model
         public double FarRightEyeNonPapilarDistance { get; set; }
         public double FarRightEyeHeight { get; set; }
         public string? FarRightEyeNotes { get; set; }
+        public int ServiceOrderId { get; set; }
     }
 }
