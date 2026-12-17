@@ -8,13 +8,26 @@ namespace VisionOptica
     {
         public static string ReduceFullNameToOnlyTwoWords(string name)
         {
-            string[] arrayOfNames = name.Split(separator: " ", options: StringSplitOptions.TrimEntries);
+            if (string.IsNullOrWhiteSpace(name))
+                return string.Empty;
 
-            if (arrayOfNames.Length >= 3)
-                return string.Concat(arrayOfNames[0], " ", arrayOfNames[arrayOfNames.Length - 1]);
+            var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-            else
-                return name;
+            if (parts.Length <= 2)
+                return string.Join(" ", parts);
+
+            var result = new List<string>();
+
+            result.Add(parts[0]);
+
+            for (int i = 1; i < parts.Length - 1; i++)
+            {
+                result.Add($"{char.ToUpper(parts[i][0])}.");
+            }
+
+            result.Add(parts[^1]);
+
+            return string.Join(" ", result);
         }
 
         public static List<T> ReduceEveryNameToTwoWords<T>(List<T> listOfObject) where T: IModificated
