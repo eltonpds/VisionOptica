@@ -96,9 +96,11 @@ namespace VisionOptica.PdfGenerater
 
                     foreach (var item in ServiceOrder.ServiceOrderItens)
                     {
-                        if (item.FrameName is not null)
+                        if (item.FrameName is not null && item.LensName is not null)
+                            table1.Cell().Element(CellStyle).Padding(10).Text($"ARMAÇÃO: {item.FrameName} LENTES: {item.LensName}");
+                        else if (item.FrameName is not null)
                             table1.Cell().Element(CellStyle).Padding(10).Text($"ARMAÇÃO: {item.FrameName}");
-                        if (item.LensName is not null)
+                        else
                             table1.Cell().Element(CellStyle).Padding(10).Text($"LENTES: {item.LensName}");
                     }
 
@@ -108,43 +110,44 @@ namespace VisionOptica.PdfGenerater
                     }
                 });
 
-                if (ServiceOrder.ServiceOrderItens.Where(x => x.LensName is not null).Count() > 0)
+                
+                column.Item().Table(table2 =>
                 {
-                    column.Item().Table(table2 =>
+                    table2.ColumnsDefinition(columns =>
                     {
-                        table2.ColumnsDefinition(columns =>
+                        columns.RelativeColumn(10);
+                        columns.RelativeColumn(6);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(8);
+                        columns.RelativeColumn(14);
+                    });
+
+                    foreach (var item in ServiceOrder.ServiceOrderItens)
+                    {
+                        if (item.LensName is not null)
                         {
-                            columns.RelativeColumn(10);
-                            columns.RelativeColumn(6);
-                            columns.RelativeColumn(8);
-                            columns.RelativeColumn(8);
-                            columns.RelativeColumn(8);
-                            columns.RelativeColumn(8);
-                            columns.RelativeColumn(8);
-                            columns.RelativeColumn(14);
-                        });
-
-                        table2.Header(header =>
-                        {
-                            header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
-                            header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
-
-                            header.Cell().Element(CellStyle).Padding(5).Text("ESF");
-                            header.Cell().Element(CellStyle).Padding(5).Text("CIL");
-                            header.Cell().Element(CellStyle).Padding(5).Text("EIXO");
-                            header.Cell().Element(CellStyle).Padding(5).Text("DNP");
-                            header.Cell().Element(CellStyle).Padding(5).Text("Altura");
-                            header.Cell().Element(CellStyle).Padding(5).Text("OBS");
-
-
-                            static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
+                            table2.Header(header =>
                             {
-                                return container.DefaultTextStyle(x => x.SemiBold()).Border(1).BorderColor(QuestPDF.Helpers.Colors.Black);
-                            }
-                        });
+                                header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
+                                header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
 
-                        foreach (var item in ServiceOrder.ServiceOrderItens)
-                        {
+                                header.Cell().Element(CellStyle).Padding(5).Text("ESF");
+                                header.Cell().Element(CellStyle).Padding(5).Text("CIL");
+                                header.Cell().Element(CellStyle).Padding(5).Text("EIXO");
+                                header.Cell().Element(CellStyle).Padding(5).Text("DNP");
+                                header.Cell().Element(CellStyle).Padding(5).Text("Altura");
+                                header.Cell().Element(CellStyle).Padding(5).Text("OBS");
+
+
+                                static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
+                                {
+                                    return container.DefaultTextStyle(x => x.SemiBold()).Border(1).BorderColor(QuestPDF.Helpers.Colors.Black);
+                                }
+                            });
+
                             table2.Cell().Element(CellStyle).Text("LONGE");
                             table2.Cell().Element(CellStyle).Text("OD");
                             table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeSphere}");
@@ -186,12 +189,13 @@ namespace VisionOptica.PdfGenerater
                                 return container.Border(1).BorderColor(QuestPDF.Helpers.Colors.Black).Padding(5);
                             }
                         }
-                    });
-                }
+                    };
+                });
 
                 column.Item().Table(table3 =>
                 {
                     var deliveryDate = _getHighestDelivaryDayFromList(ServiceOrder.ServiceOrderItens);
+                    string totalPriceDiscountPriceDelivaryDateString = _createTotalPriceDiscountPriceDelivaryDateString(ServiceOrder.TotalPrice, ServiceOrder.DiscountPrice, deliveryDate);
 
                     table3.ColumnsDefinition(columns =>
                     {
@@ -208,13 +212,15 @@ namespace VisionOptica.PdfGenerater
 
                         foreach (var item in ServiceOrder.ServiceOrderItens)
                         {
-                            if (item.FrameName is not null)
+                            if (item.FrameName is not null && item.LensName is not null)
+                                header.Cell().Element(CellStyle).Padding(5).Text($"ARMAÇÃO: {item.FrameName} (R$ {item.FramePrice}) LENTE: {item.LensName} (R$ {item.LensPrice})");
+                            else if (item.FrameName is not null)
                                 header.Cell().Element(CellStyle).Padding(5).Text($"ARMAÇÃO: {item.FrameName} (R$ {item.FramePrice})");
-                            if (item.LensName is not null)
+                            else 
                                 header.Cell().Element(CellStyle).Padding(5).Text($"LENTE: {item.LensName} (R$ {item.LensPrice})");
                         }
 
-                        header.Cell().Element(CellStyle).Padding(5).Text($"TOTAL: R$ {ServiceOrder.TotalPrice} ENTREGA: {deliveryDate}");
+                        header.Cell().Element(CellStyle).Padding(5).Text(totalPriceDiscountPriceDelivaryDateString);
                         header.Cell().Element(CellStyle).Padding(5).Text($"ENDEREÇO: {ServiceOrder.ClientAddress}");
                         header.Cell().Element(CellStyle).Padding(5).Text("FORMA PAGAMENTO:");
 
@@ -232,6 +238,17 @@ namespace VisionOptica.PdfGenerater
                     });
                 });
             });
+        }
+
+        private string _createTotalPriceDiscountPriceDelivaryDateString(double totalPrice, double discountPrice, string deliveryDate)
+        {
+            string totalPriceString = $"VALOR TOTAL: R$ {totalPrice}";
+
+            string discountString = (discountPrice is 0.0 ? string.Empty : $"VALOR DESCONTO: R$ {discountPrice}");
+
+            string deliveryDateString = $"ENTREGA: {deliveryDate}";
+
+            return string.Concat(totalPriceString, " ", discountString, " ", deliveryDateString);
         }
 
         private string _getHighestDelivaryDayFromList(List<ServiceOrderItens> serviceOrderItens)
