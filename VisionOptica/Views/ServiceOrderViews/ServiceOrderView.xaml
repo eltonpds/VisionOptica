@@ -31,6 +31,40 @@
                         <HorizontalStackLayout Margin="0,0,0,5">
                             <VerticalStackLayout Padding="0,0,5,0">
                                 <Label 
+                                    Text="Filtrar por O.S."
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start"
+                                    FontSize="15"/>
+
+                                <Border 
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 20,20,20,20" 
+                                    WidthRequest="180">
+                                    <SearchBar x:Name="FilterSearchBarServiceOrder"
+                                        Placeholder="5530"
+                                        TextChanged="OnSearchBarTextServiceOrderChanged" />
+                                </Border>
+
+                                <Border x:Name="DropdownBorderServiceOrder"
+                                    StrokeThickness="2" 
+                                    StrokeShape="RoundRectangle 20,20,20,20" 
+                                    WidthRequest="150"
+                                    IsVisible="False">
+                                    <CollectionView x:Name="ServiceOrderLists"
+                                        SelectionMode="Single"
+                                        SelectionChanged="OnSelectionServiceOrderChanged"
+                                        IsVisible="False"
+                                        BackgroundColor="LightGrey">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate x:DataType="model:ServiceOrder">
+                                                <Label Text="{Binding OrderNumber}" Padding="10" FontSize="16" />
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Padding="0,0,5,0">
+                                <Label 
                                     Text="Filtrar por Cliente"
                                     VerticalOptions="Center" 
                                     HorizontalOptions="Start"
@@ -74,7 +108,7 @@
                                 <Border 
                                     StrokeThickness="2" 
                                     StrokeShape="RoundRectangle 20,20,20,20" 
-                                    WidthRequest="240"
+                                    WidthRequest="150"
                                     Margin="0,0,5,0">
                                     <Picker x:Name="YearList" 
                                         ItemsSource="{Binding Years}"
@@ -93,7 +127,7 @@
                                 <Border 
                                     StrokeThickness="2" 
                                     StrokeShape="RoundRectangle 20,20,20,20" 
-                                    WidthRequest="240"
+                                    WidthRequest="150"
                                     Margin="0,0,5,0">
                                     <Picker x:Name="MonthList" 
                                         ItemsSource="{Binding MonthOptions}"
@@ -136,8 +170,8 @@
                                 <VerticalStackLayout>
                                     <Grid ColumnDefinitions="100, 160, 150, 140, 110, 120, 50, 50">
                                         <Label Grid.Column="0" Text="{Binding OrderNumber}" VerticalOptions="Center" />
-                                        <Label Grid.Column="1" Text="{Binding ClientName}" VerticalOptions="Center" />
-                                        <Label Grid.Column="2" Text="{Binding DoctorName}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding ReducedClientName}" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" Text="{Binding ReducedDoctorName}" VerticalOptions="Center" />
                                         <Label Grid.Column="3" Text="{Binding TotalPrice, StringFormat='R$ {0:F2}'}" VerticalOptions="Center" />
                                         <Label Grid.Column="4" Text="{Binding EmissionDateString}" VerticalOptions="Center" />
                                         <Label Grid.Column="5" Text="{Binding Username}" VerticalOptions="Center" />
@@ -155,7 +189,7 @@
                                             HorizontalOptions="Center"
                                             VerticalOptions="Center"
                                             WidthRequest="24"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiceOrderViewModel}}, Path=DeletServiceOrderCommand}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiceOrderViewModel}}, Path=LogicallyDeleteServiceOrderCommand}"
                                             CommandParameter="{Binding .}" />
                                     </Grid>
                                 </VerticalStackLayout>

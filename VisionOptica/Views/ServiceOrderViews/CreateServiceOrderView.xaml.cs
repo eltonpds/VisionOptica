@@ -81,6 +81,7 @@ public partial class CreateServiceOrderView : ContentPage
         if (clients.Count() == 0 || string.IsNullOrEmpty(filteredText))
         {
             ClientsList.IsVisible = false;
+            DropdownBorderClient.IsVisible = false;
         }
         else
         {
@@ -130,6 +131,7 @@ public partial class CreateServiceOrderView : ContentPage
         if (doctors.Count() == 0 || string.IsNullOrEmpty(filteredText))
         {
             DoctorsList.IsVisible = false;
+            DropdownBorderDoctor.IsVisible = false;
         }
         else
         {
@@ -182,14 +184,20 @@ public partial class CreateServiceOrderView : ContentPage
                 {
                     serviceOrderItens.Clear();
                     viewModel.ButtonIsEnabled = false;
-                    await Shell.Current.GoToAsync("..", animate: true);
+                    await _verifyCurrentViewToReturnAsync(Shell.Current?.Navigation?.NavigationStack);
                 }
             }
             else
-            {
-                await Shell.Current.GoToAsync("..", animate: true);
-            }
+                await _verifyCurrentViewToReturnAsync(Shell.Current?.Navigation?.NavigationStack);
         }
+    }
+
+    private async Task _verifyCurrentViewToReturnAsync(IReadOnlyList<Page> navigationStack)
+    {
+        if (navigationStack is not null && navigationStack.Count >= 2)
+            await Shell.Current.GoToAsync("///serviceOrderView", animate: true);
+        else
+            await Shell.Current.GoToAsync("///home", animate: true);
     }
 
     private void OnSelectedFrameChanged(object sender, EventArgs e)

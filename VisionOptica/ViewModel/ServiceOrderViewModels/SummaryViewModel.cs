@@ -168,8 +168,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 await _serviceOrderItemsService.InitializeAsync();
                 await _paymentOptionService.InitializeAsync();
 
-                serviceOrder.OrderNumber = await _serviceOrderService.GenerateAndVerifyIfServiceOrderNumberExistsAsync();
-
                 await _serviceOrderService.CreateServiceOrderAsync(serviceOrder);
 
                 foreach (var item in serviceOrder.ServiceOrderItens)

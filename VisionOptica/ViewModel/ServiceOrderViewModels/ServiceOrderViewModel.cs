@@ -42,6 +42,8 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [NotifyPropertyChangedFor(nameof(ButtonText))]
         private ObservableCollection<ServiceOrderItens> serviceOrderItensCollection = new();
 
+        [ObservableProperty]
+        private int _orderNumber = 0;
         private ServiceOrder _serviceOrderObject { get; set; }
         private Client _selectedClient;
         private Doctor _selectedDoctor { get; set; }
@@ -440,6 +442,12 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
                 serviceOrder.ServiceOrderItens = ServiceOrderItensCollection.ToList();
                 _serviceOrderObject = serviceOrder;
+
+                if (OrderNumber is 0)
+                {
+                    await _serviceOrderService.InitializeAsync();
+                    serviceOrder.OrderNumber = await _serviceOrderService.GenerateAndVerifyIfServiceOrderNumberExistsAsync(OrderNumber);
+                }
 
                 NotifyViewAction?.Invoke();
 

@@ -8,6 +8,7 @@
              x:Class="VisionOptica.Views.ServiceOrderViews.CreateServiceOrderView"
              x:DataType="vm:ServiceOrderViewModel"
              x:Name="ServiceOrderViewModel"
+             Title="CreateServiceOrderView"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{AppThemeBinding Light={StaticResource Background}}">
 
@@ -21,13 +22,29 @@
             StrokeShape="RoundRectangle 20,20,20,20"
             BackgroundColor="White">
             <VerticalStackLayout Padding="5">
-                <Label 
-                Text="Gerar Ordem de Serviço"
-                VerticalOptions="Center" 
-                HorizontalOptions="Center"
-                Padding="0,10,0,0"
-                FontSize="30"
-                FontAttributes="Bold"/>
+                <HorizontalStackLayout HorizontalOptions="Center">
+                    <VerticalStackLayout Padding="0,5,0,0" Margin="200,0,0,0">
+                        <Label 
+                            Text="Gerar Ordem de Serviço"
+                            Padding="0,10,0,0"
+                            FontSize="30"
+                            FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Margin="80,0,0,0">
+                        <Label 
+                            Text="N° O.S."
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"
+                            Padding="0,0,0,0"
+                            FontSize="12"/>
+                        <Border
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 20,20,20,20" 
+                            WidthRequest="150">
+                            <Entry Text="{Binding OrderNumber, Mode=TwoWay}" />
+                    </Border>
+                </VerticalStackLayout>
+                </HorizontalStackLayout>
                 <StackLayout Padding="10">
                     <HorizontalStackLayout>
                         <!--#region Client Filter -->

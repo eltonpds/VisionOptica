@@ -1,6 +1,5 @@
 using CommunityToolkit.Maui.Core.Extensions;
 using VisionOptica.Model;
-using VisionOptica.Model.Enums;
 using VisionOptica.Services.ClientServices;
 using VisionOptica.Services.ServiceOrderServices;
 using VisionOptica.ViewModel.ServiceOrderViewModels;
@@ -9,9 +8,8 @@ namespace VisionOptica.Views.ServiceOrderViews;
 
 public partial class ServiceOrderView : ContentPage
 {
-	private readonly IServiceOrderService _serviceOrderService;
+    private readonly IServiceOrderService _serviceOrderService;
     private readonly IClientService _clientService;
-
     private MonthOption _selectedMonth;
 
     public MonthOption SelectedMonth
@@ -54,6 +52,59 @@ public partial class ServiceOrderView : ContentPage
         MonthList.SelectedIndex = 0;
     }
 
+    #region ServiceOrder Filter
+    private async void OnSearchBarTextServiceOrderChanged(object sender, TextChangedEventArgs e)
+    {
+        string filteredText = ((SearchBar)sender).Text;
+
+        if (BindingContext is ServiceOrderViewModel viewModel)
+        {           
+            ServiceOrderLists.ItemsSource = viewModel.ServiceOrderList;
+
+            if (viewModel.ServiceOrderList.Count() == 0 || string.IsNullOrEmpty(filteredText))
+            {
+                ServiceOrderLists.IsVisible = false;
+                DropdownBorderServiceOrder.IsVisible = false;
+                ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList.ToObservableCollection();
+            }
+            else
+            {
+                int orderNumber = int.Parse(((SearchBar)sender).Text);
+
+                var result = viewModel.ServiceOrderList
+                    .Where(x => x.OrderNumber.Equals(orderNumber))
+                    .ToList();
+
+                ServiceOrderLists.ItemsSource = result;
+                ServiceOrderLists.IsVisible = result.Any();
+                DropdownBorderServiceOrder.IsVisible = result.Any();
+            }
+        }
+    }
+
+    private void OnSelectionServiceOrderChanged(object sender, SelectionChangedEventArgs e)
+    {
+        ServiceOrder serviceOrder = (ServiceOrder)e.CurrentSelection.FirstOrDefault();
+        List<ServiceOrder> serviceOrders = new List<ServiceOrder>();
+
+        if (serviceOrder is not null)
+            serviceOrders.Add(serviceOrder);
+
+        if (serviceOrders.Any() && serviceOrders.FirstOrDefault().OrderNumber is int selectedServiceOrder)
+        {
+            FilterSearchBarServiceOrder.Text = selectedServiceOrder.ToString();
+            ServiceOrderLists.IsVisible = false;
+            DropdownBorderServiceOrder.IsVisible = false;
+
+            if (BindingContext is ServiceOrderViewModel viewModel)
+                viewModel.SelectedServiceOrder = serviceOrders.Where(x => x.OrderNumber.Equals(selectedServiceOrder)).FirstOrDefault();
+
+            ServiceOrderCollectionView.ItemsSource = serviceOrders.Where(x => x.OrderNumber.Equals(selectedServiceOrder));
+            ((CollectionView)sender).SelectedItem = null;
+        }
+    }
+    #endregion
+
     #region Client Filter
     private async void OnSearchBarTextClientChanged(object sender, TextChangedEventArgs e)
     {
@@ -62,7 +113,13 @@ public partial class ServiceOrderView : ContentPage
         ClientsList.ItemsSource = clients;
 
         if (clients.Count() == 0 || string.IsNullOrEmpty(filteredText))
+        {
             ClientsList.IsVisible = false;
+            DropdownBorderClient.IsVisible = false;
+            
+            if (BindingContext is ServiceOrderViewModel viewModel)
+                ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList;
+        }
         else
         {
             var result = clients
@@ -90,7 +147,10 @@ public partial class ServiceOrderView : ContentPage
             DropdownBorderClient.IsVisible = false;
 
             if (BindingContext is ServiceOrderViewModel viewModel)
+            {
                 viewModel.SelectedClient = clientList.FirstOrDefault();
+                ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList.Where(x => x.ClientName.Contains(selectedClient));
+            }
 
             ((CollectionView)sender).SelectedItem = null;
         }
