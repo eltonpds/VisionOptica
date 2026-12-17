@@ -26,7 +26,7 @@ namespace VisionOptica.Services.ServiceOrderServices
 
         public async Task<IEnumerable<ServiceOrder>> GetServiceOrdersAsync()
         {
-            return await _dbConnection.Table<ServiceOrder>().ToListAsync();
+            return await _dbConnection.Table<ServiceOrder>().Where(x => x.IsExcluded == false).ToListAsync();
         }
 
         public async Task<int> CreateServiceOrderAsync(ServiceOrder serviceOrder)
@@ -50,18 +50,13 @@ namespace VisionOptica.Services.ServiceOrderServices
 
         public async Task<IEnumerable<ServiceOrder>> GetServiceOrdersByOrderNumberAsync(int orderNumber)
         {
-            var serviceOrder = await _dbConnection.Table<ServiceOrder>().Where(x => x.OrderNumber.Equals(orderNumber)).ToListAsync();
+            var serviceOrder = await _dbConnection.Table<ServiceOrder>().Where(x => x.OrderNumber.Equals(orderNumber) && x.IsExcluded == false).ToListAsync();
             return serviceOrder;
         }
 
-        public Task<int> UpdateServiceOrderAsync(ServiceOrder serviceOrder)
+        public async Task<int> LogicallyDeleteServiceOrderCommand(ServiceOrder serviceOrder)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> DeleteServiceOrderAsync(ServiceOrder serviceOrder)
-        {
-            throw new NotImplementedException();
+            return await _dbConnection.UpdateAsync(serviceOrder);
         }
     }
 }

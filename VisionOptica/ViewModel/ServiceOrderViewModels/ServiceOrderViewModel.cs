@@ -7,22 +7,29 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using VisionOptica.Model;
 using VisionOptica.Model.Enums;
+using VisionOptica.PdfGenerater;
 using VisionOptica.Security;
 using VisionOptica.Services.ClientServices;
 using VisionOptica.Services.DoctorServices;
 using VisionOptica.Services.FrameServices;
 using VisionOptica.Services.LensServices;
+using VisionOptica.Services.PaymentOptionsServices;
+using VisionOptica.Services.ServiceOrderItemsServices;
 using VisionOptica.Services.ServiceOrderServices;
 
 namespace VisionOptica.ViewModel.ServiceOrderViewModels
 {
+    [QueryProperty(nameof(ServiceOrderItensCollection), "ServiceOrderItensCollection")]
     public partial class ServiceOrderViewModel : ObservableObject, INotifyPropertyChanged
     {
+        #region Properties
         private readonly IServiceOrderService _serviceOrderService;
+        private readonly IServiceOrderItemsService _serviceOrderItemService;
         private readonly IClientService _clientService;
         private readonly IDoctorService _doctorService;
         private readonly IFrameService _frameService;
         private readonly ILensService _lensService;
+        private readonly IPaymentOptionsService _paymentOptionsService;
 
         public ObservableCollection<MonthOption> MonthOptions { get; set; } = new();
         public ObservableCollection<Client> ClientsList { get; set; } = new();
@@ -30,7 +37,10 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         public ObservableCollection<VisionOptica.Model.Frame> FramesList { get; set; } = new();
         public ObservableCollection<Lens> LensesList { get; set; } = new();
         public ObservableCollection<ServiceOrder> ServiceOrderList { get; set; } = new();
-        public ObservableCollection<ServiceOrderItens> ServiceOrderItensCollection { get; set; } = new();
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ButtonText))]
+        private ObservableCollection<ServiceOrderItens> serviceOrderItensCollection = new();
 
         private ServiceOrder _serviceOrderObject { get; set; }
         private Client _selectedClient;
@@ -94,6 +104,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 }
             }
         }
+        #endregion
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -108,9 +119,11 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private bool _buttonIsEnabled = false;
 
         public Action NotifyViewAction { get; set; }
+
+        public ServiceOrder? SelectedServiceOrder { get; internal set; }
         #endregion
 
-        #region Properties
+        #region Observable and Object Properties
         [ObservableProperty]
         private string _clientName;
         [ObservableProperty]
@@ -175,56 +188,21 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         private string _nearRightEyeNotes;
         #endregion
 
-        public ServiceOrderViewModel(IServiceOrderService serviceOrderService, IClientService clientService,
-                                IDoctorService doctorService, IFrameService frameService, ILensService lensService)
+        public ServiceOrderViewModel(IServiceOrderService serviceOrderService, IServiceOrderItemsService serviceOrderItemsService, IClientService clientService,
+                                IDoctorService doctorService, IFrameService frameService, ILensService lensService,
+                                IPaymentOptionsService paymentOptionsService)
         {
             _serviceOrderService = serviceOrderService;
+            _serviceOrderItemService = serviceOrderItemsService;
             _clientService = clientService;
             _doctorService = doctorService;
             _frameService = frameService;
             _lensService = lensService;
+            _paymentOptionsService = paymentOptionsService;
 
-            ServiceOrderItensCollection = new ObservableCollection<ServiceOrderItens>();
-            ServiceOrderItensCollection.CollectionChanged += OnChangingServiceOrderItens;
+            ServiceOrderItensCollection.CollectionChanged += OnCollectionChanged;
 
             MonthOptions = EnumExtensions.GetMonthOptions();
-        }
-
-        [RelayCommand]
-        private async Task GetServiceOrdersAndClients()
-        {
-            ServiceOrderList.Clear();
-
-            try
-            {
-                await _serviceOrderService.InitializeAsync();
-                await GetClientsAsync();
-                var serviceOrders = await _serviceOrderService.GetServiceOrdersAsync();
-
-                if (serviceOrders.Any())
-                {
-                    var reorderedList = serviceOrders.OrderByDescending(o => o.EmissionDate);
-
-                    var years = serviceOrders.Select(s => s.EmissionDate.Year).Distinct().ToObservableCollection();
-
-                    foreach (var year in years)
-                    {
-                        Years.Add(year.ToString()); 
-                    }
-
-                    foreach (var serviceOrder in reorderedList)
-                    {
-                        serviceOrder.DoctorName = ExtensionMethods.ReduceFullNameToOnlyTwoWords(serviceOrder.DoctorName);
-                        serviceOrder.EmissionDateString = serviceOrder.EmissionDate.ToShortDateString();
-
-                        ServiceOrderList.Add(serviceOrder);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
-            }
         }
 
         private async Task GetClientsAsync()
@@ -321,18 +299,92 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private void OnChangingServiceOrderItens(object sender, NotifyCollectionChangedEventArgs e)
+        partial void OnServiceOrderItensCollectionChanging(
+                                                        ObservableCollection<ServiceOrderItens>? oldValue,
+                                                        ObservableCollection<ServiceOrderItens> newValue)
+        {
+            if (oldValue != null)
+                oldValue.CollectionChanged -= OnCollectionChanged;
+
+            if (newValue != null)
+                newValue.CollectionChanged += OnCollectionChanged;
+        }
+
+        private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(ButtonText));
         }
 
         #region All Commands
+
         [RelayCommand]
-        private async Task UpdateServiceOrder(ServiceOrder serviceOrder) =>
-       await Shell.Current.GoToAsync("updateServiceOrderView", animate: true, new Dictionary<string, object>
+        private async Task GetServiceOrdersAndClients()
         {
-            {"ServiceOrderObject", serviceOrder }
-        });
+            ServiceOrderList.Clear();
+
+            try
+            {
+                await GetClientsAsync();
+                await _serviceOrderService.InitializeAsync();
+                await _serviceOrderItemService.InitializeAsync();
+                await _paymentOptionsService.InitializeAsync();
+
+                var serviceOrders = await _serviceOrderService.GetServiceOrdersAsync();
+                var serviceOrderItems = await _serviceOrderItemService.GetServiceOrderItemsAsync();
+                var paymentOptions = await _paymentOptionsService.GetPaymentOptionsAsync();
+
+                serviceOrders = await _lookupServiceItemsAsync(serviceOrders, serviceOrderItems);
+                serviceOrders = await _lookupPaymentOptionsAsync(serviceOrders, paymentOptions);
+
+                if (serviceOrders.Any())
+                {
+                    var reorderedList = serviceOrders.OrderByDescending(o => o.EmissionDate);
+
+                    var years = serviceOrders.Select(s => s.EmissionDate.Year).Distinct().ToObservableCollection();
+
+                    foreach (var year in years)
+                    {
+                        Years.Add(year.ToString());
+                    }
+
+                    foreach (var serviceOrder in reorderedList)
+                    {
+                        serviceOrder.ReducedClientName = ExtensionMethods.ReduceFullNameToOnlyTwoWords(serviceOrder.ClientName);
+                        serviceOrder.ReducedDoctorName = ExtensionMethods.ReduceFullNameToOnlyTwoWords(serviceOrder.DoctorName);
+                        serviceOrder.EmissionDateString = serviceOrder.EmissionDate.ToShortDateString();
+
+                        ServiceOrderList.Add(serviceOrder);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
+            }
+        }
+
+        private async Task<IEnumerable<ServiceOrder>> _lookupPaymentOptionsAsync(IEnumerable<ServiceOrder> serviceOrders, IEnumerable<PaymentOption> paymentOptions)
+        {
+            var paymentOptionsLookup = paymentOptions.ToLookup(payments => payments.ServiceOrderId);
+
+            foreach (var order in serviceOrders)
+            {
+                order.PaymentOptions = paymentOptionsLookup[order.Id].ToList();
+            }
+
+            return serviceOrders;
+        }
+
+        private async Task<IEnumerable<ServiceOrder>> _lookupServiceItemsAsync(IEnumerable<ServiceOrder> serviceOrders, IEnumerable<ServiceOrderItens> serviceOrderItems)
+        {
+            var itemsLookup = serviceOrderItems.ToLookup(item => item.ServiceOrderId);
+            foreach (var order in serviceOrders)
+            {
+                order.ServiceOrderItens = itemsLookup[order.Id].ToList();
+            }
+
+            return serviceOrders;
+        }
 
         [RelayCommand]
         private async Task AddServiceOrder()
@@ -399,6 +451,12 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                 await Shell.Current.DisplayAlertAsync("Erro", "Campos Obrigatórios não preenchidos", "Fechar");
         }
 
+        [RelayCommand]
+        private async Task VizualiseServiceOrder(ServiceOrder serviceOrder)
+        {
+            await GenerateServiceOrderPdf.GenerateServiceOrderAsync(serviceOrder);
+        }
+
         [RelayCommand(CanExecute = nameof(CanEnableButton))]
         private async Task GoToSummary()
         {
@@ -412,6 +470,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             var serviceOrderSummary = new Dictionary<string, object>
             {
                 { "ServiceOrderSummary", _serviceOrderObject },
+                { "ServiceOrderItensCollection", ServiceOrderItensCollection }
             };
 
             await Shell.Current.GoToAsync("summaryView", parameters: serviceOrderSummary, animate: true);
@@ -425,6 +484,29 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             await GetDoctorsAsync();
             await GetFramesAsync();
             await GetLensAsync();
+        }
+
+        [RelayCommand]
+        private async Task LogicallyDeleteServiceOrder(ServiceOrder serviceOrder)
+        {
+            try
+            {
+                bool allowed = await Shell.Current.DisplayAlertAsync("Excluir O.S.", "Certeja dessja excluir esta O.S.?", "Sim", "Não");
+
+                if (allowed)
+                {
+                    await _serviceOrderService.InitializeAsync();
+
+                    serviceOrder.IsExcluded = true;
+                    await _serviceOrderService.LogicallyDeleteServiceOrderCommand(serviceOrder);
+
+                    await GetServiceOrdersAndClients();
+                }
+            }
+            catch
+            {
+                await Shell.Current.DisplayAlertAsync("ERRO", "Erro inesperado. Tente novamente. Caso o erro persista, entre em contato com o Desenvolvedor", "Fechar");
+            }
         }
         #endregion
     }

@@ -1,17 +1,22 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Maui.Core.Extensions;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
 using VisionOptica.Model.Enums;
 using VisionOptica.PdfGenerater;
+using VisionOptica.Services.PaymentOptionsServices;
+using VisionOptica.Services.ServiceOrderItemsServices;
 using VisionOptica.Services.ServiceOrderServices;
 
 namespace VisionOptica.ViewModel.ServiceOrderViewModels
 {
     [QueryProperty(nameof(ServiceOrder), "ServiceOrderSummary")]
-    public partial class SummaryViewModel : ObservableObject
+    public partial class SummaryViewModel : ObservableObject, IQueryAttributable
     {
         private readonly IServiceOrderService _serviceOrderService;
+        private readonly IServiceOrderItemsService _serviceOrderItemsService;
+        private readonly IPaymentOptionsService _paymentOptionService;
 
         [ObservableProperty]
         private ServiceOrder _serviceOrder;
@@ -26,6 +31,9 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         public ObservableCollection<PaymentMethodItem> PaymentMethods { get; } = new();
 
         [ObservableProperty]
+        private double _discountPrice;
+
+        [ObservableProperty]
         private DateTime? _selectedDate;
 
         [ObservableProperty]
@@ -34,12 +42,27 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
         [ObservableProperty]
         private DateTime? _maxDate = DateTime.Now;
 
+        [ObservableProperty]
+        private ObservableCollection<ServiceOrderItens> itemsSummary = new();
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("ServiceOrderItensCollection", out var data)
+                && data is ObservableCollection<ServiceOrderItens> originalList)
+            {
+                ItemsSummary = originalList;
+            }
+        }
+
         [RelayCommand]
         void ClearDate() => SelectedDate = null;
 
-        public SummaryViewModel(IServiceOrderService serviceOrderService)
+        public SummaryViewModel(IServiceOrderService serviceOrderService, IServiceOrderItemsService serviceOrderItemsService, IPaymentOptionsService paymentOptionsService)
         {
             _serviceOrderService = serviceOrderService;
+            _serviceOrderItemsService = serviceOrderItemsService;
+            _paymentOptionService = paymentOptionsService;
+
             GeneratePaymentOptionsList();
 
             PaymentMethods.Add(new PaymentMethodItem
@@ -70,32 +93,56 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             if (item != null && item.CanRemove)
             {
                 PaymentMethods.Remove(item);
+                TotalPriceToPay += item.Value;
             }
+        }
+
+        [RelayCommand]
+        private async Task GoBackToCreateServiceOrder()
+        {
+            var _serviceOrderItens = ServiceOrder.ServiceOrderItens.ToObservableCollection();
+            var serviceOrderItems = new Dictionary<string, object>
+            {
+                { "ServiceOrderItensCollection", _serviceOrderItens },
+            };
+
+            await Shell.Current.GoToAsync("///createServiceOrderView", parameters: serviceOrderItems, animate: true);
         }
 
         [RelayCommand]
         private async Task SaveServiceOrderAndGeneratePDF()
         {
+            bool allowed = true;
+
             try
             {
-                foreach (var item in PaymentMethods)
+                DiscountPrice = _calculateDiscountAsync(ServiceOrder.TotalPrice, PaymentMethods);
+
+                if (DiscountPrice > 0)
+                    allowed = await Shell.Current.DisplayAlertAsync("Confirmar Desconto?", $"Confirmar Desconto no valor de: R$ {DiscountPrice}?", "Sim", "Não");
+
+                if (allowed)
                 {
-                    PaymentOption paymentMethod = new PaymentOption()
+                    foreach (var item in PaymentMethods)
                     {
-                        Description = item.SelectedPaymentItem.Description,
-                        Value = item.Value
-                    };
+                        PaymentOption paymentMethod = new PaymentOption()
+                        {
+                            Description = item.SelectedPaymentItem.Description,
+                            Value = item.Value
+                        };
 
+                        ServiceOrder.PaymentOptions.Add(paymentMethod);
+                    }
+
+                    ServiceOrder.DiscountPrice = DiscountPrice;
                     ServiceOrder.EmissionDate = (SelectedDate is null ? DateTime.Now : SelectedDate.Value);
-                    ServiceOrder.PaymentOptions.Add(paymentMethod);
-                    ServiceOrder.PaymentPrice = item.Value;
+
+                    await _ceateServiceOrderAsync(ServiceOrder);
+
+                    await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
+
+                    await Shell.Current.GoToAsync("//serviceOrderView", animate: true);
                 }
-
-                await _ceateServiceOrderAsync(ServiceOrder);
-
-                await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
-
-                await Shell.Current.GoToAsync("//serviceOrderView", animate: true);
             }
             catch
             {
@@ -103,20 +150,48 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
+        private double _calculateDiscountAsync(double totalPrice, ObservableCollection<PaymentMethodItem> paymentItems)
+        {
+            foreach (var item in paymentItems)
+            {
+                totalPrice -= item.Value;
+            }
+
+            return totalPrice;
+        }
+
         private async Task _ceateServiceOrderAsync(ServiceOrder serviceOrder)
         {
             try
             {
                 await _serviceOrderService.InitializeAsync();
+                await _serviceOrderItemsService.InitializeAsync();
+                await _paymentOptionService.InitializeAsync();
 
                 serviceOrder.OrderNumber = await _serviceOrderService.GenerateAndVerifyIfServiceOrderNumberExistsAsync();
 
                 await _serviceOrderService.CreateServiceOrderAsync(serviceOrder);
+
+                foreach (var item in serviceOrder.ServiceOrderItens)
+                {
+                    item.ServiceOrderId = serviceOrder.Id;
+                    await _serviceOrderItemsService.CreateServiceOrderItemsAsync(item);
+                }
+                foreach (var item in serviceOrder.PaymentOptions)
+                {
+                    item.ServiceOrderId = serviceOrder.Id;
+                    await _paymentOptionService.CreatePaymentOptionAsync(item);                                    
+                }
             }
             catch (Exception ex)
             {
                 await Shell.Current.DisplayAlertAsync("Erro", ex.Message, "OK");
             }
+        }
+
+        internal void RemoveItemFromServiceOrderItemCollection(ServiceOrderItens elementToBeRemoved)
+        {
+            ItemsSummary.Remove(elementToBeRemoved);
         }
     }
 }

@@ -8,6 +8,8 @@ using VisionOptica.Services.FrameServices;
 using VisionOptica.Services.LensManufacturerServices;
 using VisionOptica.Services.LensServices;
 using VisionOptica.Services.LoginServices;
+using VisionOptica.Services.PaymentOptionsServices;
+using VisionOptica.Services.ServiceOrderItemsServices;
 using VisionOptica.Services.ServiceOrderServices;
 using VisionOptica.Services.UserServices;
 using VisionOptica.ViewModel;
@@ -47,6 +49,8 @@ namespace VisionOptica
             builder.Services.AddSingleton<ILensManufacturerService, LensManufacturerService>();
             builder.Services.AddSingleton<ILensService, LensService>();
             builder.Services.AddSingleton<IServiceOrderService, ServiceOrderService>();
+            builder.Services.AddSingleton<IServiceOrderItemsService, ServiceOrderItemsService>();
+            builder.Services.AddSingleton<IPaymentOptionsService, PaymentOptionsService>();
 
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<UserViewModel>();     

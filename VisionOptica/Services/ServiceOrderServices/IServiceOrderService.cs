@@ -9,7 +9,6 @@ namespace VisionOptica.Services.ServiceOrderServices
         Task<IEnumerable<ServiceOrder>>GetServiceOrdersByOrderNumberAsync(int orderNumber);
         Task<int> GenerateAndVerifyIfServiceOrderNumberExistsAsync();
         Task<int> CreateServiceOrderAsync(ServiceOrder serviceOrder);
-        Task<int> DeleteServiceOrderAsync(ServiceOrder serviceOrder);
-        Task<int> UpdateServiceOrderAsync(ServiceOrder serviceOrder);
+        Task<int> LogicallyDeleteServiceOrderCommand(ServiceOrder serviceOrder);
     }
 }
