@@ -1,6 +1,4 @@
 ﻿using QuestPDF.Fluent;
-using System.Globalization;
-using System.Security.AccessControl;
 using VisionOptica.Model;
 
 namespace VisionOptica.PdfGenerater
@@ -11,27 +9,21 @@ namespace VisionOptica.PdfGenerater
         {
             var document = new ServiceOrderDocument(serviceOrder);
 
-            //var filePath = Path.Combine(_generatePathString(serviceOrder));
+            document.GeneratePdfAndShow();
+        }
 
-            //System.IO.Directory.CreateDirectory(filePath);
+        public static async Task GenerateServiceOrderReportWithoutFilterAsync(IEnumerable<ServiceOrder> serviceOrders, Report report)
+        {
+            var document = new ServiceOrderReports(serviceOrders, report);
 
             document.GeneratePdfAndShow();
         }
 
-        private static string[] _generatePathString(ServiceOrder serviceOrder)
+        public static async Task GenerateServiceOrderReportWithYearFilterAsync(IEnumerable<ServiceOrder> serviceOrders, Report report, int year = 0)
         {
-            DateTime data = DateTime.Now;
-            var culturePtBr = new CultureInfo("pt-BR");
+            var document = new ServiceOrderReports(serviceOrders, report, year);
 
-            string monthName = data.ToString("MMMM", culturePtBr);
-
-            string[] pathParams = new string[4];
-            pathParams[0] = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            pathParams[1] = "O.S.";
-            pathParams[2] = DateTime.Now.Year.ToString();
-            pathParams[3] = $"{monthName}";
-
-            return pathParams;
+            document.GeneratePdfAndShow();
         }
     }
 }

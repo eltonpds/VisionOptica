@@ -34,13 +34,13 @@ namespace VisionOptica.Services.ServiceOrderServices
             return await _dbConnection.InsertAsync(serviceOrder);
         }
 
-        public async Task<int> GenerateAndVerifyIfServiceOrderNumberExistsAsync()
+        public async Task<int> GenerateAndVerifyIfServiceOrderNumberExistsAsync(int orderNumber)
         {
-            int orderNumber;
             ServiceOrder serviceOrder;
             do
             {
-                orderNumber = ExtensionMethods.CreateOrderNumber();
+                if (orderNumber is 0)
+                    orderNumber = ExtensionMethods.CreateOrderNumber();
                 serviceOrder = await _dbConnection.Table<ServiceOrder>().Where(x => x.OrderNumber.Equals(orderNumber)).FirstOrDefaultAsync();
             }
             while (serviceOrder is not null);

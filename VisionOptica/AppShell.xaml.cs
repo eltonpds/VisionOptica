@@ -50,6 +50,8 @@ namespace VisionOptica
 
             Routing.RegisterRoute("createServiceOrderView", typeof(CreateServiceOrderView));
             Routing.RegisterRoute("summaryView", typeof(SummaryView));
+
+            Routing.RegisterRoute("reportsView", typeof(ReportView));
         }
 
         private async void OnLogoutClicked(object sender, EventArgs e)

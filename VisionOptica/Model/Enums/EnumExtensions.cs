@@ -6,6 +6,11 @@ namespace VisionOptica.Model.Enums
 {
     public static class EnumExtensions
     {
+        public static MonthEnum GetMonth(int month)
+        {
+            return (MonthEnum)month;
+        }
+
         public static string DisplayName(this Enum profileEnums)
         {
             FieldInfo profileEnum = profileEnums.GetType().GetField(profileEnums.ToString());

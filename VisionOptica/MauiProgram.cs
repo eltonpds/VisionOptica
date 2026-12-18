@@ -20,6 +20,7 @@ using VisionOptica.ViewModel.FrameViewModels;
 using VisionOptica.ViewModel.LensManufacturerViewModels;
 using VisionOptica.ViewModel.LensViewModels;
 using VisionOptica.ViewModel.ServiceOrderViewModels;
+using VisionOptica.Views;
 using VisionOptica.Views.ClientViews;
 using VisionOptica.Views.DoctorViews;
 using VisionOptica.Views.FrameManufacturerViews;
@@ -61,6 +62,7 @@ namespace VisionOptica
             builder.Services.AddTransient<FrameManufacturerViewModel>();
             builder.Services.AddTransient<FrameViewModel>();
             builder.Services.AddTransient<ServiceOrderViewModel>();
+            builder.Services.AddTransient<ReportViewModel>();
 
             builder.Services.AddTransient<UpdateUserViewModel>();
             builder.Services.AddTransient<UpdateDoctorViewModel>();
@@ -104,6 +106,8 @@ namespace VisionOptica
 
             builder.Services.AddTransient<ServiceOrderView>();
             builder.Services.AddTransient<CreateServiceOrderView>();
+
+            builder.Services.AddTransient<ReportView>();
 
             builder
                 .UseMauiApp<App>()

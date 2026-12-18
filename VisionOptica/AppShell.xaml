@@ -50,6 +50,12 @@
             Route="createServiceOrderView"/>
     </FlyoutItem>
 
+    <FlyoutItem Title="Relatórios">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:ReportView}"
+            Route="reportsView"/>
+    </FlyoutItem>
+
     <FlyoutItem Title="Tela de Clientes">
         <ShellContent
         ContentTemplate="{DataTemplate clientView:ReadClientView}"

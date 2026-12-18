@@ -6,6 +6,7 @@ namespace VisionOptica.PdfGenerater
 {
     public class ServiceOrderDocument : IDocument
     {
+        bool headerCreated = false;
         public ServiceOrder ServiceOrder { get; }
 
         public ServiceOrderDocument(ServiceOrder serviceOrder)
@@ -129,24 +130,29 @@ namespace VisionOptica.PdfGenerater
                     {
                         if (item.LensName is not null)
                         {
-                            table2.Header(header =>
+                            if (headerCreated is false)
                             {
-                                header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
-                                header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
-
-                                header.Cell().Element(CellStyle).Padding(5).Text("ESF");
-                                header.Cell().Element(CellStyle).Padding(5).Text("CIL");
-                                header.Cell().Element(CellStyle).Padding(5).Text("EIXO");
-                                header.Cell().Element(CellStyle).Padding(5).Text("DNP");
-                                header.Cell().Element(CellStyle).Padding(5).Text("Altura");
-                                header.Cell().Element(CellStyle).Padding(5).Text("OBS");
-
-
-                                static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
+                                table2.Header(header =>
                                 {
-                                    return container.DefaultTextStyle(x => x.SemiBold()).Border(1).BorderColor(QuestPDF.Helpers.Colors.Black);
-                                }
-                            });
+                                    header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
+                                    header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
+
+                                    header.Cell().Element(CellStyle).Padding(5).Text("ESF");
+                                    header.Cell().Element(CellStyle).Padding(5).Text("CIL");
+                                    header.Cell().Element(CellStyle).Padding(5).Text("EIXO");
+                                    header.Cell().Element(CellStyle).Padding(5).Text("DNP");
+                                    header.Cell().Element(CellStyle).Padding(5).Text("Altura");
+                                    header.Cell().Element(CellStyle).Padding(5).Text("OBS");
+
+
+                                    static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
+                                    {
+                                        return container.DefaultTextStyle(x => x.SemiBold()).Border(1).BorderColor(QuestPDF.Helpers.Colors.Black);
+                                    }
+                                });
+
+                                headerCreated = true;
+                            }
 
                             table2.Cell().Element(CellStyle).Text("LONGE");
                             table2.Cell().Element(CellStyle).Text("OD");

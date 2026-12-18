@@ -35,8 +35,9 @@
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="250"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="btnServiceOrderView" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Visualizar todas O. S." />
-        <Button x:Name="btnCreateServiceOrderView" Grid.Row="1" Grid.Column="0" Text="Gerar O. S." />
+        <Button x:Name="btnServiceOrderView" Grid.Row="0" Grid.Column="0" Text="Visualizar todas O. S." />
+        <Button x:Name="btnCreateServiceOrderView" Grid.Row="0" Grid.Column="1" Text="Gerar O. S." />
+        <Button x:Name="btnReports" Grid.Row="1" Grid.Column="0" Text="Relatórios" />
         <Button x:Name="btnClientView"  Grid.Row="1" Grid.Column="1" Text="Clientes" />
         <Button x:Name="btnLensView"  Grid.Row="2" Grid.Column="0" Text="Lentes" />
         <Button x:Name="btnFrameView"  Grid.Row="2" Grid.Column="1" Text="Armações" />
