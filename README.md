@@ -76,18 +76,24 @@ The application currently targets **Windows**.
 | C# | Application logic |
 | .NET MAUI 10 | Cross-platform application framework |
 | XAML | User interface definition |
+| CommunityToolkit.Maui | .NET MAUI extensions |
+| MVVM Community Toolkit | MVVM helpers and source generators |
+| Microsoft.Extensions.DependencyInjection | Dependency injection and service registration |
 | SQLite | Local relational data storage |
 | sqlite-net-pcl | SQLite data access |
-| MVVM Community Toolkit | MVVM helpers and source generators |
-| CommunityToolkit.Maui | .NET MAUI extensions |
-| Microsoft.Extensions.DependencyInjection | Dependency injection and service registration |
+| PDFsharp | Create PDF documents |
+| Isopoh.Cryptography.Argon2 | Encrypt User Password |
+| System.IdentityModel.Tokens.Jwt | Generate Token for authenticated User |
 
 ### Main NuGet Packages
 
 - `CommunityToolkit.Maui` – 10.0.0
 - `CommunityToolkit.Mvvm` – 8.4.2
-- `sqlite-net-pcl` – 1.9.172
 - `Microsoft.Maui.Controls` – 10.0.0
+- `sqlite-net-pcl` – 1.9.172
+- `PDFsharp` – 6.2.4
+- `Isopoh.Cryptography` – 2.0.0
+- `System.IdentityModel.Tokens.Jwt` – 8.25.0
 
 Package versions are based on the project file and may be updated as the project evolves.
 
