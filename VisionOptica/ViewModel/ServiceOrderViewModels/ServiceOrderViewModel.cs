@@ -340,8 +340,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
                 if (serviceOrders.Any())
                 {
-                    var reorderedList = serviceOrders.OrderByDescending(o => o.EmissionDate);
-
                     var years = serviceOrders.Select(s => s.EmissionDate.Year).Distinct().ToObservableCollection();
 
                     foreach (var year in years)
@@ -349,7 +347,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
                         Years.Add(year.ToString());
                     }
 
-                    foreach (var serviceOrder in reorderedList)
+                    foreach (var serviceOrder in serviceOrders)
                     {
                         serviceOrder.ReducedClientName = ExtensionMethods.ReduceFullNameToOnlyTwoWords(serviceOrder.ClientName);
                         serviceOrder.ReducedDoctorName = ExtensionMethods.ReduceFullNameToOnlyTwoWords(serviceOrder.DoctorName);

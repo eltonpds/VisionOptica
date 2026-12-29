@@ -26,7 +26,7 @@ namespace VisionOptica.Services.ServiceOrderServices
 
         public async Task<IEnumerable<ServiceOrder>> GetServiceOrdersAsync()
         {
-            return await _dbConnection.Table<ServiceOrder>().Where(x => x.IsExcluded == false).ToListAsync();
+            return await _dbConnection.Table<ServiceOrder>().Where(x => x.IsExcluded == false).OrderByDescending(o => o.EmissionDate).ToListAsync();
         }
 
         public async Task<int> CreateServiceOrderAsync(ServiceOrder serviceOrder)

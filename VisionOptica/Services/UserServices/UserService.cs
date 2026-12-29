@@ -43,7 +43,7 @@ namespace VisionOptica.Services.UserServices
 
         public async Task<IEnumerable<User>> GetUsersAsync()
         {
-            return await _dbConnection.Table<User>().ToListAsync();
+            return await _dbConnection.Table<User>().OrderBy(o => o.Name).ToListAsync();
         }
 
         public async Task<int> UpdateUserAsync(User user)

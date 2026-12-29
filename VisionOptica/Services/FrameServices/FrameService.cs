@@ -26,7 +26,7 @@ namespace VisionOptica.Services.FrameServices
 
         public async Task<IEnumerable<VisionOptica.Model.Frame>> GetFramesAsync()
         {
-            return await _dbConnection.Table<VisionOptica.Model.Frame>().ToListAsync();
+            return await _dbConnection.Table<VisionOptica.Model.Frame>().OrderBy(o => o.Name).ToListAsync();
         }
 
         public async Task<IEnumerable<VisionOptica.Model.Frame>> GetFrameByNameAsync(string name)

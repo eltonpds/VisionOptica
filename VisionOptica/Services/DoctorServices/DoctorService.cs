@@ -26,7 +26,7 @@ namespace VisionOptica.Services.DoctorServices
 
         public async Task<IEnumerable<Doctor>> GetDoctorsAsync()
         {
-            return await _dbConnection.Table<Doctor>().ToListAsync();
+            return await _dbConnection.Table<Doctor>().OrderBy(o => o.Name).ToListAsync();
         }
 
         public async Task<IEnumerable<Doctor>> GetDoctorByNameAsync(string name)

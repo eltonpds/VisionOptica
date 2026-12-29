@@ -26,7 +26,7 @@ namespace VisionOptica.Services.ClientServices
 
         public async Task<IEnumerable<Client>> GetClientsAsync()
         {
-            return await _dbConnection.Table<Client>().ToListAsync();
+            return await _dbConnection.Table<Client>().OrderBy(o => o.Name).ToListAsync();
         }
 
         public async Task<IEnumerable<Client>> GetClientByNameAsync(string name)

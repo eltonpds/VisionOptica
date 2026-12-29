@@ -27,7 +27,7 @@ namespace VisionOptica.Services.LensManufacturerServices
 
         public async Task<IEnumerable<LensManufacturer>> GetLensManufacturersAsync()
         {
-            return await _dbConnection.Table<LensManufacturer>().ToListAsync();
+            return await _dbConnection.Table<LensManufacturer>().OrderBy(o => o.Name).ToListAsync();
         }
 
         public async Task<IEnumerable<LensManufacturer>> GetLensManufacturersForLensAsync()
