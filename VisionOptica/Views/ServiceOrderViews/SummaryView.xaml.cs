@@ -49,8 +49,6 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         BindingContext = summaryViewModel;
 
         InitializeComponent();
-
-        _totalPricePay = 0;
     }
     private void OnRefreshTotalPriceToPayClicked(object sender, EventArgs e)
     {
@@ -70,8 +68,8 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         double framePrice = (items.FramePrice is null ? 0 : (double)items.FramePrice);
         double lensPrice = (items.LensPrice is null ? 0 : (double)items.LensPrice);
 
-        _totalPricePay -= framePrice;
-        _totalPricePay -= lensPrice;
+        _totalPricePay += framePrice;
+        _totalPricePay += lensPrice;
         _verifyViewModelToSendTotalPriceValue((double)_totalPricePay);
     }
 
@@ -79,6 +77,8 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         if (_totalPricePay - paymentValue < 0)
             DisplayAlertAsync("Valor não permitido", "Resultado será negativo", "Fechar");
+
+        _totalPricePay -= paymentValue;
 
         return _totalPricePay;
     }
@@ -102,7 +102,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         if (BindingContext is SummaryViewModel viewModel)
         {
-            _serviceOrder.TotalPrice = totalPricePay;
+            //    _serviceOrder.TotalPrice = totalPricePay;
             viewModel.TotalPriceToPay = totalPricePay;
             viewModel.TotalPriceToPayString = ExtensionMethods.TransformNumbersCulture(totalPricePay);
         }

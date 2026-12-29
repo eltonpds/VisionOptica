@@ -116,7 +116,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
             try
             {
-                DiscountPrice = _calculateDiscountAsync(ServiceOrder.TotalPrice, PaymentMethods);
+                DiscountPrice = _calculateDiscount(ServiceOrder.TotalPrice, PaymentMethods);
 
                 if (DiscountPrice > 0)
                     allowed = await Shell.Current.DisplayAlertAsync("Confirmar Desconto?", $"Confirmar Desconto no valor de: R$ {DiscountPrice}?", "Sim", "Não");
@@ -150,14 +150,16 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private double _calculateDiscountAsync(double totalPrice, ObservableCollection<PaymentMethodItem> paymentItems)
+        private double _calculateDiscount(double totalPriceToPay, ObservableCollection<PaymentMethodItem> paymentItems)
         {
+            double discount = 0;
+
             foreach (var item in paymentItems)
             {
-                totalPrice -= item.Value;
+                discount = (totalPriceToPay -= item.Value);
             }
-
-            return totalPrice;
+            
+            return discount;
         }
 
         private async Task _ceateServiceOrderAsync(ServiceOrder serviceOrder)

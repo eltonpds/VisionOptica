@@ -29,6 +29,7 @@
                     StrokeShape="RoundRectangle 20" 
                     WidthRequest="100">
                     <Entry Placeholder="Valor (R$)" 
+                       x:Name="FirstPaymentValue"
                        Keyboard="Numeric"
                        Text="{Binding Value}" />
                 </Border>
