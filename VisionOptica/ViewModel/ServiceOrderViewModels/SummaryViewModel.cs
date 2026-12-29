@@ -68,6 +68,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             PaymentMethods.Add(new PaymentMethodItem
             {
                 CanRemove = false,
+                Value = 0,
                 SelectedPaymentItem = AvailablePayments.FirstOrDefault()
             });
         }

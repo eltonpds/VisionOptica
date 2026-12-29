@@ -50,6 +50,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
 
         InitializeComponent();
     }
+
     private void OnRefreshTotalPriceToPayClicked(object sender, EventArgs e)
     {
         _totalPricePay = _serviceOrder.TotalPrice;

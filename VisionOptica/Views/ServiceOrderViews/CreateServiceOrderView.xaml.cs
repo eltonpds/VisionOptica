@@ -230,13 +230,8 @@ public partial class CreateServiceOrderView : ContentPage
 
     private async void ShowAddedItemDisplayAsync()
     {
-        bool isConfirmed = await DisplayAlertAsync("Item Adicionado", "Deseja zerar os campos?", "Sim", "Não");
-
-        if (BindingContext is ServiceOrderViewModel viewModel)
-        {
-            if (isConfirmed)
-                _emptyAllEntriesAsync(viewModel);
-        }
+        if (BindingContext is ServiceOrderViewModel viewModel && string.IsNullOrEmpty(LensPrice.Text) is false)
+            _disableAllLensParameterEntriesAsync(viewModel);
     }
 
     private async void _emptyAllEntriesAsync(ServiceOrderViewModel viewModel)
@@ -252,6 +247,17 @@ public partial class CreateServiceOrderView : ContentPage
 
             if (entry is null)
                 item.Text = string.Empty;
+        }
+    }
+
+    private async void _disableAllLensParameterEntriesAsync(ServiceOrderViewModel viewModel)
+    {
+        var allLensEntries = LensParameterGrid.GetVisualTreeDescendants().OfType<Entry>();
+
+        foreach (var item in allLensEntries)
+        {
+            item.IsReadOnly = true;
+            item.BackgroundColor = Color.FromUint(0xFFD3D3D3);
         }
     }
 }

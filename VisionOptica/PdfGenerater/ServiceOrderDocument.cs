@@ -111,92 +111,85 @@ namespace VisionOptica.PdfGenerater
                     }
                 });
 
-                
-                column.Item().Table(table2 =>
+                var lens = this.ServiceOrder.ServiceOrderItens.Where(w => w.LensName is not null).FirstOrDefault();
+
+                if(lens is not null)
                 {
-                    table2.ColumnsDefinition(columns =>
+                    column.Item().Table(table2 =>
                     {
-                        columns.RelativeColumn(10);
-                        columns.RelativeColumn(6);
-                        columns.RelativeColumn(8);
-                        columns.RelativeColumn(8);
-                        columns.RelativeColumn(8);
-                        columns.RelativeColumn(8);
-                        columns.RelativeColumn(8);
-                        columns.RelativeColumn(14);
-                    });
-
-                    foreach (var item in ServiceOrder.ServiceOrderItens)
-                    {
-                        if (item.LensName is not null)
+                        table2.ColumnsDefinition(columns =>
                         {
-                            if (headerCreated is false)
-                            {
-                                table2.Header(header =>
-                                {
-                                    header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
-                                    header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
+                            columns.RelativeColumn(10);
+                            columns.RelativeColumn(6);
+                            columns.RelativeColumn(8);
+                            columns.RelativeColumn(8);
+                            columns.RelativeColumn(8);
+                            columns.RelativeColumn(8);
+                            columns.RelativeColumn(8);
+                            columns.RelativeColumn(14);
+                        });
+                        
+                        table2.Header(header =>
+                        {
+                            header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
+                            header.Cell().Element(CellStyle).Border(0).Padding(5).Text("");
 
-                                    header.Cell().Element(CellStyle).Padding(5).Text("ESF");
-                                    header.Cell().Element(CellStyle).Padding(5).Text("CIL");
-                                    header.Cell().Element(CellStyle).Padding(5).Text("EIXO");
-                                    header.Cell().Element(CellStyle).Padding(5).Text("DNP");
-                                    header.Cell().Element(CellStyle).Padding(5).Text("Altura");
-                                    header.Cell().Element(CellStyle).Padding(5).Text("OBS");
+                            header.Cell().Element(CellStyle).Padding(5).Text("ESF");
+                            header.Cell().Element(CellStyle).Padding(5).Text("CIL");
+                            header.Cell().Element(CellStyle).Padding(5).Text("EIXO");
+                            header.Cell().Element(CellStyle).Padding(5).Text("DNP");
+                            header.Cell().Element(CellStyle).Padding(5).Text("Altura");
+                            header.Cell().Element(CellStyle).Padding(5).Text("OBS");
 
-
-                                    static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
-                                    {
-                                        return container.DefaultTextStyle(x => x.SemiBold()).Border(1).BorderColor(QuestPDF.Helpers.Colors.Black);
-                                    }
-                                });
-
-                                headerCreated = true;
-                            }
-
-                            table2.Cell().Element(CellStyle).Text("LONGE");
-                            table2.Cell().Element(CellStyle).Text("OD");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeSphere}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeCylinder}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeAxis}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeNonPapilarDistance}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeHeight}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarRightEyeNotes}");
-
-                            table2.Cell().Element(CellStyle).Border(0).Text("");
-                            table2.Cell().Element(CellStyle).Text("OE");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarLeftEyeSphere}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarLeftEyeCylinder}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarLeftEyeAxis}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarLeftEyeNonPapilarDistance}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarLeftEyeHeight}");
-                            table2.Cell().Element(CellStyle).Text($"{item.FarLeftEyeNotes}");
-
-                            table2.Cell().Element(CellStyle).Text("PERTO");
-                            table2.Cell().Element(CellStyle).Text("OD");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearRightEyeSphere}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearRightEyeCylinder}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearRightEyeAxis}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearRightEyeNonPapilarDistance}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearRightEyeHeight}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearRightEyeNotes}");
-
-                            table2.Cell().Element(CellStyle).Border(0).Text("");
-                            table2.Cell().Element(CellStyle).Text("OE");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearLeftEyeSphere}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearLeftEyeCylinder}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearLeftEyeAxis}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearLeftEyeNonPapilarDistance}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearLeftEyeHeight}");
-                            table2.Cell().Element(CellStyle).Text($"{item.NearLeftEyeNotes}");
 
                             static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
                             {
-                                return container.Border(1).BorderColor(QuestPDF.Helpers.Colors.Black).Padding(5);
+                                return container.DefaultTextStyle(x => x.SemiBold()).Border(1).BorderColor(QuestPDF.Helpers.Colors.Black);
                             }
+                        });
+
+                        table2.Cell().Element(CellStyle).Text("LONGE");
+                        table2.Cell().Element(CellStyle).Text("OD");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarRightEyeSphere}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarRightEyeCylinder}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarRightEyeAxis}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarRightEyeNonPapilarDistance}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarRightEyeHeight}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarRightEyeNotes}");
+
+                        table2.Cell().Element(CellStyle).Border(0).Text("");
+                        table2.Cell().Element(CellStyle).Text("OE");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarLeftEyeSphere}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarLeftEyeCylinder}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarLeftEyeAxis}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarLeftEyeNonPapilarDistance}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarLeftEyeHeight}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.FarLeftEyeNotes}");
+
+                        table2.Cell().Element(CellStyle).Text("PERTO");
+                        table2.Cell().Element(CellStyle).Text("OD");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearRightEyeSphere}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearRightEyeCylinder}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearRightEyeAxis}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearRightEyeNonPapilarDistance}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearRightEyeHeight}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearRightEyeNotes}");
+
+                        table2.Cell().Element(CellStyle).Border(0).Text("");
+                        table2.Cell().Element(CellStyle).Text("OE");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearLeftEyeSphere}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearLeftEyeCylinder}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearLeftEyeAxis}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearLeftEyeNonPapilarDistance}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearLeftEyeHeight}");
+                        table2.Cell().Element(CellStyle).Text($"{lens.NearLeftEyeNotes}");
+
+                        static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
+                        {
+                            return container.Border(1).BorderColor(QuestPDF.Helpers.Colors.Black).Padding(5);
                         }
-                    };
-                });
+                    });
+                }
 
                 column.Item().Table(table3 =>
                 {
