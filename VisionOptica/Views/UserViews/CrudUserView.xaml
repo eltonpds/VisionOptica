@@ -79,11 +79,12 @@
                             StrokeShape="RoundRectangle 10,10,0,0" 
                             HorizontalOptions="Start"
                             WidthRequest="520">
-                            <Grid ColumnDefinitions="200, 200, 100" Padding="10" BackgroundColor="LightGray">
+                            <Grid ColumnDefinitions="150, 100, 150, 100" Padding="10" BackgroundColor="LightGray">
                                 <Label Grid.Column="0" Text="Nome" FontAttributes="Bold"/>
                                 <Label Grid.Column="1" Text="Usuário" FontAttributes="Bold"/>
-                                <Label Grid.Column="2" Text="Ações" FontAttributes="Bold"/>
-                                <Label Grid.Column="3" />
+                                <Label Grid.Column="2" Text="Telefone" FontAttributes="Bold"/>
+                                <Label Grid.Column="3" Text="Ações" FontAttributes="Bold"/>
+                                <Label Grid.Column="4" />
                             </Grid>
                         </Border>
 
@@ -91,10 +92,11 @@
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="model:User">
                                     <Border Padding="0,0,0,0">
-                                        <Grid ColumnDefinitions="200, 200, 50, 50" Padding="10">
+                                        <Grid ColumnDefinitions="150, 100, 150, 50, 50" Padding="10">
                                             <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
                                             <Label Grid.Column="1" Text="{Binding Username}" VerticalOptions="Center" />
-                                            <ImageButton Grid.Column="2"
+                                            <Label Grid.Column="2" Text="{Binding Telefon}" VerticalOptions="Center" />
+                                            <ImageButton Grid.Column="3"
                                                 Source="edit_icon.png"
                                                 SemanticProperties.Description="Editar usuário"
                                                 HorizontalOptions="Center"
@@ -102,7 +104,7 @@
                                                 WidthRequest="32"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UserViewModel}}, Path=UpdateUserCommand}"
                                                 CommandParameter="{Binding .}" />
-                                            <ImageButton Grid.Column="3"
+                                            <ImageButton Grid.Column="4"
                                                 Source="delete_icon.png"
                                                 SemanticProperties.Description="Apagar usuário"
                                                 HorizontalOptions="Center"

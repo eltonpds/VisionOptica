@@ -363,29 +363,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
 
-        private async Task<IEnumerable<ServiceOrder>> _lookupPaymentOptionsAsync(IEnumerable<ServiceOrder> serviceOrders, IEnumerable<PaymentOption> paymentOptions)
-        {
-            var paymentOptionsLookup = paymentOptions.ToLookup(payments => payments.ServiceOrderId);
-
-            foreach (var order in serviceOrders)
-            {
-                order.PaymentOptions = paymentOptionsLookup[order.Id].ToList();
-            }
-
-            return serviceOrders;
-        }
-
-        private async Task<IEnumerable<ServiceOrder>> _lookupServiceItemsAsync(IEnumerable<ServiceOrder> serviceOrders, IEnumerable<ServiceOrderItens> serviceOrderItems)
-        {
-            var itemsLookup = serviceOrderItems.ToLookup(item => item.ServiceOrderId);
-            foreach (var order in serviceOrders)
-            {
-                order.ServiceOrderItens = itemsLookup[order.Id].ToList();
-            }
-
-            return serviceOrders;
-        }
-
         [RelayCommand]
         private async Task AddServiceOrder()
         {
@@ -471,7 +448,6 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             _serviceOrderObject.ClientAddress = SelectedClient.Adress;
             _serviceOrderObject.DoctorName = SelectedDoctor.Name;
             _serviceOrderObject.Observation = Observation;
-            _serviceOrderObject.Username = await JWToken.GetUserNameAsync();
 
             var serviceOrderSummary = new Dictionary<string, object>
             {
@@ -515,5 +491,28 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             }
         }
         #endregion
+
+        private async Task<IEnumerable<ServiceOrder>> _lookupPaymentOptionsAsync(IEnumerable<ServiceOrder> serviceOrders, IEnumerable<PaymentOption> paymentOptions)
+        {
+            var paymentOptionsLookup = paymentOptions.ToLookup(payments => payments.ServiceOrderId);
+
+            foreach (var order in serviceOrders)
+            {
+                order.PaymentOptions = paymentOptionsLookup[order.Id].ToList();
+            }
+
+            return serviceOrders;
+        }
+
+        private async Task<IEnumerable<ServiceOrder>> _lookupServiceItemsAsync(IEnumerable<ServiceOrder> serviceOrders, IEnumerable<ServiceOrderItens> serviceOrderItems)
+        {
+            var itemsLookup = serviceOrderItems.ToLookup(item => item.ServiceOrderId);
+            foreach (var order in serviceOrders)
+            {
+                order.ServiceOrderItens = itemsLookup[order.Id].ToList();
+            }
+
+            return serviceOrders;
+        }
     }
 }

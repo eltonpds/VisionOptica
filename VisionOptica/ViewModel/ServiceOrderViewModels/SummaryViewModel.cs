@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 using VisionOptica.Model;
 using VisionOptica.Model.Enums;
 using VisionOptica.PdfGenerater;
+using VisionOptica.Security;
 using VisionOptica.Services.PaymentOptionsServices;
 using VisionOptica.Services.ServiceOrderItemsServices;
 using VisionOptica.Services.ServiceOrderServices;
@@ -137,6 +138,11 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
                     ServiceOrder.DiscountPrice = DiscountPrice;
                     ServiceOrder.EmissionDate = (SelectedDate is null ? DateTime.Now : SelectedDate.Value);
+
+                    var loggedUser = await JWToken.GetLoggedUserDataAsync();
+
+                    ServiceOrder.Username = loggedUser.Name;
+                    ServiceOrder.UserTelefon = loggedUser.Telefon;
 
                     await _ceateServiceOrderAsync(ServiceOrder);
 

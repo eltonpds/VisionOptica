@@ -20,6 +20,8 @@ namespace VisionOptica.ViewModel
         private string _username;
         [ObservableProperty]
         private string _password;
+        [ObservableProperty]
+        private string _telefon;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotFirstUser))]
@@ -68,7 +70,8 @@ namespace VisionOptica.ViewModel
                     {
                         Name = Name,
                         Username = Username.Trim(),
-                        Password = Password.Trim()
+                        Password = Password.Trim(),
+                        Telefon = Telefon
                     };
 
                     user.Password = await SecurityServiceProvider.EncryptPassword(user.Password);
@@ -114,6 +117,11 @@ namespace VisionOptica.ViewModel
             {
                 try
                 {
+                    bool isUserToDeleteLogged = await _verifyIfUserToDeleteIsLoggedAsync(user.Username);
+
+                    if (isUserToDeleteLogged)
+                        await Shell.Current.DisplayAlertAsync("Erro", "O Usuário que está tentando deletar está logado no momento. Realize login com outro usuário e tente novamente", "Fechar");
+
                     await _userService.InitializeAsync();
                     await _userService.DeleteUserAsync(user);
                     await GetUsers();
@@ -123,6 +131,16 @@ namespace VisionOptica.ViewModel
                     await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
                 }
             }
+        }
+
+        private async Task<bool> _verifyIfUserToDeleteIsLoggedAsync(string username)
+        {
+            var loggedUsername = await JWToken.GetUserNameAsync();
+
+            if (loggedUsername.Equals(username))
+                return true;
+            else
+                return false;
         }
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)

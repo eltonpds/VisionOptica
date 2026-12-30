@@ -30,6 +30,7 @@ namespace VisionOptica.Model
         public double TotalPrice { get; set; }
         public double DiscountPrice { get; set; } = 0;
         public string Username { get; set; }
+        public string UserTelefon { get; set; }
         public List<ServiceOrderItens> ServiceOrderItens = new List<ServiceOrderItens>();
 
         public bool IsExcluded { get; set; } = false;

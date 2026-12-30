@@ -54,7 +54,6 @@
 
                 <ImageButton Grid.Column="2"
                     Source="delete_icon.png"
-                    BackgroundColor="Red"
                     HeightRequest="32"
                     WidthRequest="32"
                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SummaryViewModel}}, Path=DeletePaymentMethodCommand}"

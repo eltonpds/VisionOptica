@@ -59,6 +59,30 @@
             </Border>
 
             <Label 
+                Text="Telefone"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start"
+                Padding="0,15,0,0"
+                FontSize="15"/>
+
+            <Border 
+                StrokeThickness="2" 
+                StrokeShape="RoundRectangle 20,20,20,20" 
+                HorizontalOptions="Fill"
+                Padding="5,0,0,0">
+
+                <Entry x:Name="ClientNumber" Text="{Binding User.Telefon, Mode=TwoWay}" Keyboard="Telephone"
+                    Margin="5,5,5,0" 
+                    Placeholder="(81) 9 9999 9999" 
+                    FontSize="15"
+                    MaxLength="16">
+                        <Entry.Behaviors>
+                            <toolkit:MaskedBehavior Mask="(XX) X XXXX-XXXX" />
+                        </Entry.Behaviors>
+                </Entry>
+            </Border>
+                
+                <Label 
                  Text="Senha"
                  VerticalOptions="Center" 
                  HorizontalOptions="Start"

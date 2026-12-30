@@ -6,7 +6,6 @@ namespace VisionOptica.PdfGenerater
 {
     public class ServiceOrderDocument : IDocument
     {
-        bool headerCreated = false;
         public ServiceOrder ServiceOrder { get; }
 
         public ServiceOrderDocument(ServiceOrder serviceOrder)
@@ -17,7 +16,7 @@ namespace VisionOptica.PdfGenerater
         public DocumentMetadata GetMetadata() => new DocumentMetadata
         {
             Title = $"{ServiceOrder.ClientName} - O.S. {ServiceOrder.OrderNumber}",
-            Author = "Débora Santos",
+            Author = this.ServiceOrder.Username,
             Subject = "Ordem de Serviço",
             Creator = "Vision Ótica APP",
             Producer = "QuestPDF",
@@ -205,7 +204,7 @@ namespace VisionOptica.PdfGenerater
                     {
                         header.Cell().Element(CellStyle).Padding(5).Text($"ASSINATURA: ");
 
-                        header.Cell().Element(CellStyle).Padding(5).Text($"VISION ÓTICA: (81) 9 8469-0425");
+                        header.Cell().Element(CellStyle).Padding(5).Text($"VISION ÓTICA: {ServiceOrder.UserTelefon}");
                         header.Cell().Element(CellStyle).Padding(5).Text($"EMISSÃO: {ServiceOrder.EmissionDate.ToShortDateString()}");
                         header.Cell().Element(CellStyle).Padding(5).Text($"MÉDICO: {ServiceOrder.DoctorName}");
 

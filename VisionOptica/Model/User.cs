@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using SQLite;
+﻿using SQLite;
 
 namespace VisionOptica.Model
 {
@@ -9,10 +8,12 @@ namespace VisionOptica.Model
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
         [MaxLength(100), NotNull]
-        public string? Name { get; set; }
+        public string Name { get; set; }
         [MaxLength(50), NotNull]
-        public string? Username { get; set; }
+        public string Username { get; set; }
         [MaxLength(256), NotNull]
-        public string? Password { get; set; }
+        public string Password { get; set; }
+        [MaxLength(50)]
+        public string Telefon { get; set; }
     }
 }
