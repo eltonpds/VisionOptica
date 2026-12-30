@@ -6,29 +6,28 @@ namespace VisionOptica
 {
     public class ExtensionMethods
     {
-        public static User GetUserSession()
-        {
-            string userJson = Preferences.Default.Get("loggedUser", "user");
-
-            if (string.IsNullOrEmpty(userJson))
-            {
-                return null;
-            }
-
-            // Transforma o JSON de volta na classe UserSession
-            return JsonSerializer.Deserialize<User>(userJson);
-
-        }
-
         public static string ReduceFullNameToOnlyTwoWords(string name)
         {
-            string[] arrayOfNames = name.Split(separator: " ", options: StringSplitOptions.TrimEntries);
+            if (string.IsNullOrWhiteSpace(name))
+                return string.Empty;
 
-            if (arrayOfNames.Length >= 3)
-                return string.Concat(arrayOfNames[0], " ", arrayOfNames[arrayOfNames.Length - 1]);
+            var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-            else
-                return name;
+            if (parts.Length <= 2)
+                return string.Join(" ", parts);
+
+            var result = new List<string>();
+
+            result.Add(parts[0]);
+
+            for (int i = 1; i < parts.Length - 1; i++)
+            {
+                result.Add($"{char.ToUpper(parts[i][0])}.");
+            }
+
+            result.Add(parts[^1]);
+
+            return string.Join(" ", result);
         }
 
         public static List<T> ReduceEveryNameToTwoWords<T>(List<T> listOfObject) where T: IModificated
@@ -53,19 +52,16 @@ namespace VisionOptica
 
         public static string TransformNumbersCulture(double number)
         {
-            string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
-            return $"R$ {numberString}";
+            if (double.TryParse(number.ToString(), out double result))
+            {
+                string numberString = number.ToString("F2", CultureInfo.CurrentCulture);
+                return $"R$ {numberString}";
+            }
+            return string.Empty;
         }
-        public static int CreateOrderNumberAcordinglyToDate()
+        public static int CreateOrderNumber()
         {
-            int year, month, day, hour, minute;
-            year = DateTime.Now.Year;
-            month = DateTime.Now.Month;
-            day = DateTime.Now.Day;
-            hour = DateTime.Now.Hour;
-            minute = DateTime.Now.Minute;
-
-            return int.Parse($"{year}{month}{day}{hour}{minute}");
+            return Random.Shared.Next(0000, 9999);
         }
     }
 }

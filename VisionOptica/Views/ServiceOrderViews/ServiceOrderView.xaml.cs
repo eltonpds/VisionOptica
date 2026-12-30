@@ -1,11 +1,6 @@
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
+using CommunityToolkit.Maui.Core.Extensions;
 using VisionOptica.Model;
 using VisionOptica.Services.ClientServices;
-using VisionOptica.Services.DoctorServices;
-using VisionOptica.Services.FrameServices;
-using VisionOptica.Services.LensServices;
 using VisionOptica.Services.ServiceOrderServices;
 using VisionOptica.ViewModel.ServiceOrderViewModels;
 
@@ -13,65 +8,104 @@ namespace VisionOptica.Views.ServiceOrderViews;
 
 public partial class ServiceOrderView : ContentPage
 {
-	private readonly IServiceOrderService _serviceOrderService;
+    private readonly IServiceOrderService _serviceOrderService;
     private readonly IClientService _clientService;
-    private readonly IDoctorService _doctorService;
+    private MonthOption _selectedMonth;
 
-    public ServiceOrderViewModel ViewModel => BindingContext as ServiceOrderViewModel;
-
-    private ObservableCollection<ServiceOrderList> _serviceOrderLists;
-
-    private VisionOptica.Model.Frame _selectedFrame;
-
-    public VisionOptica.Model.Frame SelectedFrame
+    public MonthOption SelectedMonth
     {
-        get => _selectedFrame;
+        get => _selectedMonth;
         set
         {
-            if (_selectedFrame != value)
+            if (_selectedMonth != value)
             {
-                _selectedFrame = value;
+                _selectedMonth = value;
                 OnPropertyChanged();
             }
         }
     }
 
-    private Lens _selectedLens;
+    private string _selectedYear;
 
-    public Lens SelectedLens
+    public string SelectedYear
     {
-        get => _selectedLens;
+        get => _selectedYear;
         set
         {
-            if (_selectedLens != value)
+            if (_selectedYear != value)
             {
-                _selectedLens = value;
+                _selectedYear = value;
                 OnPropertyChanged();
             }
         }
     }
 
-    public ServiceOrderView(ServiceOrderViewModel serviceOrderViewModel, IServiceOrderService serviceOrderService, IClientService clientService,
-                                IDoctorService doctorService, IFrameService frameService, ILensService lensService)
-	{
+    public ServiceOrderView(ServiceOrderViewModel serviceOrderViewModel, IServiceOrderService serviceOrderService, IClientService clientService)
+    {
+        InitializeComponent();
+
         BindingContext = serviceOrderViewModel;
-
-		InitializeComponent();
-        TurnAllDropdwonInvisible();
-
-        serviceOrderViewModel.NotifyViewAction = ShowAddedItemDisplayAsync;
         _serviceOrderService = serviceOrderService;
         _clientService = clientService;
-        _doctorService = doctorService;
+
+        YearList.SelectedIndex = 0;
+        MonthList.SelectedIndex = 0;
     }
 
-    private void TurnAllDropdwonInvisible()
+    #region ServiceOrder Filter
+    private async void OnSearchBarTextServiceOrderChanged(object sender, TextChangedEventArgs e)
     {
-        DropdownBorderClient.IsVisible = false;
-        DropdownBorderDoctor.IsVisible = false;
+        string filteredText = ((SearchBar)sender).Text;
+
+        if (BindingContext is ServiceOrderViewModel viewModel)
+        {           
+            ServiceOrderLists.ItemsSource = viewModel.ServiceOrderList;
+
+            if (viewModel.ServiceOrderList.Count() == 0 || string.IsNullOrEmpty(filteredText))
+            {
+                ServiceOrderLists.IsVisible = false;
+                DropdownBorderServiceOrder.IsVisible = false;
+                ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList.ToObservableCollection();
+            }
+            else
+            {
+                int orderNumber = int.Parse(((SearchBar)sender).Text);
+
+                var result = viewModel.ServiceOrderList
+                    .Where(x => x.OrderNumber.Equals(orderNumber))
+                    .ToList();
+
+                ServiceOrderLists.ItemsSource = result;
+                ServiceOrderLists.IsVisible = result.Any();
+                DropdownBorderServiceOrder.IsVisible = result.Any();
+            }
+        }
     }
 
-    #region Client dropdown
+    private void OnSelectionServiceOrderChanged(object sender, SelectionChangedEventArgs e)
+    {
+        ServiceOrder serviceOrder = (ServiceOrder)e.CurrentSelection.FirstOrDefault();
+        List<ServiceOrder> serviceOrders = new List<ServiceOrder>();
+
+        if (serviceOrder is not null)
+            serviceOrders.Add(serviceOrder);
+
+        if (serviceOrders.Any() && serviceOrders.FirstOrDefault().OrderNumber is int selectedServiceOrder)
+        {
+            FilterSearchBarServiceOrder.Text = selectedServiceOrder.ToString();
+            ServiceOrderLists.IsVisible = false;
+            DropdownBorderServiceOrder.IsVisible = false;
+
+            if (BindingContext is ServiceOrderViewModel viewModel)
+                viewModel.SelectedServiceOrder = serviceOrders.Where(x => x.OrderNumber.Equals(selectedServiceOrder)).FirstOrDefault();
+
+            ServiceOrderCollectionView.ItemsSource = serviceOrders.Where(x => x.OrderNumber.Equals(selectedServiceOrder));
+            ((CollectionView)sender).SelectedItem = null;
+        }
+    }
+    #endregion
+
+    #region Client Filter
     private async void OnSearchBarTextClientChanged(object sender, TextChangedEventArgs e)
     {
         string filteredText = ((SearchBar)sender).Text;
@@ -81,6 +115,10 @@ public partial class ServiceOrderView : ContentPage
         if (clients.Count() == 0 || string.IsNullOrEmpty(filteredText))
         {
             ClientsList.IsVisible = false;
+            DropdownBorderClient.IsVisible = false;
+            
+            if (BindingContext is ServiceOrderViewModel viewModel)
+                ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList;
         }
         else
         {
@@ -100,163 +138,104 @@ public partial class ServiceOrderView : ContentPage
         List<Client> clientList = new List<Client>();
 
         if (client is not null)
-        {
             clientList.Add(client);
-        }
-
 
         if (clientList.Any() && clientList.FirstOrDefault().Name is string selectedClient)
         {
             FilterSearchBarClient.Text = selectedClient;
-            ClientTelefonEntry.Text = clientList.Where(x => x.Name.Equals(selectedClient)).First().Telefon;
             ClientsList.IsVisible = false;
             DropdownBorderClient.IsVisible = false;
 
             if (BindingContext is ServiceOrderViewModel viewModel)
+            {
                 viewModel.SelectedClient = clientList.FirstOrDefault();
+                ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList.Where(x => x.ClientName.Contains(selectedClient));
+            }
 
             ((CollectionView)sender).SelectedItem = null;
         }
     }
     #endregion
 
-    #region Doctor dropdown
-    private async void OnSearchBarTextDoctorChanged(object sender, TextChangedEventArgs e)
+    private void OnSelectedMonthChanged(object sender, EventArgs e)
     {
-        string filteredText = ((SearchBar)sender).Text;
-        var doctors = await _doctorService.GetDoctorByNameAsync(filteredText);
-        DoctorsList.ItemsSource = doctors;
-
-        if (doctors.Count() == 0 || string.IsNullOrEmpty(filteredText))
+        if (sender is Picker picker && picker.SelectedItem is MonthOption selectedMonth)
         {
-            DoctorsList.IsVisible = false;
-        }
-        else
-        {
-            var result = doctors
-                .Where(x => x.Name.Contains(((SearchBar)sender).Text, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            DoctorsList.ItemsSource = result;
-            DoctorsList.IsVisible = result.Any();
-            DropdownBorderDoctor.IsVisible = result.Any();
-        }
-    }
-
-    private void OnSelectionDoctorChanged(object sender, SelectionChangedEventArgs e)
-    {
-        Doctor doctor = (Doctor)e.CurrentSelection.FirstOrDefault();
-        List<Doctor> doctorList = new List<Doctor>();
-
-        if (doctor is not null)
-        {
-            doctorList.Add(doctor);
-        }
-
-
-        if (doctorList.Any() && doctorList.FirstOrDefault().Name is string selectedDoctor)
-        {
-            FilterSearchBarDoctor.Text = selectedDoctor;
-            DoctorsList.IsVisible = false;
-            DropdownBorderDoctor.IsVisible = false;
+            SelectedMonth = selectedMonth;
 
             if (BindingContext is ServiceOrderViewModel viewModel)
-                viewModel.SelectedDoctor = doctorList.FirstOrDefault();
-        }
+                if (viewModel.ServiceOrderList.Count() is not 0 && selectedMonth is not null && selectedMonth.Value is 0 && SelectedYear is "Todos")
+                    _returnListWithoutAnyFilter(viewModel);
 
-        ((CollectionView)sender).SelectedItem = null;
-    }
-    #endregion
+                else if (viewModel.ServiceOrderList.Count() is not 0 && selectedMonth is not null && selectedMonth.Value is not 0 && SelectedYear is "Todos")
+                    _returnListWithMonthFilter(viewModel, selectedMonth.Value);
 
-    private async void OnGoBackButtonClicked(object sender, EventArgs args)
-    {
-        if (BindingContext is ServiceOrderViewModel viewModel)
-        { 
-            var serviceOrderLists = viewModel.ServiceOrdersList;
+                else if (viewModel.ServiceOrderList.Count() is not 0 && selectedMonth is not null && selectedMonth.Value is 0 && SelectedYear is not null && SelectedYear is not "Todos")
+                    _returnListWithYearFilter(viewModel, int.Parse(SelectedYear));
 
-            if (serviceOrderLists.Count > 0)
-            {
-                bool isConfirmed = await DisplayAlertAsync("Contem itens no carrinho, ao sair, o carrinho será zerado", "Certeza deseja sair?", "Sim", "Não");
-
-                if (isConfirmed)
-                {
-                    serviceOrderLists.Clear();
-                    viewModel.ButtonIsEnabled = false;
-                    await Shell.Current.GoToAsync("//home", animate: true);
-                }
-            }
-            else
-            {
-                await Shell.Current.GoToAsync("//home", animate: true);
-            }
+                else if (viewModel.ServiceOrderList.Count() is not 0 && selectedMonth is not null && selectedMonth.Value is not 0 && SelectedYear is not null && SelectedYear is not "Todos")
+                    _returnListWithMonthAndYearFilter(viewModel, selectedMonth.Value, int.Parse(SelectedYear));
         }
     }
 
-    private void OnSelectedFrameChanged(object sender, EventArgs e)
+    private void OnSelectedYearChanged(object? sender, EventArgs e)
     {
-        var picker = (Picker)sender;
-        int selectedIndex = picker.SelectedIndex;
-
-        if (selectedIndex is not -1)
+        if (sender is Picker picker && picker.SelectedItem is string selectedYear)
         {
-            VisionOptica.Model.Frame frame = picker.ItemsSource[selectedIndex] as VisionOptica.Model.Frame;
-            FramePrice.Text = frame.PriceNewCurrent;
-        }
-        else
-            FramePrice.Text = string.Empty;
-    }
-
-    private void OnSelectedLensChanged(object sender, EventArgs e)
-    {
-        var picker = (Picker)sender;
-        int selectedIndex = picker.SelectedIndex;
-
-        if (selectedIndex is not -1)
-        {
-            Lens lens = picker.ItemsSource[selectedIndex] as Lens;
-            LensPrice.Text = lens.PriceNewCurrent;
-        }
-        else 
-            LensPrice.Text = string.Empty;
-    }
-
-    private async void ShowAddedItemDisplayAsync()
-    {
-        if (BindingContext is ServiceOrderViewModel viewModel)
-        {
-            bool isConfirmed = await DisplayAlertAsync("Produto adicionado", "Deseja Zerar os valores?", "Sim", "Não");
-
-            if (isConfirmed)
+            SelectedYear = selectedYear;
+            if (BindingContext is ServiceOrderViewModel viewModel)
             {
-                viewModel.FrameName = string.Empty;
-                viewModel.FramePrice = 0;
-                viewModel.LensName = string.Empty;
-                viewModel.LensPrice = 0;
+                if (selectedYear is "Todos" && SelectedMonth is not null && SelectedMonth.Value is 0 && viewModel.ServiceOrderList.Count() is not 0)
+                    _returnListWithoutAnyFilter(viewModel);
 
-                FarLeftEyeSphere.Text = string.Empty;
-                FarLeftEyeCylinder.Text = string.Empty;
-                FarLeftEyeAxis.Text = string.Empty;
-                FarLeftEyeNonPapilarDistance.Text = string.Empty;
-                FarLeftEyeHeight.Text = string.Empty;
+                if (selectedYear is "Todos" && SelectedMonth is not null && SelectedMonth.Value is not 0 && viewModel.ServiceOrderList.Count() is not 0)
+                    _returnListWithMonthFilter(viewModel, SelectedMonth.Value);
 
-                NearLeftEyeSphere.Text = string.Empty;
-                NearLeftEyeCylinder.Text = string.Empty;
-                NearLeftEyeAxis.Text = string.Empty;
-                NearLeftEyeNonPapilarDistance.Text = string.Empty;
-                NearLeftEyeHeight.Text = string.Empty;
+                if (selectedYear is not "Todos" && SelectedMonth is not null && SelectedMonth.Value is 0 && viewModel.ServiceOrderList.Count() is not 0)
+                    _returnListWithYearFilter(viewModel, int.Parse(selectedYear));
 
-                FarRightEyeSphere.Text = string.Empty;
-                FarRightEyeCylinder.Text = string.Empty;
-                FarRightEyeAxis.Text = string.Empty;
-                FarRightEyeNonPapilarDistance.Text = string.Empty;
-                FarRightEyeHeight.Text = string.Empty;
-
-                NearRightEyeSphere.Text = string.Empty;
-                NearRightEyeCylinder.Text = string.Empty;
-                NearRightEyeAxis.Text = string.Empty;
-                NearRightEyeNonPapilarDistance.Text = string.Empty;
-                NearRightEyeHeight.Text = string.Empty; 
+                if (selectedYear is not "Todos" && SelectedMonth is not null && SelectedMonth.Value is not 0 && viewModel.ServiceOrderList.Count() is not 0)
+                    _returnListWithMonthAndYearFilter(viewModel, SelectedMonth.Value, int.Parse(selectedYear));                    
             }
         }
+    }
+
+    private void _returnListWithoutAnyFilter(ServiceOrderViewModel viewModel)
+    {
+        ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList.OrderByDescending(o => o.EmissionDate).ToObservableCollection();
+    }
+
+    private void _returnListWithYearFilter(ServiceOrderViewModel viewModel, int year)
+    {
+        ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList
+                                                                        .Where(x => x.EmissionDate.Year.Equals(year))
+                                                                            .OrderByDescending(x => x.EmissionDate)
+                                                                                .ToObservableCollection();
+    }
+
+    private void _returnListWithMonthFilter(ServiceOrderViewModel viewModel, int month)
+    {
+        ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList
+                                                                        .Where(x => x.EmissionDate.Month.Equals(month))
+                                                                            .OrderByDescending(o => o.EmissionDate)
+                                                                                .ToObservableCollection();
+    }
+
+    private void _returnListWithMonthAndYearFilter(ServiceOrderViewModel viewModel, int month, int year)
+    {
+        ServiceOrderCollectionView.ItemsSource = viewModel.ServiceOrderList
+                                                                    .Where(x => x.EmissionDate.Month.Equals(month) && x.EmissionDate.Year.Equals(year))
+                                                                        .OrderByDescending(o => o.EmissionDate)
+                                                                            .ToObservableCollection();
+    }
+
+    private async void NewServiceOrderButton_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("createServiceOrderView", animate: true);
+    }
+
+    private async void OnGoBackButtonClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//home", animate: true);
     }
 }

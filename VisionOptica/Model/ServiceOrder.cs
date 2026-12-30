@@ -1,50 +1,38 @@
 ﻿using SQLite;
+using System.ComponentModel.DataAnnotations.Schema;
 using VisionOptica.Model.Enums;
 
 namespace VisionOptica.Model
 {
-    [Table("ServiceOrder")]
+    [SQLite.Table("ServiceOrder")]
     public class ServiceOrder
     {
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
         public int OrderNumber { get; set; }
+        [NotMapped]
         public string ClientName { get; set; }
+        public string ReducedClientName { get; set; }
         public string ClientTelefone { get; set; }
+        public string ClientAddress { get; set; }
         public string DoctorName { get; set; }
-        public string FrameName { get; set; }
-        public double FramePrice { get; set; }
-        public string LensName { get; set; }
-        public double LensPrice { get; set; }
+        [NotMapped]
+        public string ReducedDoctorName { get; set; }
 
-        public string Observation { get; set; }
-
-        public double NearLeftEyeSphere { get; set; }
-        public double NearLeftEyeCylinder { get; set; }
-        public double NearLeftEyeAxis { get; set; }
-        public double NearLeftEyeNonPapilarDistance { get; set; }
-        public double NearLeftEyeHeight { get; set; }
-        public double FarLeftEyeSphere { get; set; }
-        public double FarLeftEyeCylinder { get; set; }
-        public double FarLeftEyeAxis { get; set; }
-        public double FarLeftEyeNonPapilarDistance { get; set; }
-        public double FarLeftEyeHeight { get; set; }
-        public double NearRightEyeSphere { get; set; }
-        public double NearRightEyeCylinder { get; set; }
-        public double NearRightEyeAxis { get; set; }
-        public double NearRightEyeNonPapilarDistance { get; set; }
-        public double NearRightEyeHeight { get; set; }
-        public double FarRightEyeSphere { get; set; }
-        public double FarRightEyeCylinder { get; set; }
-        public double FarRightEyeAxis { get; set; }
-        public double FarRightEyeNonPapilarDistance { get; set; }
-        public double FarRightEyeHeight { get; set; }
+        public string? Observation { get; set; }
+        public DateTime EmissionDate { get; set; }
+        [NotMapped]
+        public string EmissionDateString { get; set; }
 
         public PaymentMethodEnum PaymentMethod { get; set; }
         public double PaymentPrice { get; set; }
-
+        public List<PaymentOption> PaymentOptions = new List<PaymentOption>();
         public double TotalPrice { get; set; }
+        public double DiscountPrice { get; set; } = 0;
+        public string Username { get; set; }
+        public string UserTelefon { get; set; }
+        public List<ServiceOrderItens> ServiceOrderItens = new List<ServiceOrderItens>();
 
-
+        public bool IsExcluded { get; set; } = false;
     }
 }

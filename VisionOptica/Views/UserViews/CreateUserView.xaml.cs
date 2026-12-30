@@ -9,9 +9,10 @@ public partial class CreateUserView : ContentPage
 
     public CreateUserView(UserViewModel userViewModel, IUserService userService)
 	{
+		InitializeComponent();
+
         BindingContext = userViewModel;
 
-		InitializeComponent();
         _userService = userService;
     }
 

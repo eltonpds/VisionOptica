@@ -21,16 +21,27 @@ namespace VisionOptica.ViewModel
         [RelayCommand]
         private async Task UpdateUser()
         {
-            if (!string.IsNullOrEmpty(User.Name))
+            if (!string.IsNullOrEmpty(User.Name) && !string.IsNullOrEmpty(User.Username))
             {
+                User.Username = User.Username.Trim();
+
                 await _userService.InitializeAsync();
-                await _userService.UpdateUserAsync(_user);
+
+                if (string.IsNullOrEmpty(User.Password))
+                {
+                    var user = await _userService.GetUserByIdAsync(User.Id);
+                    User.Password = user.Password;
+                } 
+                else
+                    User.Password = await Security.SecurityServiceProvider.EncryptPassword(User.Password.Trim());
+
+                await _userService.UpdateUserAsync(User);
 
                 await Shell.Current.GoToAsync("..", animate: true);
             }
             else
             {
-                await Shell.Current.DisplayAlertAsync("Error", "Campo(s) não preenchido(s)", "OK");
+                await Shell.Current.DisplayAlertAsync("Erro", "Campo(s) não preenchido(s)", "Fechar");
             }
         }
     }

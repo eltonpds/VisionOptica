@@ -26,7 +26,7 @@ namespace VisionOptica.Services.LensServices
 
         public async Task<IEnumerable<Lens>> GetLenssAsync()
         {
-            return await _dbConnection.Table<Lens>().ToListAsync();
+            return await _dbConnection.Table<Lens>().OrderBy(o => o.Name).ToListAsync();
         }
 
         public async Task<IEnumerable<Lens>> GetLensByNameAsync(string name)

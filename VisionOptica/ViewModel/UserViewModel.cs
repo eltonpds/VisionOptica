@@ -1,12 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
 using VisionOptica.Model;
+using VisionOptica.Security;
 using VisionOptica.Services.UserServices;
+using static VisionOptica.ViewModel.LoginViewModel;
 
 namespace VisionOptica.ViewModel
 {
-    public partial class UserViewModel: ObservableObject
+    public partial class UserViewModel: ObservableObject, IQueryAttributable
     {
         private readonly IUserService _userService;
         public ObservableCollection<User> Users { get; set; } = new();
@@ -17,6 +20,14 @@ namespace VisionOptica.ViewModel
         private string _username;
         [ObservableProperty]
         private string _password;
+        [ObservableProperty]
+        private string _telefon;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsNotFirstUser))]
+        private bool _isFirstUser;
+
+        public bool IsNotFirstUser => !IsFirstUser;
 
         public UserViewModel(IUserService userService)
         {
@@ -37,6 +48,7 @@ namespace VisionOptica.ViewModel
                 {
                     foreach (var user in users)
                     {
+                        user.Password = string.Empty;
                         Users.Add(user);
                     }
                 }
@@ -57,15 +69,26 @@ namespace VisionOptica.ViewModel
                     User user = new()
                     {
                         Name = Name,
-                        Username = Username,
-                        Password = Password
+                        Username = Username.Trim(),
+                        Password = Password.Trim(),
+                        Telefon = Telefon
                     };
+
+                    user.Password = await SecurityServiceProvider.EncryptPassword(user.Password);
 
                     await _userService.InitializeAsync();
                     await _userService.CreateUserAsync(user);
+
+                    if (IsFirstUser)
+                    {
+                        await Shell.Current.DisplayAlertAsync("Sucesso", "Usuário cadastrado! Faça login para continuar.", "OK");
+                        await Shell.Current.GoToAsync("///login", animate: true);
+                        return;
+                    }
+
                     await _userService.GetUsersAsync();
 
-                    await Shell.Current.GoToAsync("..");
+                    await Shell.Current.GoToAsync("..", animate: true);
                 }
                 else
                 {
@@ -94,6 +117,11 @@ namespace VisionOptica.ViewModel
             {
                 try
                 {
+                    bool isUserToDeleteLogged = await _verifyIfUserToDeleteIsLoggedAsync(user.Username);
+
+                    if (isUserToDeleteLogged)
+                        await Shell.Current.DisplayAlertAsync("Erro", "O Usuário que está tentando deletar está logado no momento. Realize login com outro usuário e tente novamente", "Fechar");
+
                     await _userService.InitializeAsync();
                     await _userService.DeleteUserAsync(user);
                     await GetUsers();
@@ -103,6 +131,24 @@ namespace VisionOptica.ViewModel
                     await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
                 }
             }
+        }
+
+        private async Task<bool> _verifyIfUserToDeleteIsLoggedAsync(string username)
+        {
+            var loggedUsername = await JWToken.GetUserNameAsync();
+
+            if (loggedUsername.Equals(username))
+                return true;
+            else
+                return false;
+        }
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("IsFirstUser", out var value) && value is bool result)
+                IsFirstUser = result;
+            else
+                IsFirstUser = false;
         }
     }
 }

@@ -1,33 +1,26 @@
 using Microsoft.Maui.Controls.Shapes;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using VisionOptica.Model;
-using VisionOptica.Model.Enums;
 using VisionOptica.Services.ServiceOrderServices;
 using VisionOptica.ViewModel.ServiceOrderViewModels;
 
 namespace VisionOptica.Views.ServiceOrderViews;
 
-[QueryProperty(nameof(ServiceOrderList), "ServiceOrderListSummary")]
+[QueryProperty(nameof(ServiceOrder), "ServiceOrderSummary")]
 public partial class SummaryView : ContentPage, INotifyPropertyChanged
 {
     private readonly IServiceOrderService _serviceOrderService;
-    private ObservableCollection<ServiceOrderList> _serviceOrderList;
+    private ServiceOrder _serviceOrder;
 
     Color lighGrey = Color.FromArgb("FFD3D3D3");
     double size = 250, valueSize = 100, paymentEntrySize = 200;
 
     private double _totalPricePay;
 
-    public ObservableCollection<ItemPickerEnum> PickerEnumList { get; set; } = new();
-
-    private ItemPickerEnum _selectedPickerEnum;
-
     private double _paymentValue;
 
-    private bool[] calculatedEntriedValue = new bool[Enum.GetNames(typeof(PaymentMethodEnum)).Length];
+    private IEnumerable<Entry> _allPaymentEntries;
 
-    // The property your Entry will bind to
     public double PaymentValue
     {
         get => _paymentValue;
@@ -41,13 +34,13 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         }
     }
 
-    public ObservableCollection<ServiceOrderList> ServiceOrderList
+    public ServiceOrder ServiceOrder
     {
-        get => _serviceOrderList;
+        get => _serviceOrder;
         set
         {
-            _serviceOrderList = value;
-            CreateAndPopulateEntriesAccordinglyToTheList(_serviceOrderList);
+            _serviceOrder = value;
+            CreateAndPopulateEntriesAccordinglyToTheList(_serviceOrder);
         }
     }
 
@@ -58,125 +51,161 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         InitializeComponent();
     }
 
-    private async void OnIncludeNewPaymentMethodButtonClicked(object sender, EventArgs args)
-    {
-        var pickerEnumList = _verifyViewModelToGetPickerEnumList();
-
-        var framePickerPaymentMethod = _createAndPopulatePickerPaymentMethodWithBorders(pickerEnumList);
-        var frameEntryPrice = _createAndPopulateEntryValueWithBorders(isValueFromPaymentMethod: true);
-
-        var imageButton = _createImageButtonToRemoveLayoutWhenClicked();
-
-        HorizontalStackLayout horizontalLayout = _createNewPaymentMethodBeneath(picker: framePickerPaymentMethod, 
-                                                                                    entry: frameEntryPrice, 
-                                                                                        imageButton: imageButton);
-
-        imageButton.CommandParameter = horizontalLayout;
-        imageButton.Clicked += _onDeletePaymentMethodClicked;
-        PaymentStack.Children.Add(horizontalLayout);
-    }
-
-    private void _onDeletePaymentMethodClicked(object? sender, EventArgs e)
-    {
-        var button = (ImageButton)sender;
-
-        var id = button.Parent.Parent.Id;
-
-        var layout = Window.GetVisualTreeDescendants().OfType<HorizontalStackLayout>().Where(x => x.Id == id).FirstOrDefault();
-
-        PaymentStack.Remove(layout);
-    }
-
     private void OnRefreshTotalPriceToPayClicked(object sender, EventArgs e)
     {
-        var button = RefreshTotalPriceButton;
-        button.IsEnabled = false;
+        _totalPricePay = _serviceOrder.TotalPrice;
 
-        var allPaymentEntries = PaymentStack.GetVisualTreeDescendants().OfType<Entry>();
+        var allValues = _getAllPaymentEntries().Select(s => s.Text);
 
-        var allValues = allPaymentEntries.Select(s => s.Text).ToList();
         foreach (var (value, index) in allValues.Select((value, index) => (value, index)))
         {
-            if (calculatedEntriedValue[index] is false)
-            {
-                _totalPricePay = _calculateTotalPriceToPay(double.TryParse(value, out double result) ? result : 0, button);
-                _verifyViewModelToSendTotalPriceValue(_totalPricePay);
-                calculatedEntriedValue[index] = true;
-            }
+            _totalPricePay = _calculateTotalPriceToPay(double.TryParse(value, out double result) ? result : 0);
+            _verifyViewModelToSendTotalPriceValue((double)_totalPricePay);
         }
     }
 
-    private double _calculateTotalPriceToPay(double paymentValue, ImageButton button)
+    private void _onRemoveItemRecalculateTotalPriceToPay(ServiceOrderItens items)
+    {
+        double framePrice = (items.FramePrice is null ? 0 : (double)items.FramePrice);
+        double lensPrice = (items.LensPrice is null ? 0 : (double)items.LensPrice);
+
+        _totalPricePay += framePrice;
+        _totalPricePay += lensPrice;
+        _verifyViewModelToSendTotalPriceValue((double)_totalPricePay);
+    }
+
+    private double _calculateTotalPriceToPay(double paymentValue)
     {
         if (_totalPricePay - paymentValue < 0)
-        {
-            DisplayAlertAsync("Valor não permitido", "Resultado será negativo", "OK");
-            button.IsEnabled = true;
-            return _totalPricePay;
-        }
-        else
-        {
-            _totalPricePay -= paymentValue;
-            if (_totalPricePay is 0)
-                button.IsEnabled = false;
-            else
-                button.IsEnabled = true;
+            DisplayAlertAsync("Valor não permitido", "Resultado será negativo", "Fechar");
 
-            return _totalPricePay;
-        }
+        _totalPricePay -= paymentValue;
+
+        return _totalPricePay;
     }
 
-    private ObservableCollection<ItemPickerEnum> _verifyViewModelToGetPickerEnumList()
+    private IEnumerable<Entry> _getAllPaymentEntries()
     {
-        if (BindingContext is SummaryViewModel viewModel)
+        return PaymentStack.GetVisualTreeDescendants().OfType<Entry>();
+    }
+
+    private void _resetAllPaymentEntries()
+    {
+        _allPaymentEntries = _getAllPaymentEntries();
+
+        foreach (var item in _allPaymentEntries)
         {
-            var pickerEnumList = viewModel.PickerEnumList;
-            return pickerEnumList;
+            item.Text = string.Empty;
         }
-        else { return new ObservableCollection<ItemPickerEnum>() { }; }
     }
 
     private void _verifyViewModelToSendTotalPriceValue(double totalPricePay)
     {
         if (BindingContext is SummaryViewModel viewModel)
         {
+            //    _serviceOrder.TotalPrice = totalPricePay;
+            viewModel.TotalPriceToPay = totalPricePay;
             viewModel.TotalPriceToPayString = ExtensionMethods.TransformNumbersCulture(totalPricePay);
         }
     }
 
-    private void _totalPriceToPay(double framePrice, double lensPrice)
+    private double _totalPriceToPayList(List<double> framePrice, List<double> lensPrice)
     {
-        _totalPricePay += (framePrice is 0) ? 0 : framePrice;
-        _totalPricePay += lensPrice;
+        foreach (var item in framePrice)
+        {
+            _totalPricePay += item;
+        }
+        foreach (var item in lensPrice)
+        {
+            _totalPricePay += item;
+        }
 
         if (BindingContext is SummaryViewModel viewModel)
         {
             viewModel.TotalPriceToPay = _totalPricePay;
             viewModel.TotalPriceToPayString = ExtensionMethods.TransformNumbersCulture(viewModel.TotalPriceToPay);
         }
+
+        return _totalPricePay;
     }
 
-    private void CreateAndPopulateEntriesAccordinglyToTheList(ObservableCollection<ServiceOrderList> serviceOrderLists)
+    private void CreateAndPopulateEntriesAccordinglyToTheList(ServiceOrder serviceOrder)
     {
-        if (serviceOrderLists.Count() >= 2)
+        if (serviceOrder.ServiceOrderItens.Count() >= 2)
         {
-            _createGridForMoreThanOneServiceOrder(serviceOrderLists);
+            _createGridForMoreThanOneServiceOrder(serviceOrder);
         }
         else
         {
-            _createGridForOneServiceOrder(serviceOrderLists);
+            _createGridForOneServiceOrder(serviceOrder);
         }
     }
 
-    private void _createGridForMoreThanOneServiceOrder(ObservableCollection<ServiceOrderList> serviceOrderLists)
+    private void _createGridForMoreThanOneServiceOrder(ServiceOrder serviceOrder)
     {
-        foreach (var item in serviceOrderLists)
+        MainStack.Clear();
+
+        List<double> framesPrices = new List<double>();
+        List<double> lensesPrices = new List<double>();
+        foreach (var item in serviceOrder.ServiceOrderItens)
         {
-            var itemId = serviceOrderLists.IndexOf(item);
-            var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
-            var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
-            var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
-            var lensEntryPrice = _createAndPopulateEntryValueWithBorders(item.LensPrice);
+            var itemId = serviceOrder.ServiceOrderItens.IndexOf(item);
+            var frameChildren = new HorizontalStackLayout();
+            var lensChildren = new HorizontalStackLayout();
+            framesPrices.Add(item.FramePrice is null ? 0 : (double)item.FramePrice);
+            lensesPrices.Add(item.LensPrice is null ? 0 : (double)item.LensPrice);
+
+            if (item.FrameName is not null)
+            {
+                var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
+                var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice is null ? 0 : (double)item.FramePrice);
+
+                frameChildren = new HorizontalStackLayout()
+                {
+                    Children =
+                    {
+                        new VerticalStackLayout
+                        {
+                            Children =
+                            {
+                                new Label { Text = "Armação: " },
+                                frameEntryName
+                            }
+                        },
+                        new VerticalStackLayout
+                        {
+                            Children =
+                            {
+                                new Label { Text = "Valor: " },
+                                frameEntryPrice
+                            }
+                        }
+                     }
+                };
+            }
+
+            if (item.LensName is not null)
+            {
+                var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
+                var lensEntryPrice = _createAndPopulateEntryValueWithBorders(item.LensPrice is null ? 0 : (double)item.LensPrice);
+
+                lensChildren = new HorizontalStackLayout
+                {
+                    Children =
+                    {
+                        new VerticalStackLayout
+                        {
+                            new Label { Text = "Lente: "},
+                            lensEntryName
+                        },
+                        new VerticalStackLayout
+                        {
+                            new Label { Text = "Valor: "},
+                            lensEntryPrice
+                        }
+                    }
+                };
+            }
 
             var imageButton = _createImageButtonToRemoveLayoutWhenClicked();
 
@@ -187,160 +216,137 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
                 HorizontalOptions = LayoutOptions.Start,
                 Children =
                 {
-                    new HorizontalStackLayout
-                    {
-                        Spacing = 10,
-                        Children =
-                        {
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Armação: " },
-                                    frameEntryName
-                                }
-                            },
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Valor: " },
-                                    frameEntryPrice
-                                }
-                            },
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Lente: "},
-                                    lensEntryName
-                                }
-                            },
-                            new VerticalStackLayout
-                            {
-                                Children =
-                                {
-                                    new Label { Text = "Valor: "},
-                                    lensEntryPrice
-                                }
-                            },
-                            imageButton
-                        }
-                    }
+                    frameChildren,
+                    lensChildren,
+                    imageButton
                 }
             };
 
             imageButton.CommandParameter = layout;
-            imageButton.Clicked += _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderList;
+            imageButton.Clicked += _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderItens;
 
-            MainStack.Children.Add(layout);
+            MainStack.Children.Add(layout);   
             MainStack.WidthRequest = 800;
 
-            _totalPriceToPay(item.FramePrice, item.LensPrice);
         }
+        serviceOrder.TotalPrice = _totalPriceToPayList(framesPrices, lensesPrices);
     }
 
-    private void _createGridForOneServiceOrder(ObservableCollection<ServiceOrderList> serviceOrderLists)
+    private void _createGridForOneServiceOrder(ServiceOrder serviceOrder, bool anyItemHasBeenRemoved = false)
     {
-        foreach (var item in serviceOrderLists)
+        MainStack.Clear();
+
+        foreach (var item in serviceOrder.ServiceOrderItens)
         {
-            var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
-            var frameEntryPrice = _createAndPopulateEntryValueWithBorders(item.FramePrice);
+            double framePrice = (item.FramePrice is null ? 0 : (double)item.FramePrice);
+            double lensPrice = item.LensPrice is null ? 0 : (double)item.LensPrice;
 
-            HorizontalStackLayout horizontalStack1 = new HorizontalStackLayout
+            if (item.FrameName is not null)
             {
-                Spacing = 20,
-                Margin = new Thickness(0, 5),
-                Children =
+                var frameEntryName = _createAndPopulateEntryNameWithBorders(item.FrameName);
+                var frameEntryPrice = _createAndPopulateEntryValueWithBorders(framePrice);
+
+                HorizontalStackLayout horizontalStack1 = new HorizontalStackLayout
                 {
-                    new VerticalStackLayout
+                    Spacing = 20,
+                    Margin = new Thickness(0, 5),
+                    Children =
                     {
-                        Children = {
-                            new Label { Text = "Armação: " },
-                            frameEntryName
-                        }
-                    },
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label { Text = "Valor: " },
-                            frameEntryPrice
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Armação: " },
+                                frameEntryName
+                            }
+                        },
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Valor: " },
+                                frameEntryPrice
+                            }
                         }
                     }
-                }
-            };
+                };
 
-            MainStack.Children.Add(horizontalStack1);
+                MainStack.Children.Add(horizontalStack1);
+            }
 
-            var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
-            var lensEntryPrice = _createAndPopulateEntryValueWithBorders(item.LensPrice);
-
-            HorizontalStackLayout horizontalStack2 = new HorizontalStackLayout
+            if (item.LensName is not null)
             {
-                Spacing = 20,
-                Margin = new Thickness(0, 5),
-                Children =
+                var lensEntryName = _createAndPopulateEntryNameWithBorders(item.LensName);
+                var lensEntryPrice = _createAndPopulateEntryValueWithBorders(lensPrice);
+
+                HorizontalStackLayout horizontalStack2 = new HorizontalStackLayout
                 {
-                    new VerticalStackLayout
+                    Spacing = 20,
+                    Margin = new Thickness(0, 5),
+                    Children =
                     {
-                        Children = {
-                            new Label { Text = "Lente: "},
-                            lensEntryName
-                        }
-                    },
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label { Text = "Valor: "},
-                            lensEntryPrice
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Lente: "},
+                                lensEntryName
+                            }
+                        },
+                        new VerticalStackLayout
+                        {
+                            Children = {
+                                new Label { Text = "Valor: "},
+                                lensEntryPrice
+                            }
                         }
                     }
-                }
-            };
+                };
+                
+                MainStack.Children.Add(horizontalStack2);
+            }
 
-            _totalPriceToPay(item.FramePrice, item.LensPrice);
+            if (anyItemHasBeenRemoved is false)
+                _totalPriceToPay(framePrice, lensPrice);
 
-            MainStack.Children.Add(horizontalStack2);
+            MainStack.WidthRequest = 400;
         }
     }
 
-    private void _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderList(object? sender, EventArgs e)
+    private void _totalPriceToPay(double framePrice, double lensPrice)
     {
+        _totalPricePay += framePrice;
+        _totalPricePay += lensPrice;
+
+        if (BindingContext is SummaryViewModel viewModel)
+        {
+            viewModel.TotalPriceToPay = _totalPricePay;
+            viewModel.TotalPriceToPayString = ExtensionMethods.TransformNumbersCulture(viewModel.TotalPriceToPay);
+        }
+    }
+
+    private void _onDeleteItemOnSummaryViewAlsoDeleteItemOnServiceOrderItens(object sender, EventArgs e)
+    {
+        bool recalculatingAfterRemoveItem = true;
+
         var button = (ImageButton)sender;
 
-        var id = button.Parent.Parent.Id;
+        var id = button.Parent.Id;
 
-        var layout = Window.GetVisualTreeDescendants().OfType<HorizontalStackLayout>().Where(x => x.Id == id).FirstOrDefault();
+        var layout = Window.GetVisualTreeDescendants().OfType<HorizontalStackLayout>().Where(x => x.Id == id).First();
 
         MainStack.Remove(layout);
 
-        ServiceOrderList.RemoveAt(int.Parse(layout.AutomationId));
+        ServiceOrderItens? elementToBeRemoved = ServiceOrder.ServiceOrderItens.ElementAt(int.Parse(layout.AutomationId));
+        ServiceOrder.ServiceOrderItens.RemoveAt(int.Parse(layout.AutomationId));
+
+        if (BindingContext is SummaryViewModel viewModel)
+            viewModel.RemoveItemFromServiceOrderItemCollection(elementToBeRemoved);
+
+        _onRemoveItemRecalculateTotalPriceToPay(elementToBeRemoved);
+
+        if (ServiceOrder.ServiceOrderItens.Count() == 1)
+            _createGridForOneServiceOrder(ServiceOrder, recalculatingAfterRemoveItem);
     }
 
-    private Border _createAndPopulatePickerPaymentMethodWithBorders(ObservableCollection<ItemPickerEnum> itemPickerEnums)
-    {
-        var picker = new Picker
-        {
-            WidthRequest = paymentEntrySize,
-            ItemsSource = itemPickerEnums,
-            ItemDisplayBinding = new Binding("Description"),
-            SelectedItem = _selectedPickerEnum,
-        };
-
-        var border = new Border
-        {
-            StrokeThickness = 2,
-            StrokeShape = new RoundRectangle
-            {
-                CornerRadius = new CornerRadius(20, 20, 20, 20)
-            },
-            Content = picker
-        };
-
-        return border;
-    }
-
-    private Border _createAndPopulateEntryNameWithBorders(string entryName)
+    private Border _createAndPopulateEntryNameWithBorders(string? entryName)
     {
         var entry = new Entry
         {
@@ -391,6 +397,7 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
     {
         var deletePaymentMethodButton = new ImageButton
         {
+            Margin = new Thickness(10,0,0,0),
             VerticalOptions = LayoutOptions.End,
             Source = "delete_icon.png",
             WidthRequest = 32
@@ -399,49 +406,14 @@ public partial class SummaryView : ContentPage, INotifyPropertyChanged
         return deletePaymentMethodButton;
     }
 
-    private HorizontalStackLayout _createNewPaymentMethodBeneath(Border picker, Border entry, ImageButton imageButton)
-    {
-        HorizontalStackLayout horizontalStack = new HorizontalStackLayout
-        {
-            Spacing = 10,
-            Children =
-                {
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label {
-                                FontSize = 15,
-                                Text = "Forma de Pagamento: ",
-                                VerticalOptions = LayoutOptions.Center,
-                                HorizontalOptions = LayoutOptions.Start,
-                                Padding = new Thickness(0,10,0,0) },
-                            picker
-                        }
-                    },
-                    new VerticalStackLayout
-                    {
-                        Children = {
-                            new Label {
-                                Text = "Valor a pagar: ",
-                                FontSize = 15,
-                                Padding = new Thickness(0,10,0,0)},
-                                entry
-                        }
-                    }, new VerticalStackLayout
-                    {
-                        VerticalOptions = LayoutOptions.End,
-                        Children = {
-                                imageButton
-                        }
-                    }
-                }
-        };
-
-        return horizontalStack;
-    }
-
     private async void OnGoBackButtonClicked(object sender, EventArgs args)
     {
+        _resetAllPaymentEntries();
+
+        _totalPricePay = 0;
+        if (BindingContext is SummaryViewModel viewModel)
+            viewModel.TotalPriceToPay = _totalPricePay;
+
         await Shell.Current.GoToAsync("..", animate: true);
     }
 }

@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:VisionOptica.Views"
+    xmlns:login="clr-namespace:VisionOptica.Views.LoginViews"
     xmlns:doctorView="clr-namespace:VisionOptica.Views.DoctorViews"
     xmlns:clientView="clr-namespace:VisionOptica.Views.ClientViews"
     xmlns:userView="clr-namespace:VisionOptica.Views.UserViews"
@@ -24,6 +25,12 @@
                 Margin="10,40,0,0"/>
         </Grid>
     </Shell.FlyoutHeader>
+    
+    <ShellContent
+        FlyoutItemIsVisible="False"
+        Shell.FlyoutBehavior="Disabled"
+        ContentTemplate="{DataTemplate login:LoginView}" 
+        Route="login"/>
 
     <FlyoutItem Title="Tela Principal">
         <ShellContent
@@ -31,10 +38,22 @@
         Route="home" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Ordem de Serviço">
+    <FlyoutItem Title="Visualizar Ordens de Serviço">
         <ShellContent
         ContentTemplate="{DataTemplate serviceOrder:ServiceOrderView}"
             Route="serviceOrderView"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Gerar Ordem de Serviço">
+        <ShellContent
+        ContentTemplate="{DataTemplate serviceOrder:CreateServiceOrderView}"
+            Route="createServiceOrderView"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Relatórios">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:ReportView}"
+            Route="reportsView"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Tela de Clientes">
@@ -78,4 +97,7 @@
         ContentTemplate="{DataTemplate userView:CrudUserView}"
             Route="crudUserView" />
     </FlyoutItem>
+    
+    <MenuItem Text="Sair"
+              Clicked="OnLogoutClicked" />
 </Shell>

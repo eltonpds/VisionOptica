@@ -33,7 +33,7 @@
                         <HorizontalStackLayout>
                             <VerticalStackLayout Padding="0,0,0,10">
                                 <Label 
-                                Text="Filtrar por Usuário"
+                                Text="Filtrar por Cliente"
                                 VerticalOptions="Center" 
                                 HorizontalOptions="Start"
                                 Padding="0,10,0,10"
@@ -68,7 +68,7 @@
 
                             <Button
                             x:Name="NewClient"
-                            Text="Novo Usuário"
+                            Text="Novo Cliente"
                             BackgroundColor="Green"
                             HeightRequest="35"
                             FontAttributes="Bold"

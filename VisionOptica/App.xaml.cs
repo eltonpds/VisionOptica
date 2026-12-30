@@ -1,35 +1,70 @@
-﻿using VisionOptica.Views;
+﻿using VisionOptica.Security;
+using VisionOptica.Services.LoginServices;
+using VisionOptica.Services.UserServices;
+using VisionOptica.Views.LoginViews;
 
 namespace VisionOptica
 {
     public partial class App : Application
     {
-        public App()
+        private readonly ILoginService _loginService;
+        private readonly IUserService _userService;
+
+        public App(ILoginService loginService, IUserService userService)
         {
             InitializeComponent();
 
+            _loginService = loginService;
+            _userService = userService;
+
             UserAppTheme = AppTheme.Light;
+        }
 
-            bool isLogged = Preferences.Default.Get("isLogged", false);
+        protected override async void OnStart()
+        {
+            try
+            {
+                base.OnStart();
 
-            if (isLogged)
-                Application.Current.OpenWindow(new HomeView().Window);
-            else
-                Application.Current.OpenWindow(new LoadingView().Window);
+                await _onAuthenticatAsync();
+            }
+            catch
+            {
+                if (Windows.Count > 0)
+                    Windows[0].Page = new NavigationPage(new LoadingView(_loginService));
+            }
+        }
+
+        protected override async void OnResume()
+        {
+            base.OnResume();
+
+            await _onAuthenticatAsync();
+        }
+
+        private async Task _onAuthenticatAsync()
+        {
+
+            var token = await _loginService.GetTokenAsync();
+
+            bool isExpired = await JWToken.IsTokenExpiredAsync();
+
+            if (isExpired)
+                await Shell.Current.GoToAsync("///login", animate: true);
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var displayInfo = DeviceDisplay.Current.MainDisplayInfo;
+            var window = new Window(new AppShell(_loginService));
 
-            var window = new Window(new AppShell());
-
-            window.Width = 1366+16;
-            window.Height = 688+40;
-            window.X = -8;
-            window.Y = 0;
-            //window.IsMaximizable = true;
-
+#if WINDOWS
+            window.HandlerChanged += (s, e) =>
+            {
+                if (window.Handler?.PlatformView is Microsoft.UI.Xaml.Window nativeWindow)
+                    if (nativeWindow.AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter)
+                        presenter.Maximize();
+            };
+#endif
             return window;
         }
     }
