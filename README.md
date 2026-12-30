@@ -89,7 +89,6 @@ The application currently targets **Windows**.
 | MVVM Community Toolkit | MVVM helpers and source generators |
 | CommunityToolkit.Maui | .NET MAUI extensions |
 | Microsoft.Extensions.DependencyInjection | Dependency injection and service registration |
->>>>>>> f593794877e8265e837305630efc7b6b60cf3971
 | Isopoh.Cryptography.Argon2 | Encrypt User Password |
 | System.IdentityModel.Tokens.Jwt | Generate Token for authenticated User |
 
@@ -100,6 +99,9 @@ The application currently targets **Windows**.
 - `Microsoft.Maui.Controls` – 10.0.0
 <<<<<<< HEAD
 - `sqlite-net-pcl` – 1.9.172
+- `Microsoft.Maui.Controls` – 10.0.0
+- `Isopoh.Cryptography` – 2.0.0
+- `System.IdentityModel.Tokens.Jwt` – 8.25.0
 - `PDFsharp` – 6.2.4
 =======
 >>>>>>> f593794877e8265e837305630efc7b6b60cf3971
