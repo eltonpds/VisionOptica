@@ -102,7 +102,7 @@ namespace VisionOptica.ViewModel
 
                     await _userService.InitializeAsync();
                     await _userService.UpdateUserAsync(user);
-                    await Shell.Current.DisplayAlertAsync("Senha Reseta", "Tente realizar Login novamente", "Fechar");
+                    await Shell.Current.DisplayAlertAsync("Senha Resetada", "Tente realizar Login novamente", "Fechar");
 
                     WeakReferenceMessenger.Default.Send(new ShowModal(false));
                 }
