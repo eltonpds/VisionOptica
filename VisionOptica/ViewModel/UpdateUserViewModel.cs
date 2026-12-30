@@ -29,8 +29,8 @@ namespace VisionOptica.ViewModel
 
                 if (string.IsNullOrEmpty(User.Password))
                 {
-                    var user = await _userService.GetUserByNameAsync(User.Name);
-                    User.Password = user.First().Password;
+                    var user = await _userService.GetUserByIdAsync(User.Id);
+                    User.Password = user.Password;
                 } 
                 else
                     User.Password = await Security.SecurityServiceProvider.EncryptPassword(User.Password.Trim());

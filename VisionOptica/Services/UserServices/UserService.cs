@@ -29,6 +29,12 @@ namespace VisionOptica.Services.UserServices
             return await _dbConnection.InsertAsync(user);
         }
 
+        public async Task<User> GetUserByIdAsync(int id)
+        {
+            User user = await _dbConnection.Table<User>().Where(x => x.Id.Equals(id)).FirstOrDefaultAsync();
+            return user;
+        }
+
         public async Task<User> GetUserByNameAndUsernameAsync(string name, string username)
         {
             User user = await _dbConnection.Table<User>().Where(x => x.Name.Equals(name) && x.Username.Equals(username)).FirstOrDefaultAsync();
