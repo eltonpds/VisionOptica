@@ -64,12 +64,13 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
             _serviceOrderItemsService = serviceOrderItemsService;
             _paymentOptionService = paymentOptionsService;
 
+            AvailablePayments.Clear();
+
             GeneratePaymentOptionsList();
 
             PaymentMethods.Add(new PaymentMethodItem
             {
                 CanRemove = false,
-                Value = 0,
                 SelectedPaymentItem = AvailablePayments.FirstOrDefault()
             });
         }
@@ -148,7 +149,7 @@ namespace VisionOptica.ViewModel.ServiceOrderViewModels
 
                     await GenerateServiceOrderPdf.GenerateServiceOrderAsync(ServiceOrder);
 
-                    await Shell.Current.GoToAsync("//serviceOrderView", animate: true);
+                    await Shell.Current.GoToAsync("///serviceOrderView", animate: true);
                 }
             }
             catch
