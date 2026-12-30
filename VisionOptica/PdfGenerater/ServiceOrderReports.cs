@@ -9,16 +9,23 @@ namespace VisionOptica.PdfGenerater
     public class ServiceOrderReports : IDocument
     {
         public IEnumerable<ServiceOrder> ServiceOrders { get; }
+        public User User { get; }
         public Report Report { get; }
 
         public List<int> yearsAvailable = new List<int>();
-        public List<int> monthsAvailable = Model.Enums.EnumExtensions.GetMonthOptions().Select(s => s.Value).Distinct().ToList();
+        public List<int> monthsAvailable = Model.Enums.EnumExtensions.GetMonthOptions().OrderByDescending(o => o.Value).Select(s => s.Value).Distinct().ToList();
 
         public int SelectedYear { get; set; }
 
         public ServiceOrderReports(IEnumerable<ServiceOrder> serviceOrders, Report report, int year = 0)
         {
             ServiceOrders = serviceOrders;
+
+            User = new User()
+            {
+                Name = ServiceOrders.Select(s => s.Username).First(),
+                Telefon = ServiceOrders.Select(s => s.UserTelefon).First()
+            };
 
             Report = report;
 
@@ -31,7 +38,7 @@ namespace VisionOptica.PdfGenerater
         public DocumentMetadata GetMetadata() => new DocumentMetadata
         {
             Title = $"Relatório",
-            Author = "Débora Santos",
+            Author = $"{User.Name}",
             Subject = "Ordem de Serviço",
             Creator = "Vision Ótica APP",
             Producer = "QuestPDF",
@@ -108,7 +115,7 @@ namespace VisionOptica.PdfGenerater
 
             descriptor.Header(header =>
             {
-                header.Cell().Element(CellStyle).Border(0).Padding(5).Text("RESUMO MENSAL");
+                header.Cell().Element(CellStyle).Border(0).Padding(5).Text($"RESUMO DO ANO {SelectedYear}");
 
                 static QuestPDF.Infrastructure.IContainer CellStyle(QuestPDF.Infrastructure.IContainer container)
                 {
